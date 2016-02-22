@@ -52,6 +52,7 @@ Details:
 - and Google Tag Manager
 - if using GA, need to be able to configure separate accounts for each deployment (don't use one master GA account across all projects)
 - check on the free tier and cost for GA (answer: 10M hits per month)
-- Angulartics
+- Angulartics (see http://angulartics.github.io)
+  - this is a wrapper API around various analytics providers and integrates with Angular framework
 - add custom event types, and integrate event tracking in angular apps
 - do we need to define a set of events? tags vs events?
