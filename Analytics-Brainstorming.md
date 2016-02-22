@@ -18,7 +18,7 @@
   - downloads of specific data
   - uploads of data
 
-## Brainstorming
+## Usage Events
 
 Searching:
 - who is logging in
