@@ -1,4 +1,4 @@
-# Stakeholders
+## Stakeholders
 
 - Internal:
   - how do people use chaise
@@ -18,7 +18,7 @@
   - downloads of specific data
   - uploads of data
 
-# Brainstorming
+## Brainstorming
 
 Searching:
 - who is logging in
@@ -46,10 +46,12 @@ Details:
 - how can we tell if they find what they were searching/browsing for? maybe terminate in a download or browsing a 3D image etc
 - do they click on links to vocabulary terms (e.g., mouse age stage)
 
-# Tactically
+## Tactically
 
-- Google Analytics
+- continue using Google Analytics (open to debate)
 - and Google Tag Manager
+- if using GA, need to be able to configure separate accounts for each deployment (don't use one master GA account across all projects)
+- check on the free tier and cost for GA
 - Angulartics
 - add custom event types, and integrate event tracking in angular apps
 - do we need to define a set of events? tags vs events?
