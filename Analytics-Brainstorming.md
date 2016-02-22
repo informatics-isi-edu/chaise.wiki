@@ -51,7 +51,7 @@ Details:
 - continue using Google Analytics (open to debate)
 - and Google Tag Manager
 - if using GA, need to be able to configure separate accounts for each deployment (don't use one master GA account across all projects)
-- check on the free tier and cost for GA
+- check on the free tier and cost for GA (answer: 10M hits per month)
 - Angulartics
 - add custom event types, and integrate event tracking in angular apps
 - do we need to define a set of events? tags vs events?
