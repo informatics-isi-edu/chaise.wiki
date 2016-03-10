@@ -56,3 +56,6 @@ Details:
   - this is a wrapper API around various analytics providers and integrates with Angular framework
 - add custom event types, and integrate event tracking in angular apps
 - do we need to define a set of events? tags vs events?
+
+
+
