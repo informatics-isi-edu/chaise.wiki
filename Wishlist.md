@@ -1,5 +1,5 @@
 
-## Provide statistical feedback on facet 
+## Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
 
 There are several kinds of statistic that could be rendered graphically in facet widgets to help users understand the data.
 
