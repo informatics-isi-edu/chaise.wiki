@@ -10,7 +10,7 @@ There are several kinds of statistic that could be rendered graphically in facet
 * We need to more carefully consider caching, precomputation, and aggregation of statistical results before attempting these sorts of features, since we are already seeing too many round-trips for chaise on typical databases.
 
 ## Collect usage events to support user analytics
-(formerly issue #6)
+(formerly https://github.com/informatics-isi-edu/chaise/issues/6)
 
 Integrate a third party usage analytics service (e.g., Google Analytics). We should be collecting key user events, such as: faceting behavior, browsing behavior, what data is being viewed, what attributes are being used in searches, when the user has to "enable" more facets because the default list wasn't enough, how long they spend on certain views, etc. etc. etc.
 
@@ -23,3 +23,68 @@ Some additional constraints:
 1. We should probably write our own wrapper API around the analytics provider (e.g., GA) so that we can integrate with different analytics vendors;
 2. Account details (e.g., the Google Analytics account where events are sent to) should come from a configuration, it should not be hardcoded to one operators GA account.
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
+
+## Allow user to choose different presentations for facet controls
+(formerly https://github.com/informatics-isi-edu/chaise/issues/32)
+
+The code currently seems to largely map ermrest column types to presentation methods. However, some of the presentation models are equally valid for some types depending on use-case.
+
+1. Conceptually, a slider can work for any ordered type including numbers, times, dates, datetimes, and even strings since they have lexicographic ordering.
+2. A text-entry box can be useful for pretty much any type.
+3. The pick-list is also valid for any small set of values.
+
+In addition to the heuristic pick-list presentation, it would be helpful to allow a user to toggle different presentations at runtime or even save personal preference settings of some kind.
+
+I would also like to see boolean support in the form of Yes/No radio buttons. This should be the default for boolean types in the discovered schema, and perhaps a configurable automatic option via annotation for integer types that range between 0 and 1 only.
+
+## Search in Chiclet box...
+(formerly https://github.com/informatics-isi-edu/chaise/issues/35)
+
+Users have expressed a desire to have a more obvious google search like first experience with interface. Need to figure out how to make an obvious search box that blends smoothly with faceting.
+
+## Update chaise/search per the faceting heuristics and recommended ERMrest annotations
+(formerly https://github.com/informatics-isi-edu/chaise/issues/63)
+
+We have recently specified a new set of recommended ERMrest annotations and heuristics specific to Chaise presentation behaviors.
+
+Generally see:
+
+https://github.com/informatics-isi-edu/chaise/blob/master/doc/heuristics.md
+
+Specific to the faceting heuristics see this section:
+
+https://github.com/informatics-isi-edu/chaise/blob/master/doc/heuristics.md#facet-presentation
+
+## Default Active Facets
+(formerly https://github.com/informatics-isi-edu/chaise/issues/77)
+
+Currently, we have an annotation for providing a prefered ordering of facets that should be displayed. This should be extended so that the default ordering is dependent on current facet set. Perhaps what we want is a simple filtering precondition the selects a ordering based on what filters are currently applied. The example presented from facebase is if you are looking for genes, then you shouldn't include somite count.
+
+It could be argued that this might be better fixed by a proper model.....
+
+## nested tables in record view are too small and not expandable
+(formerly https://github.com/informatics-isi-edu/chaise/issues/81)
+
+For instance,
+
+http://vm-dev-030.misd.isi.edu/chaise/record/#1/legacy:mouse_age_stage/term=E13.5
+
+The nested table seems to be one row in height. I think we want this to be
+
+more than a single row height (2,3,4+?)
+drag to expand
+
+## Table size...
+(formerly https://github.com/informatics-isi-edu/chaise/issues/90)
+
+Can we indicate the number of rows and columns in the table in the details view somewhere. Its very hard to figure out what you have without this information.
+
+## Big text fields in tables in details page
+(formerly https://github.com/informatics-isi-edu/chaise/issues/91)
+
+The table seems to be trying to include all of the text in a cell in the table representation. This makes the tables extremely hard to interprete. Could we set a maximum field length and perhaps use a ... or more type of thing...
+
+## Error messages are too generic from record page
+(formerly https://github.com/informatics-isi-edu/chaise/issues/138)
+
+There are a variety of failure modes possible with the chaise/record page but the error messages tend to be too generic to communicate the real underlying errors.
