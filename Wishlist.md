@@ -20,6 +20,16 @@ Some additional constraints:
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
 # search app
+
+### showing wrong search result temporarily [#214](https://github.com/informatics-isi-edu/chaise/issues/214)
+It appears like Chaise may be making a redundant display request.  The following actions on facebase.org show the issue:
+
+click “start from scratch” link on home page
+Enter “Msx1” in “Search within attributes” field
+Select “Mouse Gene” attribute
+Click “MSX1” checkbox
+The results table briefly shows 641 results and then shows 10 results.
+
 ### Update the supported annotations in Chaise per the revised guidelines in ERMrest docs  [#129](https://github.com/informatics-isi-edu/chaise/issues/129)
 
 See ermrest doc:
