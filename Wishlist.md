@@ -20,6 +20,13 @@ Some additional constraints:
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
 # search app
+## Update the supported annotations in Chaise per the revised guidelines in ERMrest docs  [#129](https://github.com/informatics-isi-edu/chaise/issues/129)
+
+See ermrest doc:
+https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md
+
+Having these lined up with the new annotations is important to our active use cases that now have to set the old annotations and the news ones so that different pages in chaise will display consistently. 
+
 ## Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
 
 There are several kinds of statistic that could be rendered graphically in facet widgets to help users understand the data.
