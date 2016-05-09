@@ -20,7 +20,7 @@ Some additional constraints:
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
 # search app
-## Update the supported annotations in Chaise per the revised guidelines in ERMrest docs  [#129](https://github.com/informatics-isi-edu/chaise/issues/129)
+### Update the supported annotations in Chaise per the revised guidelines in ERMrest docs  [#129](https://github.com/informatics-isi-edu/chaise/issues/129)
 
 See ermrest doc:
 https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md
