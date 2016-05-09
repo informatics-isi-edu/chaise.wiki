@@ -27,7 +27,7 @@ https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.m
 
 Having these lined up with the new annotations is important to our active use cases that now have to set the old annotations and the news ones so that different pages in chaise will display consistently. 
 
-## Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
+### Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
 
 There are several kinds of statistic that could be rendered graphically in facet widgets to help users understand the data.
 
@@ -37,7 +37,7 @@ There are several kinds of statistic that could be rendered graphically in facet
 * Some combination of curve plots, coloration, or heatmap rendering techniques could be used to present these statistics within the different presentation modes. E.g. a 2D curve or bar-graph behind a slider; a per-element bar-graph or color mapping for pick list entries; a different color mapping for day boxes in date pickers; or even some kind of 2D curve within each day box for datetime pickers...
 * We need to more carefully consider caching, precomputation, and aggregation of statistical results before attempting these sorts of features, since we are already seeing too many round-trips for chaise on typical databases.
 
-## Allow user to choose different presentations for facet controls
+### Allow user to choose different presentations for facet controls
 (formerly https://github.com/informatics-isi-edu/chaise/issues/32)
 
 The code currently seems to largely map ermrest column types to presentation methods. However, some of the presentation models are equally valid for some types depending on use-case.
@@ -50,12 +50,12 @@ In addition to the heuristic pick-list presentation, it would be helpful to allo
 
 I would also like to see boolean support in the form of Yes/No radio buttons. This should be the default for boolean types in the discovered schema, and perhaps a configurable automatic option via annotation for integer types that range between 0 and 1 only.
 
-## Search in Chiclet box...
+### Search in Chiclet box...
 (formerly https://github.com/informatics-isi-edu/chaise/issues/35)
 
 Users have expressed a desire to have a more obvious google search like first experience with interface. Need to figure out how to make an obvious search box that blends smoothly with faceting.
 
-## Update chaise/search per the faceting heuristics and recommended ERMrest annotations
+### Update chaise/search per the faceting heuristics and recommended ERMrest annotations
 (formerly https://github.com/informatics-isi-edu/chaise/issues/63)
 
 We have recently specified a new set of recommended ERMrest annotations and heuristics specific to Chaise presentation behaviors.
@@ -68,7 +68,7 @@ Specific to the faceting heuristics see this section:
 
 https://github.com/informatics-isi-edu/chaise/blob/master/doc/heuristics.md#facet-presentation
 
-## Default Active Facets
+### Default Active Facets
 (formerly https://github.com/informatics-isi-edu/chaise/issues/77)
 
 Currently, we have an annotation for providing a prefered ordering of facets that should be displayed. This should be extended so that the default ordering is dependent on current facet set. Perhaps what we want is a simple filtering precondition the selects a ordering based on what filters are currently applied. The example presented from facebase is if you are looking for genes, then you shouldn't include somite count.
@@ -76,7 +76,7 @@ Currently, we have an annotation for providing a prefered ordering of facets tha
 It could be argued that this might be better fixed by a proper model.....
 
 # record app
-## nested tables in record view are too small and not expandable
+### nested tables in record view are too small and not expandable
 (formerly https://github.com/informatics-isi-edu/chaise/issues/81)
 
 For instance,
@@ -88,17 +88,17 @@ The nested table seems to be one row in height. I think we want this to be
 more than a single row height (2,3,4+?)
 drag to expand
 
-## Table size...
+### Table size...
 (formerly https://github.com/informatics-isi-edu/chaise/issues/90)
 
 Can we indicate the number of rows and columns in the table in the details view somewhere. Its very hard to figure out what you have without this information.
 
-## Big text fields in tables in details page
+### Big text fields in tables in details page
 (formerly https://github.com/informatics-isi-edu/chaise/issues/91)
 
 The table seems to be trying to include all of the text in a cell in the table representation. This makes the tables extremely hard to interprete. Could we set a maximum field length and perhaps use a ... or more type of thing...
 
-## Error messages are too generic from record page
+### Error messages are too generic from record page
 (formerly https://github.com/informatics-isi-edu/chaise/issues/138)
 
 There are a variety of failure modes possible with the chaise/record page but the error messages tend to be too generic to communicate the real underlying errors.
