@@ -1,21 +1,38 @@
 ## error code
 * 400 bad requests (i.e. the request is badly structured e.g. invalid json or csv input)
 * 401 unauthorized (i.e. user need to login, session expire)
+  - redirect user to login page
 * 403 forbidden (i.e. user doesn't have permission)
 * 404 not found (i.e. malformed url)
 * 405 no method 
   - http method not supported on URL 
 * 409 conflict on all data methods, unless otherwise stated
   - violation of foreign key constraints including invalid vocabulary reference,   
-  - unique key violation on entity POST (e.g. the rows with same unique keys already exist) 
+    * data entry (default): display error, upon clicking ok, lead them to the data entry form and possibly reload the foreign keys drop-down.
+  - unique key violation on entity POST (e.g. the rows with same unique keys already exist)
+    * data entry: iterate all the unique key constraints, for those that the client has all the values, do a GET to check whether the entry already exist. If so, there is a collision.  
   - data type violation (e.g. wrong type, out of range numbers, etc. )
+    * data entry: use default (e.g. display error). Nice to have: save the draft states so they persists.  
   - bad queries on GET/DELETE (e.g., a range query on a json column etc)
-  - unknown column names in defaults query parameter, path expression, filters
+    * data entry: user default
+   - unknown column names in defaults query parameter, path expression, filters 
+    * data entry: reload the model, check the tags, restart the app if they are different.
+      - ermrest: add etag to the schema object that returns
   - unknown schema name or table name
+    * ermrestjs: check whether there is a schema/table not found error. 
+    * data entry: generate an error message (e.g. bookmark doesn't work) and go to a landing page.  
   - model conflicts could be due to a UI bug or changes made to the model since the UI bootstraped itself.
 * 500 internal server error (e.g. ermrest or other servers side bug, mysterious apache stack error 500)
 * 503 temporary unavailable
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
+
+## Error handling approach: Data entry
+* 409: 
+  1. reload the model, check the tags, restart the app if they are different.
+    * ermrest: add etag to the schema object that returns
+  2. iterate all the unique key constraints, for those that the client has all the values, do a GET to check whether the entry already exist. If so, there is a collision. This could be part of validation.
+  3. reload the foreign keys drop-down   
+  4. display error, upon clicking ok, lead them to the data entry form with existing state and validation errors. (MVP)
 
 ## Retry logic
 * retry with finite retry with exponential backoff on any potentially transient errors
