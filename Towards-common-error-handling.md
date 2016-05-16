@@ -8,20 +8,21 @@
   - http method not supported on URL 
 * 409 conflict on all data methods, unless otherwise stated
   - violation of foreign key constraints including invalid vocabulary reference,   
-    * data entry (default): display error, upon clicking ok, lead them to the data entry form and reload the foreign keys drop-down.
+    * data entry: (default) display error, upon clicking ok, lead them to the data entry form and reload the foreign keys drop-down.
   - unique key violation on entity POST (e.g. the rows with same unique keys already exist)
     * data entry: iterate all the unique key constraints, for those that the client has all the values, do a GET to check whether the entry already exist. If so, there is a collision.  
   - data type violation (e.g. wrong type, out of range numbers, etc. )
     * data entry: use default (e.g. display error). Nice to have: save the draft states so they persists.  
   - bad queries on GET/DELETE (e.g., a range query on a json column etc)
-    * data entry: user default
-   - unknown column names in defaults query parameter, path expression, filters 
+    * data entry: use default
+  - unknown column names in defaults query parameter, path expression, filters 
     * data entry: reload the model, check the tags, restart the app if they are different.
       - ermrest: add etag to the schema object that returns
   - unknown schema name or table name
     * ermrestjs: check whether there is a schema/table not found error. 
     * data entry: generate an error message (e.g. bookmark doesn't work) and go to a landing page.  
   - model conflicts could be due to a UI bug or changes made to the model since the UI bootstraped itself.
+    * data entry: use default
 * 500 internal server error (e.g. ermrest or other servers side bug, mysterious apache stack error 500)
 * 503 temporary unavailable
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
