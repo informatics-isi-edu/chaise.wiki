@@ -8,7 +8,7 @@
   - http method not supported on URL 
 * 409 conflict on all data methods, unless otherwise stated
   - violation of foreign key constraints including invalid vocabulary reference,   
-    * data entry (default): display error, upon clicking ok, lead them to the data entry form and possibly reload the foreign keys drop-down.
+    * data entry (default): display error, upon clicking ok, lead them to the data entry form and reload the foreign keys drop-down.
   - unique key violation on entity POST (e.g. the rows with same unique keys already exist)
     * data entry: iterate all the unique key constraints, for those that the client has all the values, do a GET to check whether the entry already exist. If so, there is a collision.  
   - data type violation (e.g. wrong type, out of range numbers, etc. )
@@ -26,8 +26,10 @@
 * 503 temporary unavailable
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
 
-## Error handling approach: Data entry
+## Error handling approach
+### Data entry
 * 409: 
+  0. Check that the schema/table exist. If not, generate an error message (e.g. bookmark doesn't work) and go to a landing page.  
   1. reload the model, check the tags, restart the app if they are different.
     * ermrest: add etag to the schema object that returns
   2. iterate all the unique key constraints, for those that the client has all the values, do a GET to check whether the entry already exist. If so, there is a collision. This could be part of validation.
