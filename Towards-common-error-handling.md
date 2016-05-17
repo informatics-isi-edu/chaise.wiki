@@ -3,6 +3,7 @@
 * 401 unauthorized (i.e. user need to login, session expire)
   - redirect user to login page
 * 403 forbidden (i.e. user doesn't have permission)
+  - display an error box, and upon clicking ok, direct them to the project landing page. 
 * 404 not found (i.e. malformed url)
 * 405 no method 
   - http method not supported on URL 
