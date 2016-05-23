@@ -3,6 +3,12 @@
 ## common error handling
 
 ## markdown support
+* casual-effects
+  * https://casual-effects.com/markdeep/
+  * https://casual-effects.com/markdeep/features.md.html
+* marked - A markdown parser and compiler. Built for speed.
+  * https://github.com/chjj/marked
+  * the editor that uses it called simplemde
 
 ## Collect usage events to support user analytics
 (formerly https://github.com/informatics-isi-edu/chaise/issues/6)
