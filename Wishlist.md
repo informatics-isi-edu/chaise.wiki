@@ -9,6 +9,7 @@
 * marked - A markdown parser and compiler. Built for speed.
   * https://github.com/chjj/marked
   * the editor that uses it called simplemde
+  * http://showdownjs.github.io/demo/
 
 ## Collect usage events to support user analytics
 (formerly https://github.com/informatics-isi-edu/chaise/issues/6)
