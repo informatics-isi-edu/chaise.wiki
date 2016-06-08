@@ -92,6 +92,9 @@ Currently, we have an annotation for providing a prefered ordering of facets tha
 
 It could be argued that this might be better fixed by a proper model.....
 
+### Long text field overflows box in card view
+https://github.com/informatics-isi-edu/chaise/issues/160
+
 # record app
 ### nested tables in record view are too small and not expandable
 (formerly https://github.com/informatics-isi-edu/chaise/issues/81)
