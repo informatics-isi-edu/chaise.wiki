@@ -29,6 +29,12 @@
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
 
 ## Error handling approach
+## Ways to respond to errors:
+- error message with no recovery
+- error message with an explicit action for the user to take to recover
+- automatic retry for the user
+- maybe other approaches
+
 ### Data entry
 * 409: 
   0. Check that the schema/table exist. If not, generate an error message (e.g. bookmark doesn't work) and go to a landing page.  
@@ -45,11 +51,11 @@
   - every retry, set delay = 2 * delay (i.e. 100ms, 200ms, 400ms, 800ms, 1.6s, 3.2s, 6.4s, 12.8s, 25.6s, 51.2s) 
   - If max number of retries is reached, treat as non-transient 
   - while it is retrying, might need to show spinning, retry status, or allow user cancel, so it is clear that the UI is not stuck.  
+* transient errors: everything except non-transient errors. Need to execute retry logic. 
 * non-transient errors: 
   - 400 bad request
   - 401 unauthorized
   - 403 forbidden
-* transient errors: everything except non-transient errors. Need to execute retry logic. 
 
 Some thoughts on common error handling across Chaise apps.
 ## Errors that might be encountered:
@@ -70,8 +76,4 @@ Some thoughts on common error handling across Chaise apps.
 - however, in other cases the user might be in the middle of using the app and then encounter a transient error (session expires, or network error, etc) and then we might just want to display an error "banner" at the top of the page. For example, "your session has expired _click here_ to login again".
 - I doubt we want to use alerts or other modal popups for errors. At least I don't think so at this point, but we should consider it.
 
-## Ways to respond to errors:
-- error message with no recovery
-- error message with an explicit action for the user to take to recover
-- automatic retry for the user
-- maybe other approaches
+
