@@ -35,6 +35,11 @@
 - automatic retry for the user
 - maybe other approaches
 
+### How we might present errors to the user:
+- in some cases, when there is a total failure (like when the catalog does not exist) probably all we can do is display a whole page error (like how the record app currently works today)
+- however, in other cases the user might be in the middle of using the app and then encounter a transient error (session expires, or network error, etc) and then we might just want to display an error "banner" at the top of the page. For example, "your session has expired _click here_ to login again".
+- Use alerts or other modal popups for errors. Upon OK, direct users to the landing page (e.g. 403). 
+
 ### Data entry
 * 409: 
   0. Check that the schema/table exist. If not, generate an error message (e.g. bookmark doesn't work) and go to a landing page.  
@@ -71,9 +76,5 @@ Some thoughts on common error handling across Chaise apps.
 - internal errors (ermrest or other servers side bug)
 - transient internal errors (mysterious apache stack error 500)
 
-## How we might present errors to the user:
-- in some cases, when there is a total failure (like when the catalog does not exist) probably all we can do is display a whole page error (like how the record app currently works today)
-- however, in other cases the user might be in the middle of using the app and then encounter a transient error (session expires, or network error, etc) and then we might just want to display an error "banner" at the top of the page. For example, "your session has expired _click here_ to login again".
-- I doubt we want to use alerts or other modal popups for errors. At least I don't think so at this point, but we should consider it.
 
 
