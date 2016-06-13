@@ -29,7 +29,7 @@
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
 
 ## Error handling approach
-## Ways to respond to errors:
+### Ways to respond to errors:
 - error message with no recovery
 - error message with an explicit action for the user to take to recover
 - automatic retry for the user
@@ -44,7 +44,7 @@
   3. reload the foreign keys drop-down   
   4. display error, upon clicking ok, lead them to the data entry form with existing state and validation errors. (MVP)
 
-## Retry logic
+### Retry logic
 * retry with finite retry with exponential backoff on any potentially transient errors
   - delay = 100 ms
   - max number of retry = 10
