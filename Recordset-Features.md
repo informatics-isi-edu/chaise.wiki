@@ -34,3 +34,8 @@ _2016 Record Link_
 _2016 Sequence_
 
 _Comments/Tooltip_
+
+## faceting
+* show the right number of results [chaise #214](https://github.com/informatics-isi-edu/chaise/issues/214)
+* Scalble # of columns in the search result [chaise #239](https://github.com/informatics-isi-edu/chaise/issues/214)
+* Support of vocabulary tables
