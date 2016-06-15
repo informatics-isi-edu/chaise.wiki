@@ -11,29 +11,27 @@ _2015 Default_
 _2015 Facets_
 
 2015 Hidden (deprecated)
-* Column
+* Column - Hide column
 
-_2015 URL_
-* _column: presentation="link"_
-* _column: presentation="download"_
-* _column: presentatioin="embed"_
-* _column: presentation="thumbnail"_
+_2015 URL: display column value as hyperlink with optional caption_
 
 _2015 Vocabulary_
 
 _2016 Generated_
 
 _2016 Ignore_
-* null or []
-* _[ context, ...]_
+* null or []: hide column from table
+* _filter: hide column from filter list_
+* _compact: hide column from table_
 
 _2016 Immutable_
 
 _2016 Record Link_
 
-_2016 Sequence_
+_2016 Sequence: display column value as sequence of characters_
 
-_Comments/Tooltip_
+_Comment: on a column. Show tooltip in the column header when mouse over_
+
 
 ## result set 
 * sort rows semantically instead of alphabetically (https://github.com/informatics-isi-edu/chaise/issues/252)
