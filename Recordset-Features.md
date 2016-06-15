@@ -35,7 +35,11 @@ _2016 Sequence_
 
 _Comments/Tooltip_
 
+## result set 
+* sort rows semantically instead of alphabetically (https://github.com/informatics-isi-edu/chaise/issues/252)
+
 ## faceting
 * show the right number of results [chaise #214](https://github.com/informatics-isi-edu/chaise/issues/214)
 * Scalble # of columns in the search result [chaise #239](https://github.com/informatics-isi-edu/chaise/issues/214)
 * Support of vocabulary tables
+* Provide some kind of grouping mechanism in the additional facet selection popout https://github.com/informatics-isi-edu/chaise/issues/45
