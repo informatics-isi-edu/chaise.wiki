@@ -1,5 +1,3 @@
-Here are some requirements to start us off:
-
 ##General##
 - [ ] Use ermrestjs to consume and manipulate data from ERMrest
 - [ ] Don't put all modules, services, factories, controllers into one big file; it can get rather difficult to scan as the app grows.
