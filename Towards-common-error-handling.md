@@ -28,7 +28,11 @@
 * 503 temporary unavailable
 * status 0 and no response text. which could be due to connection timeout/refuse, SSL cert error, DNS error, 
 
+![HTTP Error Diagram](https://github.com/informatics-isi-edu/chaise/blob/master/wiki-images/http_errors.jpg)
+
 ## Error handling strategies
+[https://docs.google.com/spreadsheets/d/1frkZJhkD-WUgHghsWRHJIuN3sZoU72qxh-JRDsP0hXo](Good spreadsheet listed error handling strategy)
+
 ### Automatic retry within ermrestjs
 
 - Only in response to 500-series and 0 responses or connection errors for GET and DELETE (see next delete topic too)
