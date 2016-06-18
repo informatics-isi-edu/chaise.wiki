@@ -17,7 +17,7 @@
 - [ ] Display the record title
 - [ ] The main entity’s columns show the correct title if the column has the display name annotation (e.g. `2015:display` column annotation contains the `name` property)
 - [ ] Null columns should not be displayed
-- [ ] Show the main entity’s visible columns. Columns with the `2015:hidden` or `2016:hidden` annotation should be hidden.
+- [ ] Show the main entity’s visible columns. Columns with the `2015:hidden` or `2016:ignore` annotation should be hidden.
 - [ ] By default, display the main entity’s attributes according to the order defined in the database. If a “column orderby” annotation exists, display the attributes by the order specified in the annotation.
 - [ ] Show a tooltip if a column of the main entity a tooltip annotation. The tooltip should appear when moused over. The tooltip annotation is specified in the column definition’s `comment` property.
 - [ ] Values for columns with a hyperlink annotation (e.g. `2015:url`) should be displayed as a link with the presentation pattern described in the hyperlink annotation
