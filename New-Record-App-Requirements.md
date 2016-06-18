@@ -21,6 +21,7 @@
 - [ ] By default, display the main entity’s attributes according to the order defined in the database. If a “column orderby” annotation exists, display the attributes by the order specified in the annotation.
 - [ ] Show a tooltip if a column of the main entity a tooltip annotation. The tooltip should appear when moused over. The tooltip annotation is specified in the column definition’s `comment` property.
 - [ ] Values for columns with a hyperlink annotation (e.g. `2015:url`) should be displayed as a link with the presentation pattern described in the hyperlink annotation
+- [ ] Show an Edit button/link that links to the recordedit app (#402)
 
 
 ##Referenced Tables##
