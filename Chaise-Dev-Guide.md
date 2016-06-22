@@ -9,11 +9,15 @@ This is the beginnings of a guide for people who work on Chaise.
 ```
 catch_all() /* catch all error cases service */
 .then(handle_success, null).catch(handle_my_errors).catch(catch_all);
+/* or */
 .then(handle_success).catch(handle_my_errors).catch(catch_all);
 
 ```
+
 - In other cases: call a wrapper function that will wrap your function with catch_all
 ```
+catcher(call_back_function);  
+/* Jessie: add the rest of the code snippet here */
 
 ```
 
