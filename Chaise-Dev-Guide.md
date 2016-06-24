@@ -1,4 +1,4 @@
-This is the beginnings of a guide for people who work on Chaise.
+This is a guide for people who develop Chaise. Because this is not an exhaustive guide, consider looking through @johnpapa's [Angular 1 style guide](https://github.com/johnpapa/angular-styleguide/tree/master/a1) to understand the spirit and conventions of Angular development.
 
 ### Dev Practices
 * Use `controllerAs` syntax instead of `$scope` whenever possible and refrain from using `$rootscope`
@@ -25,3 +25,6 @@ catcher(call_back_function);
 
 ```
 
+**One-Time Binding**
+- Use one-time binding for improved performance.
+- If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
