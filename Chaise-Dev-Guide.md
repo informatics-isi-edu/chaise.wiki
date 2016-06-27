@@ -1,8 +1,14 @@
 This is a guide for people who develop Chaise. Because this is not an exhaustive guide, consider looking through @johnpapa's [Angular 1 style guide](https://github.com/johnpapa/angular-styleguide/tree/master/a1) to understand the spirit and conventions of Angular development.
 
-### Angular-related
+## Angular-related
 * Use `controllerAs` syntax instead of `$scope` whenever possible and refrain from using `$rootscope`
 * Angular allows for users to define a module and later extend that module with new **services**, **controllers**, **factories**, **providers**, and so on. These other components should be defined in separate files to avoid having one single `*.app.js` file.
+
+### One-Time Binding
+- Use one-time binding for improved performance.
+- If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
+
+## General 
 
 ### Extracting `common` code
 - When writing functionality that can already be found in another part of Chaise, that's usually a good candidate for pulling this functionality out and into the `chaise/common` folder. Instead of refactoring the common functionality out of an app, a good practice is to simply copy the existing functionality into the `common` folder and then have the existing functionality call the code in `chaise/common`. Actual refactoring will occur in a later cycle. This minimizes disruptions to existing apps and encourages code reuse.
@@ -25,9 +31,6 @@ catcher(call_back_function);
 
 ```
 
-### One-Time Binding
-- Use one-time binding for improved performance.
-- If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
 
 ### Use variable vs string in lookup
 The purpose of using variables or enumeration is to avoid rewriting (or copy-and-pasting) the same string in multiple places. 
