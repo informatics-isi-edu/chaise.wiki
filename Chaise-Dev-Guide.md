@@ -1,14 +1,14 @@
 This is a guide for people who develop Chaise. Because this is not an exhaustive guide, consider looking through @johnpapa's [Angular 1 style guide](https://github.com/johnpapa/angular-styleguide/tree/master/a1) to understand the spirit and conventions of Angular development.
 
-### Dev Practices
+### Angular-related
 * Use `controllerAs` syntax instead of `$scope` whenever possible and refrain from using `$rootscope`
 * Angular allows for users to define a module and later extend that module with new **services**, **controllers**, **factories**, **providers**, and so on. These other components should be defined in separate files to avoid having one single `*.app.js` file.
 
-**Extracting `common` code**
+### Extracting `common` code
 - When writing functionality that can already be found in another part of Chaise, that's usually a good candidate for pulling this functionality out and into the `chaise/common` folder. Instead of refactoring the common functionality out of an app, a good practice is to simply copy the existing functionality into the `common` folder and then have the existing functionality call the code in `chaise/common`. Actual refactoring will occur in a later cycle. This minimizes disruptions to existing apps and encourages code reuse.
 - An example: I'm working on a Feature X for the Data Entry app, and this function has been already been written into the Search app. Instead of duplicating the function in both Data Entry and Search, I copy the code for Feature X from Search into `chaise/common` and genericize the function as necessary. In Data Entry, I simply call the code in `chaise/common` to get Feature X. In Search, the function's body is replaced with a call to the Feature X function in `chaise/common`.
 
-**Catch-all**
+### Catch-all
 - Every time a promise is called, always use the catch for error case and catch_all function e.g. 
 ```
 catch_all() /* catch all error cases service */
@@ -25,6 +25,14 @@ catcher(call_back_function);
 
 ```
 
-**One-Time Binding**
+### One-Time Binding
 - Use one-time binding for improved performance.
 - If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
+
+### Use variable/enumeration vs string in lookup
+The purpose of using variables or enumeration is to avoid rewriting (or copy-and-pasting) the same string in multiple places. 
+- if you need to make a lookup based on a tag name only in one call site, simply use a string (e.g., "tag:isrd...")
+- if you have more than one use for the tag name string, but only in one script comprising ERMrest, then define it toward the top of the closure, and keep it local to that closure (e.g., var _tag_default = "tag:...default")
+- if you have more than one call site in more than one script, then define the variable in the utility.js script and add it to the module (e.g., module._tag_default = "tag:...default") and it may then be used by code in different ermrestjs scripts (e.g., referencing module._tag_default somewhere). Note that this is not being added to the public interface. Code outside of the various ermrestjs scripts are not intended to use these variables. Hence we follow the underscore prefix convention _variableName, which by convention indicates that the variable should be considered private to the module and clients are at least warned not to use it.
+
+[Ermrestjs#68](https://github.com/informatics-isi-edu/ermrestjs/issues/68) contains detail discussion related to this topic. 
