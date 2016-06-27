@@ -29,7 +29,7 @@ catcher(call_back_function);
 - Use one-time binding for improved performance.
 - If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
 
-### Use variable/enumeration vs string in lookup
+### Use variable vs string in lookup
 The purpose of using variables or enumeration is to avoid rewriting (or copy-and-pasting) the same string in multiple places. 
 - if you need to make a lookup based on a tag name only in one call site, simply use a string (e.g., "tag:isrd...")
 - if you have more than one use for the tag name string, but only in one script comprising ERMrest, then define it toward the top of the closure, and keep it local to that closure (e.g., var _tag_default = "tag:...default")
