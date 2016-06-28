@@ -39,3 +39,11 @@ The purpose of using variables or enumeration is to avoid rewriting (or copy-and
 - if you have more than one call site in more than one script, then define the variable in the utility.js script and add it to the module (e.g., module._tag_default = "tag:...default") and it may then be used by code in different ermrestjs scripts (e.g., referencing module._tag_default somewhere). Note that this is not being added to the public interface. Code outside of the various ermrestjs scripts are not intended to use these variables. Hence we follow the underscore prefix convention _variableName, which by convention indicates that the variable should be considered private to the module and clients are at least warned not to use it.
 
 [Ermrestjs#68](https://github.com/informatics-isi-edu/ermrestjs/issues/68) contains detail discussion related to this topic. 
+
+### Naming Conventions
+There are a few naming conventions that are being used across the apps. This pertains to variables, module names, and file names.
+- File names should be written in camel case (camelCase) with identifying information separated by `.` (`*.controller.js`, `*.app.js`, `*.html`).
+- Angular modules need to be defined like the following `chaise.*`. Chaise identifies the set of apps it applies to and the `*` is that modules purpose in chaise.
+- Service, Factory, Provider, Controller, and other angular classes should be defined with camel case text leading with a capital letter. For example: `ErrorDialogController` is the convention for naming controllers. Don't shorten the text to `ctrl` because we should be using controller as syntax and want to have a more readable structure to our code. 
+- Variables should follow a similar naming convention using camel case text. Variables and functions that are prefixed with an underscore `_`, should be treated as private variables and used with caution.
+- Folder names should be different from file names. Of course folders don't have an extension so it's more apparent that they are folders, but developers should use `-` separated names for folders, i.e. `common\templates\data-link`.
