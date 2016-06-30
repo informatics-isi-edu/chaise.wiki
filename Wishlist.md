@@ -27,6 +27,7 @@ Some additional constraints:
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
 # search app
+### Inconsistent "display" column annotation behavior between Search and Record pages.https://github.com/informatics-isi-edu/chaise/issues/391. 
 
 ### showing wrong search result temporarily [#214](https://github.com/informatics-isi-edu/chaise/issues/214)
 It appears like Chaise may be making a redundant display request.  The following actions on facebase.org show the issue:
