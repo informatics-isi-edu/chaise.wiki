@@ -19,6 +19,9 @@
 - [ ] [ENHANCEMENT] Improve padding of record page tag button and text field sidebars https://github.com/informatics-isi-edu/chaise/issues/242
 - [ ] Column widths for related entities [BUG] https://github.com/informatics-isi-edu/chaise/issues/440
 
+## URL 
+- Load button on 3D Preview is not showing up in Safari. https://github.com/informatics-isi-edu/chaise/issues/106
+
 ## misc
 - [ ] [BUG] Load button on 3D Preview not showing (Safari only) https://github.com/informatics-isi-edu/chaise/issues/106
 - [ ] support url's "thumbnail" presentation https://github.com/informatics-isi-edu/chaise/issues/405
