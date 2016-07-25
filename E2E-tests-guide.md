@@ -11,30 +11,35 @@ For now, we only have E2E tests in Chaise. E2E tests are automation tests that s
 - **Makefile**: to invoke NPM to install packages necessary for running tests and invoke Protractor (which will run the tests).
 
 ###File structure
-```js
-/chaise
-    /node_modules
-    ...
-    /test
-        /e2e
-            /specs
-                /login
-                /search 
-                    //(where the e2e tests files are)
-                    /data-independent 
-                      /*(Ones which are not dependent on data, they introspect the existing schema)*/
-                        00-sidebar.morefilter.spec.js //(the tests specs)
-                        01-sidebar.input.spec.js
-                        protractor.conf.js //(Configuration file that mentions which tests and where to run them)
-                                       //(The place where you need to specify the test configuration data)
-                    /data-dependent //(These tests won't run if we don't provide test data configuration)
-                        02-filters.upon.result.spec
-                        protractor.conf.js
-                /record
-            chaise.page.js // (page object for testing, google "page object pattern" for details)
-    Makefile // (to conf Makefile)
-    package.json // (conf file for NodeJS project, "test" command is specified here)
-    .travis.yml // (conf file for Travis CI)
+
+```
+chaise/
+`-- test/
+	|-- unit
+	`-- e2e
+		|-- data_setup                       
+		|   |-- config                       # test configuration files 
+		|	|	`-- CONFIG_NAME.json
+		|	|-- data                         # Data
+		|	|   `-- SCHEMA_NAME
+		|	|		`-- TABLE_NAME.json      # Table entites json
+		|	`-- schema
+		|		`-- SCHEMA_NAME.json         # Schema Definition json
+		|-- specs
+		|   |-- SPEC_NAME
+		|   |   |-- data-dependent           # All the possible test cases that are dependent on some static data should be in this folder
+		|   |   |   |-- 01.TEST_NAME1.js 
+		|   |   |   |-- 02.TEST_NAME3.js                 
+		|   |   |   `-- protractor.conf.js  
+		|   |   |-- data-independent         # All the possible test cases that are independent of data for a spec should be in this folder  
+		|	|	|	|					     # They introspect the existing schema to run the cases*/
+		|   |   |   |-- 01.TEST_NAME1.js 
+		|   |   |   |-- 02.TEST_NAME3.js     
+		|   |   |   `-- protractor.conf.js   # change this to specify your test configuration             
+		`-- utils
+		    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
+		    |-- page.utils.js                # Utilities for Page pbjects
+		
 ```
 
 ###Testing workflow
