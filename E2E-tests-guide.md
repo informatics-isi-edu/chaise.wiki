@@ -114,7 +114,7 @@ var config = pConfig.getConfig({
     
     /*
     setBaseUrl: function(browser, data) {
-      browser.params.url = process.env.CHAISE_BASE_URL + "/record-two" + "/#" + data.catalogId + "/" + data.schema.name;
+      browser.params.url = process.env.CHAISE_BASE_URL + "/search" + "/#" + data.catalogId + "/" + data.schema.name;
       return browser.params.url;
     } 
      */
