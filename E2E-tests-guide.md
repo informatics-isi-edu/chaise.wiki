@@ -10,6 +10,21 @@ For now, we only have E2E tests in Chaise. E2E tests are automation tests that s
 - **Travis CI**: to test automatically every time code is pushed to Github repo
 - **Makefile**: to invoke NPM to install packages necessary for running tests and invoke Protractor (which will run the tests).
 
+## Setup
+
+To run E2E tests on your machine, make sure that you've following stuff installed.
+
+* **Node.js**
+* **JAVA**
+* **JDK**
+
+Once you've all of above on your machine, delete the `node_modules` folder in your `chaise` project and run following command
+```
+$ sudo make deps
+```
+
+This will newly install all **node.js** dependencies and update the *selenium* web-driver.
+
 ## File structure
 
 ```
