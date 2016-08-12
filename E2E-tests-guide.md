@@ -54,11 +54,12 @@ chaise/
 		`-- utils
 		    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
 		    |-- page.utils.js                # Utilities for Page pbjects
+                    `-- protractor.configuration.js  # Scaffolding for all configurations
 		
 ```
 
 ## Configuration
-**Protractor.configuration.js**: [the protractor.configuration.js](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/search/data-independent/protractor.conf.js) file is a scaffolding for all tests and specifies which browser to use when executing tests using
+**Protractor.configuration.js**: [the protractor.configuration.js](https://github.com/informatics-isi-edu/chaise/blob/record2-tests/test/e2e/utils/protractor.configuration.js) file is a scaffolding for all tests and specifies which browser to use when executing tests using
 ```sh
 capabilities: {
     //browserName: 'internet explorer',
