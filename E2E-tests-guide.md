@@ -96,7 +96,7 @@ var pConfig = require('./../../../utils/protractor.configuration.js');
 var config = pConfig.getConfig({
 
   // Change this to your desired filed name and Comment below testConfiguration object declaration
-    configFileName: 'record2.dev.json',
+    configFileName: 'search.dev.json',
   
   /* Just in case if you plan on not giving a file for configuration, you can always specify a testConfiguration object 
    * Comment above 2 lines
@@ -110,12 +110,14 @@ var config = pConfig.getConfig({
   /* If you want to set a custom base URL with some query string or other url parameters use
    * setBaseUrl function else directly set the page. You just need to provide wither of them.
    */
-    page: 'record-two',
+    page: '/search',
     
+    /*
     setBaseUrl: function(browser, data) {
       browser.params.url = process.env.CHAISE_BASE_URL + "/record-two" + "/#" + data.catalogId + "/" + data.schema.name;
       return browser.params.url;
     } 
+     */
 });
 
 exports.config = config;
@@ -156,7 +158,7 @@ The structure of the configuration is
 }
 ```
 
-The `dataSetup` object  allows you to specify whether the test-cases should create or use existing catalog, schema, tables and entities before running the testcases.
+The `setup` object  allows you to specify whether the test-cases should create or use existing catalog, schema, tables and entities before running the testcases.
 The `cleanup` property if true will delete all the data that was created in the dataSetup phase.
 The `tests` object is mandatory for data-dependent testcases, as the test-cases will refer to this configuration for running and asserting them.
 
