@@ -117,7 +117,8 @@ The `configFileName` which is **"search.dev.json"** here, specifies the file whe
 The structure of the configuration is
 ```javascript
 {
-    "dataSetup": {
+   "setup": {
+      "schemaConfigurations" : [{
         "catalog": {
             //"id": 1  //existing id of a catalog
         },
@@ -134,11 +135,13 @@ The structure of the configuration is
             "path": "./data/product", // This is the path from where the json for the entities will be picked for import
         },
         "authCookie": ""
-    },
-    "cleanup": true, //Do you want to delete the created catalog/schema/tables/entities created in the setup phase
-    "tests" : {
+    }],
+    "schema": "DEFAULT_NAME_OF_SCHEMA" // (Optional: Will set the default schema to the name you provide)
+  },
+  "cleanup": true, //Do you want to delete the created catalog/schema/tables/entities created in the setup phase
+  "tests": {
 
-    }
+  }
 }
 ```
 
