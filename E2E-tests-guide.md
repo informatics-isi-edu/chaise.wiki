@@ -54,7 +54,7 @@ chaise/
 		`-- utils
 		    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
 		    |-- page.utils.js                # Utilities for Page objects
-		    '-- protractor.configuration.js  # Scaffolding for all configurations
+		    `-- protractor.configuration.js  # Scaffolding for all configurations
 		
 ```
 
