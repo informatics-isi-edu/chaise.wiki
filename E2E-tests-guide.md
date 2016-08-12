@@ -58,7 +58,7 @@ chaise/
 ```
 
 ## Configuration
-**Protractor.conf.js**: [the protractor.conf.js](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/search/data-independent/protractor.conf.js) file specifies which browser to use when executing tests using
+**Protractor.configuration.js**: [the protractor.configuration.js](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/search/data-independent/protractor.conf.js) file is a scaffolding for all tests and specifies which browser to use when executing tests using
 ```sh
 capabilities: {
     //browserName: 'internet explorer',
@@ -88,29 +88,36 @@ sauceUser: process.env.SAUCE_USERNAME,
 sauceKey: process.env.SAUCE_ACCESS_KEY,
 ```
 
-### Test Configuration Json file
-
-If you observer the `protractor.conf.js` has some lines added at the end. They specify the test data configuration to be used for running the tests.
+You must refer this scaffolding in your `protractor.conf.js` file and pass the parameters to avoid duplicating it. This is how your file would look like.
 
 ```javascript
-//Change this to your desired filed name and Comment below testConfiguration object declaration
-var configFileName = 'search.dev.json';
-var testConfiguration =  require('../../../data_setup/config/' + configFileName);
+var pConfig = require('./../../../utils/protractor.configuration.js');
 
-// Just in case if you plan on not giving a file for configuration, you can always specify a testConfiguration object 
-// Comment above 2 lines
+var config = pConfig.getConfig({
 
-// Empty configuration will run test cases against catalog 1 and default schema
-// var testConfiguration = { };
+  // Change this to your desired filed name and Comment below testConfiguration object declaration
+    configFileName: 'record2.dev.json',
+  
+  /* Just in case if you plan on not giving a file for configuration, you can always specify a testConfiguration object 
+   * Comment above 2 lines
+   * Empty configuration will run test cases against catalog 1 and default schema
+    testConfiguration: { 
+      ....
+    },
+  */
 
-// Configuration with an existing catalog will run cases against it
-// var testConfiguration = { dataSetup: { catalog : { id: 3 } } }
-
-var dataSetup = require('../../../utils/protractor.parameterize.js');
-dataSetup.parameterize(config, { testConfiguration: testConfiguration , page: '/search' });
+    page: 'record-two',
+    
+    setBaseUrl: function(browser, data) {
+      browser.params.url = process.env.CHAISE_BASE_URL + "/record-two" + "/#" + data.catalogId + "/" + data.schema.name;
+      return browser.params.url;
+    } 
+});
 
 exports.config = config;
 ```
+
+### Test Configuration Json file
 
 The `configFileName` which is **"search.dev.json"** here, specifies the file where the json for this suite exists. Apart from that everything is self-explanatory in the json.
 
