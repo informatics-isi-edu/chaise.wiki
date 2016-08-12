@@ -105,7 +105,11 @@ var config = pConfig.getConfig({
       ....
     },
   */
-
+    
+  
+  /* If you want to set a custom base URL with some query string or other url parameters use
+   * setBaseUrl function else directly set the page. You just need to provide wither of them.
+   */
     page: 'record-two',
     
     setBaseUrl: function(browser, data) {
