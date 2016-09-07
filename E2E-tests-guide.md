@@ -182,6 +182,10 @@ The `tests` object is mandatory for data-dependent testcases, as the test-cases 
 
 To write the tests, usually one has to first find the DOM elements on the page, then perform some actions on the elements, finally expect (assert) the correct result will show up. There are two logics here, DOM finding and expectation. To separate concerns, most DOM finding logic is put into a **Page Object** file "chaise.page.js". So in ".spec.js" files where the tests (expectations) are written, more effort can be focused on the expectation logic.
 
+## [Expected Conditions](http://www.protractortest.org/#/api?view=ProtractorExpectedConditions)
+
+When writing tests, there will be times where the spec will attempt to run before the elements are available in the DOM. Having tests fail because an element isn't visible has been a sporadic but common enough issue. Protractor has a library called Expected Conditions that allows for waiting for a certain part of the DOM to be available before continuing to run tests.
+
 ## How To Run Tests
 
 Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL` and `AUTH_COOKIE`  environment variables.
