@@ -14,7 +14,7 @@
 
 ***
 
-* ** Test Failed: "defer.fulfill" is not a function**
+* **Test Failed: "defer.fulfill" is not a function**
    
     > This is mostyl because of a newer version of the promise library [Q](https://www.npmjs.com/package/q). We have fixed the version to `^1.4.1`. If you face issues with any other modules, just try to fix their version numbers in the `package.json` to the last stable version.
 
