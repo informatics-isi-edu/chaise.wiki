@@ -109,8 +109,8 @@ var config = pConfig.getConfig({
     },
    */
     
-    // Optional: Default is "/chaise-config.js"
-    chaiseConfigFilePath: "/path/to/your/chaise-config/to/be.used/in/this/test/suite",
+    // Optional: Default is "chaise-config.js"
+    chaiseConfigFilePath: "path/to/your/chaise-config/to/be.used/in/this/test/suite",
 
     // Full path from the base of base directory
     //chaiseConfigFilePath: "test/e2e/specs/recordedit/data-independent/edit/chaise-config.js"
