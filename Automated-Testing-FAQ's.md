@@ -38,11 +38,7 @@
 
 ***
 
-* **Extending ermrest cookie duration**
-
-***
-
-**How to set extend my cookie's duration for ermrest**
+* **Extending webauthn cookie duration**
 
   By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
 
