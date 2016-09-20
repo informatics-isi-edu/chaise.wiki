@@ -89,6 +89,8 @@ sauceUser: process.env.SAUCE_USERNAME,
 sauceKey: process.env.SAUCE_ACCESS_KEY,
 ```
 
+### protractor.conf.js
+
 You must refer this scaffolding in your `protractor.conf.js` file and pass the parameters to avoid duplicating it. This is how your file would look like.
 
 ```javascript
@@ -105,12 +107,18 @@ var config = pConfig.getConfig({
     testConfiguration: { 
       ....
     },
-  */
-    
-  
-  /* If you want to set a custom base URL with some query string or other url parameters use
-   * setBaseUrl function else directly set the page. You just need to provide wither of them.
    */
+    
+    // Optional: Default is "/chaise-config.js"
+    chaiseConfigFilePath: "/path/to/your/chaise-config/to/be.used/in/this/test/suite",
+
+    // Full path from the base of base directory
+    //chaiseConfigFilePath: "test/e2e/specs/recordedit/data-independent/edit/chaise-config.js"
+
+
+   /* If you want to set a custom base URL with some query string or other url parameters use
+    * setBaseUrl function else directly set the page. You just need to provide wither of them.
+    */
     page: '/search',
     
     /*
@@ -118,10 +126,26 @@ var config = pConfig.getConfig({
       browser.params.url = process.env.CHAISE_BASE_URL + "/search" + "/#" + data.catalogId + "/" + data.schema.name;
       return browser.params.url;
     } 
-     */
+    */
 });
 
 exports.config = config;
+```
+
+When a tester specifies a chaiseConfigFilePath, it copies the file specified in the `chaiseConfigFilePath` into REMOTE_CHAISE_DIR_PATH/chaise-config.js. This functionality is to make it work locally and for TRAVIS it copies the actual file to the chaise-config.js on TRAVIS.
+
+**NOTE**: To specify which config you want to use for your spec, set `chaiseConfigFilePath` in your **protractor.conf.js** file as follows. You also need to run the [ssh-agent](http://mah.everybody.org/docs/ssh) in background as well as export a new environment variable that specifies your remote **dev.isrd** sshpath.
+
+For example
+```sh
+# run ssh-agent in background
+$ eval ssh-agent
+
+# add your key to ssh-agent
+$ ssh-add PATH/TO/KEY
+
+# export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
+$ export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise
 ```
 
 ### Test Configuration Json file
@@ -194,6 +218,8 @@ Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL` a
 export CHAISE_BASE_URL=YOUR_CHAISE_BASE_URL
 export ERMREST_URL=YOUR_ERMREST_URL
 export AUTH_COOKIE=YOUR_ERMREST_COOKIE
+// Optional
+export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 ```
 
 To execute all test cases run the following command
@@ -220,6 +246,7 @@ $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor
 export CHAISE_BASE_URL=https://dev.isrd.isi.edu/chaise # No trailing `/`
 export ERMREST_URL=https://dev.isrd.isi.edu/ermrest # No trailing `/`
 export AUTH_COOKIE="webauthn=PutYourCookieHere;" # You have to put `webauthn=` at the beginging and `;` at the end.
+export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise # No trailing `/`
 ```
 
 ## Running tests in TRAVIS
@@ -263,3 +290,5 @@ env:
         - secure: hSGHl2cRYx9gmE2lrjRWu3H45ogd8hIiI9QlLZpvXonROZJSw8VqQWpLe/7m+95L8UDhOpnCXKct/V9+qUDsQM2kDpEP+9bNCf3skg7MFLkpr1te+y1mCkO0xu2vhoqrzJKtvXGIenZ/aEY1nQrnIYuF/5MaOzNRliHQ+7rmhigW7M4LSFqDQdj7CvqXsyk3cfNMbIeUI9H8/SrG9mxYfAa61H1zJtPmdDegvjFNcQeeT57lgYyoArOw4lcGm9KHQp2Hn4EtXv1L65DS7eogFit0CnS/1QHEinU2ibpgfb/vnAnRun5OAmjsiPAURLb6AuhevzDHeyMZrTPIGUHiIyuzG8qP264sWq1ukyjolyarwcwJoifJAdGWhVPT41XAlgAy+xgfN4xSKNp+tGPo9+iJqVGgccbpKAYqMQKvWSXO6DVQEqPHtpFuXsqNBBwvzCBAS+VdHFoKOy9bv2AEIpVOZJszIkuaNAQVqG/iD0pXQT9rEsZ4Ghm0N/RQf7qhGA4Ot1u5yOko1zgm15ATzpacy6qEzqQQwG3qilO2hUNK8xehqU52a4KQu79yGOG8zFkyvcUS3H/e4NQVeBFQ8GIrfcjg1vD5PXzdnun3iiLwwSXSk9CMHMW0B2z34qvg0q4++LWP2UMHkrx+yf/MzABoYuiZ6LshCvobftU7zmQ=
 ```
 The two "secure"s above set up the SauceLabs username and password and the ERMRest authCookie, and encrypt them. The last 2 lines set up env variable "CHAISE_BASE_URL" and "ERMREST_URL" without encryption. More details about it, take a look at Travis CI official website.
+
+While running tests on **TRAVIS** you don't need to set the `REMOTE_CHAISE_DIR_PATH` in **travis.yml** file.
