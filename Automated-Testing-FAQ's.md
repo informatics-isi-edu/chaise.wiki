@@ -2,6 +2,40 @@
 
 ***
 
+* **How to set extend my cookie's duration for ermrest**
+
+By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
+
+1. If you don't have your webauthn cookie yet, get it by:
+ - Going to [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/).
+ - Log in.
+ - Open your browser's console and type `$.cookie("webauthn")`. Your cookie will be returned in the console.
+2. Log in to a machine (e.g. dev.isrd.isi.edu) and become the root user.
+
+ ```
+ssh dev.isrd.isi.edu
+sudo su -
+```
+
+3. Switch to the ermrestddl user.
+
+ ```
+su - ermrestddl
+```
+4. Access the list of sessions from webauthn.
+
+ ```
+psql webauthn
+select * from webauthn2_globus_auth.session;
+```
+5. Set your new expiration timestamp for your cookie. In the following example, my cookie is `EwUuy327498dDfuidY32djh3` and I want it expire on `2016-12-31`.
+
+ ```
+update webauthn2_globus_auth.session set expires='2016-12-31' where key='EwUuy327498dDfuidY32djh3';
+```
+
+***
+
 * **Page being automatically reloaded during test ? I am writing test for recordset in Chaise. But after page is loaded, the address bar is updated with extra “/” after “#”.So the original url `http://…/#1234/schema:table` which becomes `http://…/#/1234/schema:table`, and that causes app to throw error.**
 
      > This issue has been documented [here](https://github.com/informatics-isi-edu/chaise/issues/582). It happens because of the default angular routing. Protractor depends on it. We are not using the default angular routing in Chaise and Protractor tries to use that when we are changing the location using `browser.get`. For now you just want to get rid of the explicit routing that has been added in your apps as seen [here](https://github.com/informatics-isi-edu/chaise/blob/master/recordset/recordset.js#L352).
