@@ -23,3 +23,9 @@
 * **Installation issues: saying selenium not found or unable to run tests because of selenium issue or some other module issue**
 
    > The best way to tackle this is deleting your `node_modules` folder and reinstall all dependencies. Once you're done deleting the folder, run `sudo make deps`. This command will install all possible dependencies defined in the `package.json` and update your selenium-driver.
+
+***
+
+* **Error while clicking a button, saying unable to find element/element is not clickable ? **
+
+   > Most of the times when you're trying to look for an element which is rendered as a result of some AJAX or asynchronous operation, you should either wait for it to be rendered or add a delay. Waiting for an element to be visible with a timeout is stable and achievable. This can be done using `browser.wait` and can be seen in action [here](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/record/helpers.js#L195)
