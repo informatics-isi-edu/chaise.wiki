@@ -26,6 +26,6 @@
 
 ***
 
-* **Error while clicking a button, saying unable to find element/element is not clickable ? **
+* **Error while clicking a button, saying unable to find element/element is not clickable ?**
 
    > Most of the times when you're trying to look for an element which is rendered as a result of some AJAX or asynchronous operation, you should either wait for it to be rendered or add a delay. Waiting for an element to be visible with a timeout is stable and achievable. This can be done using `browser.wait` and can be seen in action [here](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/record/helpers.js#L195)
