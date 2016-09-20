@@ -218,7 +218,7 @@ Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL` a
 export CHAISE_BASE_URL=YOUR_CHAISE_BASE_URL
 export ERMREST_URL=YOUR_ERMREST_URL
 export AUTH_COOKIE=YOUR_ERMREST_COOKIE
-// Optional
+# Optional
 export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 ```
 
