@@ -4,35 +4,35 @@
 
 * **How to set extend my cookie's duration for ermrest**
 
-By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
+  By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
 
-1. If you don't have your webauthn cookie yet, get it by:
- - Going to [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/).
- - Log in.
- - Open your browser's console and type `$.cookie("webauthn")`. Your cookie will be returned in the console.
-2. Log in to a machine (e.g. dev.isrd.isi.edu) and become the root user.
+  1. If you don't have your webauthn cookie yet, get it by:
+   - Going to [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/).
+   - Log in.
+   - Open your browser's console and type `$.cookie("webauthn")`. Your cookie will be returned in the console.
+  2. Log in to a machine (e.g. dev.isrd.isi.edu) and become the root user.
 
- ```
-ssh dev.isrd.isi.edu
-sudo su -
-```
+   ```
+  ssh dev.isrd.isi.edu
+  sudo su -
+  ```
 
-3. Switch to the ermrestddl user.
+  3. Switch to the ermrestddl user.
 
- ```
-su - ermrestddl
-```
-4. Access the list of sessions from webauthn.
+   ```
+  su - ermrestddl
+  ```
+  4. Access the list of sessions from webauthn.
 
- ```
-psql webauthn
-select * from webauthn2_globus_auth.session;
-```
-5. Set your new expiration timestamp for your cookie. In the following example, my cookie is `EwUuy327498dDfuidY32djh3` and I want it expire on `2016-12-31`.
+   ```
+  psql webauthn
+  select * from webauthn2_globus_auth.session;
+  ```
+  5. Set your new expiration timestamp for your cookie. In the following example, my cookie is       `EwUuy327498dDfuidY32djh3` and I want it expire on `2016-12-31`.
 
- ```
-update webauthn2_globus_auth.session set expires='2016-12-31' where key='EwUuy327498dDfuidY32djh3';
-```
+   ```
+  update webauthn2_globus_auth.session set expires='2016-12-31' where key='EwUuy327498dDfuidY32djh3';
+  ```
 
 ***
 
