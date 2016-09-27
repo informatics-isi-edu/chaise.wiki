@@ -131,7 +131,7 @@ var config = pConfig.getConfig({
 
 exports.config = config;
 ```
-**chaiseConfigFilePath**
+#### ChaiseConfigFilePath
 
 When a tester specifies a chaiseConfigFilePath, it copies the file specified in the `chaiseConfigFilePath` into REMOTE_CHAISE_DIR_PATH/chaise-config.js. This functionality is to make it work locally on developer machine pointing to some other server. In addition, to avoid the newly copied `chaise-config.js` file being used for other suites, it is reverted back to the previous one. Here previous refers to the `chaise-config-sample.js file`.
 
