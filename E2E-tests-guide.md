@@ -131,8 +131,9 @@ var config = pConfig.getConfig({
 
 exports.config = config;
 ```
+**chaiseConfigFilePath**
 
-When a tester specifies a chaiseConfigFilePath, it copies the file specified in the `chaiseConfigFilePath` into REMOTE_CHAISE_DIR_PATH/chaise-config.js. This functionality is to make it work locally and for TRAVIS it copies the actual file to the chaise-config.js on TRAVIS.
+When a tester specifies a chaiseConfigFilePath, it copies the file specified in the `chaiseConfigFilePath` into REMOTE_CHAISE_DIR_PATH/chaise-config.js. This functionality is to make it work locally on developer machine pointing to some other server. In addition, to avoid the newly copied `chaise-config.js` file being used for other suites, it is reverted back to the previous one. Here previous refers to the `chaise-config-sample.js file`.
 
 **NOTE**: To specify which config you want to use for your spec, set `chaiseConfigFilePath` in your **protractor.conf.js** file as follows. You also need to run the [ssh-agent](http://mah.everybody.org/docs/ssh) in background as well as export a new environment variable that specifies your remote **dev.isrd** sshpath.
 
@@ -147,6 +148,8 @@ $ ssh-add PATH/TO/KEY
 # export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 $ export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise
 ```
+
+**TRAVIS**: For TRAVIS there is no need to set `REMOTE_CHAISE_DIR_PATH` as it copies the actual file to the **chaise-config.js** in its local directory where it is running the test-suite.
 
 ### Test Configuration Json file
 
