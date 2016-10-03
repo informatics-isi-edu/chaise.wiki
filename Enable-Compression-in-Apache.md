@@ -22,6 +22,9 @@ To configure mod_deflate, create a new configuration file `/etc/httpd/conf.d/mod
 ```shell
 <filesMatch "\.(js|html|css)$">
     SetOutputFilter DEFLATE
+    # Force proxies to cache gzipped & 
+    # non-gzipped css/js files separately.
+    Header append Vary Accept-Encoding
 </filesMatch>
 ```
 The above code means that when a file matches the extensions `.js`, `.html` or `.css` it will be compressed (deflated) through the standard Apache `SetOutputFilter` directive. You may add other similar text file extensions found on your site such as `.txt`.
