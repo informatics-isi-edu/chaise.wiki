@@ -37,6 +37,6 @@ To configure mod_deflate, create a new configuration file `/etc/httpd/conf.d/mod
 </IfModule>
 
 ```
-The above code means that when a file matches the extensions `.js`, `.html` or `.css` it will be compressed (deflated) through the standard Apache `SetOutputFilter` directive. You may add other similar text file extensions found on your site such as `.txt`.
+The above code means that compress files whose extensions are not `gif|jpe?g|png|rar|zip` (images, zip and rar files) through the standard Apache `SetOutputFilter Deflate` directive.
 
 **NOTE**: Don't forget to restart Apache if you have had to make a change in the Apache configuration. The restart command is `sudo apachectl restart`.
