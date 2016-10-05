@@ -20,23 +20,15 @@ To start using mod_deflate you have to specify which file types should be compre
 
 To configure mod_deflate, create a new configuration file `/etc/httpd/conf.d/mod_deflate.conf` with the sample code:
 ```shell
-<IfModule mod_deflate.c>
-
-  # place filter 'DEFLATE' on all outgoing content
-  SetOutputFilter DEFLATE
-
-  # exclude uncompressible content via file type
-  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|rar|zip)$ no-gzip
-
-  # Force proxies to cache compressed & non-compressed files separately.
-  <IfModule mod_headers.c>
-    # properly handle requests coming from behind proxies
-    Header append Vary User-Agent
-  </IfModule>
-
-</IfModule>
+<filesMatch "\.(js|html|css)$">
+    SetOutputFilter DEFLATE
+    # Force proxies to cache gzipped & 
+    # non-gzipped css/js files separately.
+    Header append Vary Accept-Encoding
+</filesMatch>
 
 ```
-The above code means that compress files whose extensions are not `gif|jpe?g|png|rar|zip` (images, zip and rar files) through the standard Apache `SetOutputFilter Deflate` directive.
+The above code means that when a file matches the extensions `.js`, `.html` or `.css` it will be compressed (deflated) through the standard Apache SetOutputFilter directive. You may add other similar text file extensions found on your site such as `.txt`.
+
 
 **NOTE**: Don't forget to restart Apache if you have had to make a change in the Apache configuration. The restart command is `sudo apachectl restart`.
