@@ -26,7 +26,9 @@ To configure mod_deflate, create a new configuration file `/etc/httpd/conf.d/mod
   SetOutputFilter DEFLATE
 
   # exclude uncompressible content via file type
-  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|rar|zip)$ no-gzip
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png)$ no-gzip dont-vary
+  SetEnvIfNoCase Request_URI \.(?:exe|t?gz|zip|bz2|sit|rar)$ no-gzip dont-vary
+  SetEnvIfNoCase Request_URI \.pdf$ no-gzip dont-vary
 
   # Force proxies to cache compressed & non-compressed files separately.
   <IfModule mod_headers.c>
