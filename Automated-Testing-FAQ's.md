@@ -24,6 +24,8 @@
 
    > The best way to tackle this is deleting your `node_modules` folder and reinstall all dependencies. Once you're done deleting the folder, run `sudo make deps`. This command will install all possible dependencies defined in the `package.json` and update your selenium-driver.
 
+An alternative is to run this command: `node_modules/.bin/webdriver-manager update --standalone`
+
 ***
 
 * **Error while clicking a button or finding an element, saying unable to find element/element is not clickable ?**
