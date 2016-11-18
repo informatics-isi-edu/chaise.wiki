@@ -2,7 +2,7 @@
 
 ***
 
-* ** ignoreSynchronization
+* **ignoreSynchronization**
 
      > The `browser.ignoreSynchronization` option can be set to `true` to force code execution to wait until $http requests have returned from the server. Set this option to false to allow code execution to continue while $http requests are being performed. This is useful for testing if buttons are disabled during code execution.
 
