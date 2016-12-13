@@ -366,7 +366,7 @@ This can be useful when you want to wait for the URL to change in case of form s
 
 ```js
 var url = "http://dev.isrd.isi.edu/chaise/search";
-chaisePage.waitForurl(url, 5000).then(function() {
+chaisePage.waitForUrl(url, 5000).then(function() {
    console.log("Redirected to url");
 }, function(err) {
    console.log("Unable to redirect to url");
