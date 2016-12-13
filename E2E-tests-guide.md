@@ -353,10 +353,11 @@ A simple workaround is to use [browser.wait](http://www.protractortest.org/#/api
 To wait for elements to be visible/rendered we can simply use following syntax
 
 ```js
-browser.wait(  
-   protractor.ExpectedConditions.visibilityOf(
-      element(by.id('header')
-), 5000);
+chaisePage.waitForElement(element(by.id("some-id"), 5000).then(function() {
+   console.log("Element found");
+}, function(err) {
+   console.log("Element not found");
+});
 ``` 
 
 ### Waiting for url's to change
@@ -364,11 +365,10 @@ browser.wait(
 This can be useful when you want to wait for the URL to change in case of form submissions or link clicks.
 
 ```js
-function waitForUrl(expectedUrlFragment) {  
-  browser.driver.wait(function() {
-    return browser.driver.getCurrentUrl().then(function(url) {
-      return new RegExp(expectedUrlFragment).test(url);
-    });
-  }, 5000)};
-}
+var url = "http://dev.isrd.isi.edu/chaise/search";
+chaisePage.waitForurl(url, 5000).then(function() {
+   console.log("Redirected to url");
+}, function(err) {
+   console.log("Unable to redirect to url");
+});
 ```
