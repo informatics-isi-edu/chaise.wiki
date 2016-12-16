@@ -1,5 +1,5 @@
-1. (Compression for all except images)[https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-all-except-images]
-2. (Compression for static resources)[https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-static-resourcesjscss--html]
+1. [Compression for all except images](https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-all-except-images)
+2. [Compression for static resources](https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-static-resourcesjscss--html)
 
 # Compression for all except images
 ## Installation
