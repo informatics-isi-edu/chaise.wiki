@@ -1,3 +1,4 @@
+# Compression for all except images in Apache
 ## Installation
 
 Module `Mod_deflate` is included and enabled in the default Apache installation on CentOS 7. To confirm this run `apachectl`, the Apache Server Control Interface, and filter the output with `grep` for the keyword deflate like this:
