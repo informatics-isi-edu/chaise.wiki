@@ -1,4 +1,7 @@
-# Compression for all except images in Apache
+1. https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-all-except-images
+2. https://github.com/informatics-isi-edu/chaise/wiki/Enable-Compression-in-Apache#compression-for-static-resourcesjscss--html
+
+# Compression for all except images
 ## Installation
 
 Module `Mod_deflate` is included and enabled in the default Apache installation on CentOS 7. To confirm this run `apachectl`, the Apache Server Control Interface, and filter the output with `grep` for the keyword deflate like this:
@@ -43,6 +46,7 @@ To configure mod_deflate, create a new configuration file `/etc/httpd/conf.d/mod
 The above code means that compress files whose extensions are not `gif|jpe?g|png|rar|zip` (images, zip and rar files) through the standard Apache `SetOutputFilter Deflate` directive.
 
 **NOTE**: Don't forget to restart Apache if you have had to make a change in the Apache configuration. The restart command is `sudo apachectl restart`.
+
 
 # Compression for Static Resources(JS,CSS & HTML) 
 ## Installation
