@@ -54,3 +54,33 @@ There are a few naming conventions that are being used across the apps. This per
 
 ### Placeholder hyperlinks
 When using `<a></a>` tags to trigger in-page functionality instead of linking to an external website, do not use the `href` attribute. In the past it may have been common to use `<a href="#" onclick="myJsFunc();">Link</a>` or `<a href="javascript:void(0)" onclick="myJsFunc();">Link</a>` in order to satisfy validation requirements and other reasons; however, the [HTML5 spec](https://www.w3.org/TR/html-markup/a.html#a.attrs.href) now allows anchor tags without `href` and instruct browsers to treat these as placeholder hyperlinks.
+
+## Communication Between Parent and Child Tabs
+
+### Use Case
+We want to open the RecordEdit in a new tab from different apps to add new records or edit existing records of some table. We may want to pass the prefill data to the RecordEdit app. Upon submission of the changes, we want to see our originating app/tab updated with the new or modified records without refreshing the whole page. We want to avoid using cookies (sent from/to the server with each http response/request) or local storage (no expiration date and requires clean up).
+
+### Concept
+Parent tab defines function calls on its window object, which are used by the child tab to communicate with. The child tab first calls `window.opener` to get a handle of the parent's window object.
+
+### Workflow
+1. parent defines entry points which consult local hashmaps etc.
+   * `window.getPrefill(url)` function
+   * `window.childChanged(url, ...)` function
+2. parent sets up hashmap contents using child url as key
+3. parent launches child (and captures window object to variable)
+4. child starts to run
+5. child does conditional prefill startup
+   * have `window.opener`, or skip prefill
+   * have `window.opener.getPrefill`, or skip prefill
+   * `prefill = window.opener.getPrefill(child_location)`
+   * `prefill != null`, or skip prefill
+6. child does remaining app logic
+7. child does submit/data change
+8. child does conditional signalling after server update success
+   * have `window.opener`, or skip signal
+   * have `window.opener.childChanged`, or skip signal
+   * `window.opener.childChanged(child_location, ...)`
+9. parent can poll (or listen?) for child window close status
+   if needed
+
