@@ -300,6 +300,8 @@ While running tests on **TRAVIS** you don't need to set the `REMOTE_CHAISE_DIR_P
 
 As we are using Protractor for testing and angular for frontend, there a set of guidelines that need to be followed so that the test suite works perfectly.
 
+### [Selenium Documentation](http://seleniumhq.github.io/selenium/docs/api/javascript/module/selenium-webdriver/lib/webdriver_exports_Options.html)
+
 ### Clicking elements
 
 Whenever you want to click an element, make sure that you don't trigger the click function on the element directly. This is because, if the element is not in the sight of browser, it will err out saying unable to find the element and will never get clicked. 
