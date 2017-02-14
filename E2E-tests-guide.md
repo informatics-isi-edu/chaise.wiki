@@ -374,3 +374,42 @@ chaisePage.waitForUrl(url, 5000).then(function() {
    console.log("Unable to redirect to url");
 });
 ```
+
+### Detecting Travis Environment
+
+There're scenarios where you might need to determine which environment are your tests running; TRAVIS or locally. To determine that you can simply refer the variable `process.env.TRAVIS`. If it is true then the environment is Travis else it is something else.
+
+```js
+if (process.env.TRAVIS) {
+   // DO something Travis specific
+} else {
+  // DO something specific to local environment
+}
+```
+
+### Setting Webauthn Cookies in Test Cases
+
+You can always change the user authentication cookie in your tests. To do so, first you need to have the **webauthn** cookie. 
+
+Now you need to put this code in your test to set the cookie and then redirect the user to specific page on success. The `performLogin(cookie)` function accepts a cookie and returns a promise. On successful completion of login the promise is resolved.
+
+```js
+var chaisePage = require('YOU_PATH/chaise.page.js');
+
+describe("Setting Login cookie", function() {
+   beforeAll(function(done) {
+      chaisePage.performLogin(COOKIE).then(function() {
+         // Successfully set the user cookie
+         // Add your code to redirect the user to another page on beforeAll
+      }, function(err) {
+         // Unable to set the cookie
+      });
+   });
+});
+
+});
+```
+
+You should try to put the performLogin function inside an `it` statement or `beforeAll`/`beforeEach` statement, so that it is executed in the flow of test.
+
+**NOTE**: Our Travis environment doesn't uses HTTPS for CHAISE. When we setup the cookie we set the secure flag in the path for cookie depending on environment. [Reference](http://resources.infosecinstitute.com/securing-cookies-httponly-secure-flags/#gref)
