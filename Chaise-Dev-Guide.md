@@ -49,7 +49,15 @@ try {
 - In other cases: call a wrapper function that will wrap your function with catch_all
 ```javascript
 catcher(call_back_function);  
+
 /* Jessie: add the rest of the code snippet here */
+function catcher(fn) {
+  try {
+    fn();
+  } catch (e) {
+    catch_all();
+  }
+}
 
 ```
 
