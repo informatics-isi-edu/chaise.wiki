@@ -46,7 +46,7 @@ try {
 } 
 ```
 
-- In other cases: call a wrapper function that will wrap your function with catch_all
+- In synchronous cases (e.g. non-promise) : call a wrapper function that will wrap your function with catch_all
 ```javascript
 catcher(call_back_function);  
 
