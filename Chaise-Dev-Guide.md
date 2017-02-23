@@ -34,17 +34,6 @@ function handle_my_errors(err) {
 }
 ```
 
-- try/catch:
-```javascript
-try {
-
-} catch (err) {
-  // catch your specific error
-  //   ...
-  // else call the catch_all()
-  //   catch_all();
-} 
-```
 
 - In synchronous cases (e.g. non-promise) : call a wrapper function that will wrap your function with catch_all
 ```javascript
@@ -59,6 +48,18 @@ function catcher(fn) {
   }
 }
 
+```
+
+instead of doing this:
+```javascript
+try {
+
+} catch (err) {
+  // catch your specific error
+  //   ...
+  // else call the catch_all()
+  //   catch_all();
+} 
 ```
 
 
