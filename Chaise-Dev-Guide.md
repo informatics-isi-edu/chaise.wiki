@@ -26,7 +26,7 @@ promise.then(handle_success, null).catch(handle_my_errors).catch(catch_all);
 /* or */
 .then(handle_success).catch(handle_my_errors).catch(catch_all);
 
-\\handle_my_errors
+\\ handle_my_errors
 function handle_my_errors(err) {
     //handle the error according to your requirement
     // else throw the error to be caught by the catch_all
@@ -35,7 +35,7 @@ function handle_my_errors(err) {
 ```
 
 - try/catch:
-```
+```javascript
 try {
 
 } catch (err) {
