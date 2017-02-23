@@ -29,9 +29,21 @@ promise.then(handle_success, null).catch(handle_my_errors).catch(catch_all);
 \\handle_my_errors
 function handle_my_errors(err) {
     //handle the error according to your requirement
-    // else throw the error to be caught by the catch_call
+    // else throw the error to be caught by the catch_all
     throw err;
 }
+```
+
+- try/catch:
+```
+try {
+
+} catch (err) {
+  // catch your specific error
+  //   ...
+  // else call the catch_all()
+  //   catch_all();
+} 
 ```
 
 - In other cases: call a wrapper function that will wrap your function with catch_all
