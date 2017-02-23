@@ -62,6 +62,8 @@ try {
 } 
 ```
 
+- Note: there is a window.onerror event handler. However this might not be sufficient due to ... 
+
 
 ### Use variable vs string in lookup
 The purpose of using variables or enumeration is to avoid rewriting (or copy-and-pasting) the same string in multiple places. 
