@@ -50,7 +50,7 @@ function catcher(fn) {
 
 ```
 
-instead of doing this:
+vs your own try/catch :
 ```javascript
 try {
 
