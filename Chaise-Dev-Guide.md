@@ -20,7 +20,7 @@ NOTE: This was causing a race condition before when we were relying on the sessi
 
 ### Catch-all
 - Every time a promise is called, always use the catch for error case and catch_all function. If you want the global handler to handle the error, throw that error in the handler function. Example: 
-```
+```javascript
 catch_all() /* catch all error cases service */
 promise.then(handle_success, null).catch(handle_my_errors).catch(catch_all);
 /* or */
@@ -35,7 +35,7 @@ function handle_my_errors(err) {
 ```
 
 - In other cases: call a wrapper function that will wrap your function with catch_all
-```
+```javascript
 catcher(call_back_function);  
 /* Jessie: add the rest of the code snippet here */
 
