@@ -63,6 +63,8 @@ try {
 ```
 
 - Note: there is a window.onerror event handler. However this might not be sufficient due to ... 
+  - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
+  - This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
 
 
 ### Use variable vs string in lookup
