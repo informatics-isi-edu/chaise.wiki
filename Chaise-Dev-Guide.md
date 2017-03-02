@@ -50,7 +50,8 @@ except *
 
 - promise chaining
 
-- In synchronous cases (e.g. non-promise) : call a wrapper function that will wrap your function with catch_all
+- For event-handling cases (e.g. onClick(), setTimer(), etc.) : call a wrapper function that will wrap your function with catch_all
+
 ```javascript
 catcher(call_back_function);  
 
@@ -62,20 +63,13 @@ function catcher(fn) {
     catch_all();
   }
 }
-
 ```
 
-vs your own try/catch :
-```javascript
-try {
+- try/catch : always be very specific about what to catch, so the errors will not be eaten up. 
 
-} catch (err) {
-  // catch your specific error
-  //   ...
-  // else call the catch_all()
-  //   catch_all();
-} 
-```
+
+- window.onerror() : by default the error messages are already logged into the console.  
+
 
 - Note: there is a window.onerror event handler. However this might not be sufficient due to ... 
   - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
