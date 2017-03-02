@@ -22,9 +22,8 @@ NOTE: This was causing a race condition before when we were relying on the sessi
 - Every time a promise is called, always use the catch for error case and catch_all function. If you want the global handler to handle the error, throw that error in the handler function. Example: 
 ```javascript
 catch_all() /* catch all error cases service */
-promise.then(handle_success, null).catch(handle_my_errors).catch(catch_all);
-/* or */
-.then(handle_success).catch(handle_my_errors).catch(catch_all);
+
+promise.then(handle_success, handle_reject).catch(handle_my_errors).catch(catch_all);
 
 \\ handle_my_errors
 function handle_my_errors(err) {
