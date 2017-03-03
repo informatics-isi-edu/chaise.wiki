@@ -8,18 +8,8 @@ This is a guide for people who develop Chaise. Because this is not an exhaustive
 - Use one-time binding for improved performance.
 - If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
 
-## General 
-
-### Extracting `common` code
-- When writing functionality that can already be found in another part of Chaise, that's usually a good candidate for pulling this functionality out and into the `chaise/common` folder. Instead of refactoring the common functionality out of an app, a good practice is to simply copy the existing functionality into the `common` folder and then have the existing functionality call the code in `chaise/common`. Actual refactoring will occur in a later cycle. This minimizes disruptions to existing apps and encourages code reuse.
-- An example: I'm working on a Feature X for the RecordEdit app, and this function has been already been written into the Search app. Instead of duplicating the function in both apps, I copy the code for Feature X from Search into `chaise/common` and genericize the function as necessary. In Data Entry, I simply call the code in `chaise/common` to get Feature X. In Search, the function's body is replaced with a call to the Feature X function in `chaise/common`.
-
-### Session
-The Navbar fetches the session object for information to display in the Navbar. Each app needs to also individually fetch the session so that we can make sure the session is available before trying to do anything with the reference. 
-NOTE: This was causing a race condition before when we were relying on the session being fetched in the navbar and attaching it to $rootScope.
-
-### Catch-all
-#### Asynchronous calls:
+## Error Handling
+### Asynchronous calls:
 - Single promise: always have the catch clause to handle specific errors, and second catch for catching all errors. Example: 
 
 ```javascript
@@ -72,7 +62,7 @@ promise.then(
 
 ```    
 
-#### Synchronous code / Event-handling cases
+### Synchronous code / Event-handling cases
 - For event-handling cases (e.g. onClick(), setTimer(), etc.) : call a wrapper function that will wrap your function with catch_all
 
 ```javascript
@@ -92,9 +82,20 @@ function catcher(fn) {
 
 - window.onerror() : by default the error messages are already logged into the console. We decided not to do anything further related to this.   
 
-#### References
+### References
 - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
 - This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
+
+
+## General 
+
+### Extracting `common` code
+- When writing functionality that can already be found in another part of Chaise, that's usually a good candidate for pulling this functionality out and into the `chaise/common` folder. Instead of refactoring the common functionality out of an app, a good practice is to simply copy the existing functionality into the `common` folder and then have the existing functionality call the code in `chaise/common`. Actual refactoring will occur in a later cycle. This minimizes disruptions to existing apps and encourages code reuse.
+- An example: I'm working on a Feature X for the RecordEdit app, and this function has been already been written into the Search app. Instead of duplicating the function in both apps, I copy the code for Feature X from Search into `chaise/common` and genericize the function as necessary. In Data Entry, I simply call the code in `chaise/common` to get Feature X. In Search, the function's body is replaced with a call to the Feature X function in `chaise/common`.
+
+### Session
+The Navbar fetches the session object for information to display in the Navbar. Each app needs to also individually fetch the session so that we can make sure the session is available before trying to do anything with the reference. 
+NOTE: This was causing a race condition before when we were relying on the session being fetched in the navbar and attaching it to $rootScope.
 
 
 ### Use variable vs string in lookup
