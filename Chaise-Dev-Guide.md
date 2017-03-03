@@ -19,7 +19,8 @@ The Navbar fetches the session object for information to display in the Navbar. 
 NOTE: This was causing a race condition before when we were relying on the session being fetched in the navbar and attaching it to $rootScope.
 
 ### Catch-all
-- Every time a promise is called, always use the catch for error case and catch_all function. If you want the global handler to handle the error, throw that error in the handler function. Example: 
+#### Asynchronous calls:
+- Single promise: always have the catch clause to handle specific errors, and second catch for catching all errors. Example: 
 
 ```javascript
 \\ convention
@@ -27,13 +28,16 @@ promise.then(handle_success, handle_reject).catch(handle_my_errors).catch(catch_
 
 \\ handle_my_errors
 function handle_my_errors(err) {
-    //handle the error according to your requirement
-    // else throw the error to be caught by the catch_all
+    // handle the specific errors 
+
+    // Always throw the error for the catch_all at the end of the function
     throw err;
 }
 
 \\ catch all error cases service 
-catch_all() 
+catch_all() {
+  
+}
 
 \\ the above convention should run logically like the following:
 try:
@@ -48,8 +52,27 @@ except *
 
 ```
 
-- promise chaining
+- promise chaining: 
+  - One `.catch(catch_all)` at the end of the chain 
+  - Each promise can have its own handle_reject() and its own error handling(). 
+  - Note: We can't simply throw different errors in different promise context and have them handled centrally, since there is no way to pass the right context to the error handling code. E.g., The error handling has to be done at the appropriate position of the catch clauses along the promise chain.
 
+```
+promise.then(
+  handle_success1(){
+    // ...  
+    promise.then(handle_success2, handle_reject2).catch(handle_my_errors2)
+  }, 
+  handle_reject1(){
+    // ...
+    promise.then(handle_success3, handle_reject3).catch(handle_my_errors3)  
+  }
+).catch(handle_my_errors1)
+.catch(catch_all);
+
+```    
+
+#### Synchronous code / Event-handling cases
 - For event-handling cases (e.g. onClick(), setTimer(), etc.) : call a wrapper function that will wrap your function with catch_all
 
 ```javascript
@@ -67,13 +90,11 @@ function catcher(fn) {
 
 - try/catch : always be very specific about what to catch, so the errors will not be eaten up. 
 
+- window.onerror() : by default the error messages are already logged into the console. We decided not to do anything further related to this.   
 
-- window.onerror() : by default the error messages are already logged into the console.  
-
-
-- Note: there is a window.onerror event handler. However this might not be sufficient due to ... 
-  - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
-  - This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
+#### References
+- This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
+- This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
 
 
 ### Use variable vs string in lookup
