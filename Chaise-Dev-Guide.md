@@ -189,25 +189,67 @@ promise.then(
 );
 ```
 
-### Synchronous code / Event-handling cases
-- For event-handling cases (e.g. onClick(), setTimer(), etc.) : call a wrapper function that will wrap your function with catch_all
+### Guidelines for asynchronous event-handling functions
+
+All event handlers in Chaise should be wrapped with the `catcher` function to ensure that no unhandled exceptions escape our catch_all function.
+
+These event handlers come in many forms such as `onClick(fn)`, `setTimer(fn)`, etc. No unwrapped function should be passed to a Javascript or Angular event handler of any type.
+
+>Note that we have not currently defined the exact implementation for this catcher function. The rough sketch of this function follows. We should also decide if this should be an Angular provider of some form.
 
 ```javascript
-catcher(call_back_function);  
-
-/* Jessie: add the rest of the code snippet here */
 function catcher(fn) {
   try {
-    fn();
+    fn.apply(this, arguments);
   } catch (e) {
     catch_all();
   }
 }
 ```
 
-- try/catch : always be very specific about what to catch, so the errors will not be eaten up. 
+Usage example:
 
-- window.onerror() : by default the error messages are already logged into the console. We decided not to do anything further related to this.   
+```javascript
+<... ng-onclick="catcher(my_onclick_handler);" ...>  
+```
+
+### Guidelines for synchronous try/catch blocks
+
+There are essentially two rules here:
+- always be specific about what error conditions you are catching; and
+- make sure that you throw unhandled exceptions.
+
+```javascript
+try {
+  ...do stuff
+}
+catch (e) {
+  if (e is some type of error) {
+    ...handle it
+  }
+  else if (e is some other type of error) {
+    ...handle it
+  }
+  else {
+    // we encountered an error we were not expecting
+    throw e;
+  }
+}
+```
+
+### Guideline for Angular components
+
+Decorate Angular's default `$exceptionHandler` service. See:
+- [Official guide](https://docs.angularjs.org/api/ng/service/$exceptionHandler)
+- [Unofficial style guide](https://github.com/johnpapa/angular-styleguide/blob/master/a1/README.md#exception-handling)
+
+> Note 1: We should explore this as a place for calling our `catch_all` function.
+
+> Note 2: According to the official guide there are some cases (event listeners) where Angular's handler is not called.
+
+### Guideline for window.onerror
+
+The `window.onerror` handler may be called by the browser for many error conditions outside of the scope of our applications, therefore we have decided that we do not want to alter the default `onerror` handler or use it with our `catch_all` handler. There are also known browser compatibility issues at the time of writing this guideline. The default `onerror` handler typically logs messages to the console, which is sufficient for our purposes.
 
 ### References
 - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
