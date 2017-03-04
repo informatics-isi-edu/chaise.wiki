@@ -9,58 +9,183 @@ This is a guide for people who develop Chaise. Because this is not an exhaustive
 - If you know an Angular expression won't change its value after the first digest (e.g. displaying an ERMrest table name), prepend the binding with `::` to benefit from one-time binding. For more details about this, see the One-Time Binding section of the [doc on Angular expressions](https://docs.angularjs.org/guide/expression).
 
 ## Error Handling
-### Asynchronous calls:
-- Single promise: always have the catch clause to handle specific errors, and second catch for catching all errors. Example: 
+
+### Guidelines for promise chains
+
+The general guidelines for handling errors in promises are that:
+- do not let your handlers "eat" any unhandled errors, _always_ throw an unhandled error so that later catch blocks may handle it;
+- always conclude any promise chain with `catch(catch_all)` our _if everything else fails_ error handler.
+
+### Promise with success, reject, and catch handlers
+
+One style when working with a single promise is to use success, reject, and "catch" handlers. The `catch` function is just a syntactic sugar for `then(null, function)` where the success handler is not given.
 
 ```javascript
-\\ convention
-promise.then(handle_success, handle_reject).catch(handle_my_errors).catch(catch_all);
-
-\\ handle_my_errors
-function handle_my_errors(err) {
-    // handle the specific errors 
-
-    // Always throw the error for the catch_all at the end of the function
+promise.then(
+  function(result) {
+    // this handler will get called if the promise was resolved
+    ...
+  },
+  function(err){
+    // this handler will get called if the promise was rejected
+    ...
+    // as a general practice, conclude by throwing any unhandled error
+    throw err; 
+  }
+).catch(
+  function(err) {
+    // this handler will get called if:
+    //   - the success handler threw an exception, OR...
+    //   - the reject handler throw an exception
+    // this can be useful for adding some common error handling logic
+    // for errors that could be raised by either of the previous handlers
+    ...
+    // again as a general practice, conclude by throwing unhandled error
     throw err;
-}
+  }
+).catch(
+  // always conclude a promise chain with our common catch_all
+  catch_all
+);
+```
 
-\\ catch all error cases service 
-catch_all() {
-  
-}
+The above convention should run logically like the following:
 
-\\ the above convention should run logically like the following:
+```
 try:
   resp = http.method()
   if resp.status = 200
     handle_success();
-  else handle_reject();
+  else
+    handle_reject();
 except my_errors:
   handle_my_errors();
 except *
   catch_all();
-
 ```
 
-- promise chaining: 
-  - One `.catch(catch_all)` at the end of the chain 
-  - Each promise can have its own handle_reject() and its own error handling(). 
-  - Note: We can't simply throw different errors in different promise context and have them handled centrally, since there is no way to pass the right context to the error handling code. E.g., The error handling has to be done at the appropriate position of the catch clauses along the promise chain.
+### Promise with success and catch handlers
+
+An alternate style for working with a single promise is to use only success and catch handlers. One advantage of this style is that a single reject handler defined in the `catch` block which handles _both_ a rejected promise or any exceptions thrown by the success block.
+
+```javascript
+promise.then(
+  function(result) {
+    // this handler will get called if the promise was resolved
+    ...
+  }
+).catch(
+  function(err) {
+    // this handler will get called if:
+    //  - the original promise was rejected, OR...
+    //  - the success handler threw an exception
+    ...
+    // as a general practice, conclude by throwing any unhandled error
+    throw err; 
+  }
+).catch(
+  // always conclude a promise chain with our common catch_all
+  catch_all
+);
+```
+
+### Promise chaining with single catch (plus catch_all)
+
+One style for handling errors in a promise chain is to first chain all of your success blocks and then conclude with a catch for your particular errors and finally a catch_all if all else has failed. The advantage of this style is that it is relatively easy to read and is logically similar to a try/catch block that has (depending on the language, one or more) catch block(s) at the end.
 
 ```
 promise.then(
-  handle_success1(){
-    // ...  
-    promise.then(handle_success2, handle_reject2).catch(handle_my_errors2)
-  }, 
-  handle_reject1(){
-    // ...
-    promise.then(handle_success3, handle_reject3).catch(handle_my_errors3)  
+  function(result) {
+    // handle the first response
+    ...
   }
-).catch(handle_my_errors1)
-.catch(catch_all);
+).then(
+  function(result) {
+    // handle the next response
+    ...
+  }
+).then(
+  function(result) {
+    // handle the next response
+    ...
+  }
+).catch(
+  function(err) {
+    // handle any upstream errors from any of the promises being rejected or 
+    // any exceptions thrown within any of the success handlers.
 
-```    
+    // you might want conditional checks for different categories of error
+    // conditions.
+    if (...) {
+      // handle error case 1
+      ...
+      return; // if you resolved the error, return
+    }
+    if (...) {
+      // handle error case 2
+      ...
+      return; // if you resolved the error, return
+    }
+    // if none of the above error handling blocks resolved the error.
+    // then make sure to throw the error again, as usual.
+    throw err;
+  }
+).catch(
+  // always conclude a promise chain with our common catch_all
+  catch_all
+);
+```
+
+### Promise chaining with interleaved catches (plus catch_all)
+
+When it is possible to recover from an error, you may want to interleave catch blocks so that subsequent success blocks may execute.
+
+```
+promise.then(
+  function(result) {
+    // handle the first response
+    ...
+  }
+).catch(
+  function(err) {
+    // handle a recoverable error
+    ...
+
+    // if the error could not be recovered from, then you will need to
+    // throw the error again so that the next reject/catch handler will
+    // process it, and so that it will skip any success handlers.
+    throw err;
+
+    // if the error was recovered from, you may need to return something
+    // based on what the next success handler expects. Otherwise you can
+    // return without a return parameter or technically the function could
+    // terminate without any return statement (again, so long as the next
+    // success handler is expecting no required parameters).
+    return;
+  }
+).then(
+  function(result) {
+    // handle the next response
+    ...
+  }
+).then(
+  function(result) {
+    // handle the next response
+    ...
+  }
+).catch(
+  function(err) {
+    // handle any upstream errors that were not previously recovered from.
+    ...
+
+    // as usual, if the error could not be handled in this block, throw it again.
+    throw err;
+  }
+).catch(
+  // always conclude a promise chain with our common catch_all
+  catch_all
+);
+```
 
 ### Synchronous code / Event-handling cases
 - For event-handling cases (e.g. onClick(), setTimer(), etc.) : call a wrapper function that will wrap your function with catch_all
