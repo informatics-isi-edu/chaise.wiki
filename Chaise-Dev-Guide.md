@@ -35,8 +35,8 @@ promise.then(
 ).catch(
   function(err) {
     // this handler will get called if:
-    //   - the success handler threw an exception, OR...
-    //   - the reject handler throw an exception
+    //   - the success handler threw an exception, or...
+    //   - the previous reject handler threw an exception
     // this can be useful for adding some common error handling logic
     // for errors that could be raised by either of the previous handlers
     ...
@@ -51,7 +51,7 @@ promise.then(
 
 The above convention should run logically like the following:
 
-```
+```python
 try:
   resp = http.method()
   if resp.status = 200
@@ -66,7 +66,7 @@ except *
 
 ### Promise with success and catch handlers
 
-An alternate style for working with a single promise is to use only success and catch handlers. One advantage of this style is that a single reject handler defined in the `catch` block which handles _both_ a rejected promise or any exceptions thrown by the success block.
+An alternate style for working with a single promise is to use only success and catch handlers. One advantage of this style is that a single reject handler defined in the `catch` block will handle _both_ a rejected promise or any exceptions thrown by the success block.
 
 ```javascript
 promise.then(
@@ -93,7 +93,7 @@ promise.then(
 
 One style for handling errors in a promise chain is to first chain all of your success blocks and then conclude with a catch for your particular errors and finally a catch_all if all else has failed. The advantage of this style is that it is relatively easy to read and is logically similar to a try/catch block that has (depending on the language, one or more) catch block(s) at the end.
 
-```
+```javascript
 promise.then(
   function(result) {
     // handle the first response
@@ -115,7 +115,8 @@ promise.then(
     // any exceptions thrown within any of the success handlers.
 
     // you might want conditional checks for different categories of error
-    // conditions.
+    // conditions. This is actually true of any error handling blocks of course,
+    // but in this example it is particularly worth noting.
     if (...) {
       // handle error case 1
       ...
@@ -140,7 +141,7 @@ promise.then(
 
 When it is possible to recover from an error, you may want to interleave catch blocks so that subsequent success blocks may execute.
 
-```
+```javascript
 promise.then(
   function(result) {
     // handle the first response
@@ -160,8 +161,9 @@ promise.then(
     // based on what the next success handler expects. Otherwise you can
     // return without a return parameter or technically the function could
     // terminate without any return statement (again, so long as the next
-    // success handler is expecting no required parameters).
-    return;
+    // success handler is expecting no required parameters). In this example,
+    // the next handler expects a result.
+    return recovered_result;
   }
 ).then(
   function(result) {
