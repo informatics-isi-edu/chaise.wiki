@@ -50,7 +50,7 @@
 
 ***
 
-* **Extending webauthn cookie duration**
+### **Extending webauthn cookie duration**
 
   By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
 
@@ -79,4 +79,21 @@
 
 ```
   update webauthn2_globus_auth.session set expires='2017-12-31' where key='EwUuy327498dDfuidY32djh3';
+```
+
+### Give isrd-tester group write access 
+* login to the server
+* run the following command to access the db directly
+```
+sudo su -
+su - ermrest
+psql <catalog name>
+```
+* give isrd-tester group write access to a specific catalog
+
+```
+INSERT INTO _ermrest.meta (key, value) VALUES ('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d');
+
+-- run the following command to view the current acl
+ select value, array_agg(key) from _ermrest.meta group by value;
 ```
