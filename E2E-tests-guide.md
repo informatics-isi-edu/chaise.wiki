@@ -422,9 +422,21 @@ To run a set of specs in parallel you can set some flags in the `protractor.conf
 
 {
    ..
-   "shardTestFiles": true,
-   "maxInstances": 5 //No of instances
+   "parallel": 3, //No of instances or just set it to true for default (4)
    ..
 }
 
 ``` 
+
+You can see an example [here](https://github.com/informatics-isi-edu/chaise/blob/parallel-test/test/e2e/specs/record/data-dependent/protractor.conf.js#L16).
+
+Internally the `parallel` property gets resolved to number of instances and enabling/disabling sharding.
+
+```js
+if (options.parallel) {
+    config.capabilities.shardTestFiles = true;
+    config.capabilities.maxInstances = typeof options.parallel == 'number' ? options.parallel : 4;
+}
+```
+
+You can see the code [here](https://github.com/informatics-isi-edu/chaise/blob/parallel-test/test/e2e/utils/protractor.configuration.js)
