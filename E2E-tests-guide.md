@@ -413,3 +413,18 @@ describe("Setting Login cookie", function() {
 You should try to put the performLogin function inside an `it` statement or `beforeAll`/`beforeEach` statement, so that it is executed in the flow of test.
 
 **NOTE**: Our Travis environment doesn't uses HTTPS for CHAISE. When we setup the cookie we set the secure flag in the path for cookie depending on environment. [Reference](http://resources.infosecinstitute.com/securing-cookies-httponly-secure-flags/#gref)
+
+## Test Parallelization
+
+To run a set of specs in parallel you can set some flags in the `protractor.conf.js`.
+
+```js
+
+{
+   ..
+   "shardTestFiles": true,
+   "maxInstances": 5 //No of instances
+   ..
+}
+
+``` 
