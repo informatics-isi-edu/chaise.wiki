@@ -89,6 +89,9 @@ sudo su -
 su - ermrest
 # get a list of catalog
 psql -l 
+# (or if you only have a catalog number, log in as ermrest user and check the `simple_registry` table)
+psql ermrest 
+SELECT * FROM simple_registry;
 # access a specific catalog
 psql <catalog name>
 ```
