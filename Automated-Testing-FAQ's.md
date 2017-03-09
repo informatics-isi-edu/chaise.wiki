@@ -85,15 +85,23 @@
 * login to the server
 * run the following command to access the db directly
 ```
+ssh dev.isrd.isi.edu
 sudo su -
 su - ermrest
+# get a list of catalog
+psql -l 
+# access a specific catalog
 psql <catalog name>
 ```
 * give isrd-tester group write access to a specific catalog
 
 ```
-INSERT INTO _ermrest.meta (key, value) VALUES ('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d');
+INSERT INTO _ermrest.meta (key, value) VALUES 
+('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
+('write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
+('schema_write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d')
+ON CONFLICT DO NOTHING;
 
--- run the following command to view the current acl
- select value, array_agg(key) from _ermrest.meta group by value;
+/* run the following command to view the current acl */
+select value, array_agg(key) from _ermrest.meta group by value;
 ```
