@@ -82,8 +82,7 @@
 ```
 
 ### Give isrd-tester group write access 
-* login to the server
-* run the following command to access the db directly
+* login to the server and run the following command to access the db directly
 ```
 ssh dev.isrd.isi.edu
 sudo su -
