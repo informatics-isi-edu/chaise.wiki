@@ -20,7 +20,7 @@
 
 * **There are errors with the import module 'ermrest-data-utils' importing schemas in the test**
 
-    > This is mostly because of some changes in the `ermrest-data-utils` module. Just update it using command `npm update ermrest-data-utils`
+    > This is mostly because of some changes in the `ermrest-data-utils` module. Just update it ~~using command `npm update ermrest-data-utils`~~ by pulling from master.
 
 ***
 
