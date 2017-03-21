@@ -255,6 +255,14 @@ The `window.onerror` handler may be called by the browser for many error conditi
 - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
 - This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
 
+### Guidelines to Handle 401(Unauthorized) Error
+
+To handle 401 errors returned from ermrestjs, we should use a common callback function. The approach is simple.
+Chaise will subscribe to 401 errors by registering a callback in ermrest.js. If `http.js` encounters any 401, it will stop firing any more http requests and call the registered chaise function for the handling passing it a SUCCESS and ERROR callback. 
+
+The **Chaise** function will follow the login process and accordingly call the SUCCESS or ERROR callback passed to it by **ermrestjs** to notify that it is done handling the case. If the SUCCESS callback is called then `http.js` should reissue all other http requests that erred on 401.
+
+The chaise function will be a global error handler which should be a part of the `errorService` module. It should be called once the app initializes and should be able to differentiate and handle cases like whether the user was logged in or the session expired.
 
 ## General 
 
