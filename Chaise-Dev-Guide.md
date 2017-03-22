@@ -229,7 +229,7 @@ function catcher(fn) {
 Usage example:
 
 ```javascript
-<... event-type="catcher(my_event_handler_fn);" ...>  
+<... event_type="catcher(my_event_handler_fn);" ...>  
 ```
 
 ### Guideline for window.onerror
