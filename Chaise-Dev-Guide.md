@@ -13,8 +13,8 @@ This is a guide for people who develop Chaise. Because this is not an exhaustive
 ### Guidelines for promise chains
 
 The general guidelines for handling errors in promises are that:
-- do not let your handlers "eat" any unhandled errors, _always_ throw an unhandled error so that later catch blocks may handle it;
-- always conclude any promise chain with `catch(catch_all)` our _if everything else fails_ error handler.
+- do not let your handlers "silence" any unhandled errors, _always_ throw an unhandled error so that later catch blocks may handle it;
+- even when you do not have any (or any _more_) catch blocks, throw an unhandled error so that the general exception handler service can handle it.
 
 ### Promise with success, reject, and catch handlers
 
@@ -41,11 +41,9 @@ promise.then(
     // for errors that could be raised by either of the previous handlers
     ...
     // again as a general practice, conclude by throwing unhandled error
+    // this will be caught and handled by app-wide exceptionHandler function
     throw err;
   }
-).catch(
-  // always conclude a promise chain with our common catch_all
-  catch_all
 );
 ```
 
@@ -60,8 +58,6 @@ try:
     handle_reject();
 except my_errors:
   handle_my_errors();
-except *
-  catch_all();
 ```
 
 ### Promise with success and catch handlers
@@ -83,15 +79,12 @@ promise.then(
     // as a general practice, conclude by throwing any unhandled error
     throw err; 
   }
-).catch(
-  // always conclude a promise chain with our common catch_all
-  catch_all
 );
 ```
 
-### Promise chaining with single catch (plus catch_all)
+### Promise chaining with single catch
 
-One style for handling errors in a promise chain is to first chain all of your success blocks and then conclude with a catch for your particular errors and finally a catch_all if all else has failed. The advantage of this style is that it is relatively easy to read and is logically similar to a try/catch block that has (depending on the language, one or more) catch block(s) at the end.
+One style for handling errors in a promise chain is to first chain all of your success blocks and then conclude with a catch for your particular errors. The advantage of this style is that it is relatively easy to read and is logically similar to a try/catch block that has (depending on the language, one or more) type-specific catch block(s) at the end.
 
 ```javascript
 promise.then(
@@ -131,13 +124,10 @@ promise.then(
     // then make sure to throw the error again, as usual.
     throw err;
   }
-).catch(
-  // always conclude a promise chain with our common catch_all
-  catch_all
 );
 ```
 
-### Promise chaining with interleaved catches (plus catch_all)
+### Promise chaining with interleaved catches
 
 When it is possible to recover from an error, you may want to interleave catch blocks so that subsequent success blocks may execute.
 
@@ -183,34 +173,7 @@ promise.then(
     // as usual, if the error could not be handled in this block, throw it again.
     throw err;
   }
-).catch(
-  // always conclude a promise chain with our common catch_all
-  catch_all
 );
-```
-
-### Guidelines for asynchronous event-handling functions
-
-All event handlers in Chaise should be wrapped with the `catcher` function to ensure that no unhandled exceptions escape our catch_all function.
-
-These event handlers come in many forms such as `onClick(fn)`, `setTimer(fn)`, etc. No unwrapped function should be passed to a Javascript or Angular event handler of any type.
-
->Note that we have not currently defined the exact implementation for this catcher function. The rough sketch of this function follows. We should also decide if this should be an Angular provider of some form.
-
-```javascript
-function catcher(fn) {
-  try {
-    fn.apply(this, arguments);
-  } catch (e) {
-    catch_all();
-  }
-}
-```
-
-Usage example:
-
-```javascript
-<... ng-onclick="catcher(my_onclick_handler);" ...>  
 ```
 
 ### Guidelines for synchronous try/catch blocks
@@ -239,17 +202,39 @@ catch (e) {
 
 ### Guideline for Angular components
 
-Decorate Angular's default `$exceptionHandler` service. See:
+Angular has a common exception handler service, `$exceptionHandler`. For reference:
 - [Official guide](https://docs.angularjs.org/api/ng/service/$exceptionHandler)
 - [Unofficial style guide](https://github.com/johnpapa/angular-styleguide/blob/master/a1/README.md#exception-handling)
 
-> Note 1: We should explore this as a place for calling our `catch_all` function.
+Chaise overrides the default implementation of the `$exceptionHandler` service. All or almost all of Chaise should be implemented within the Angular framework and therefore uncaught exceptions from any function, callback, promise chain etc., will be caught and handled by the common `$exceptionHandler` service function.
 
-> Note 2: According to the official guide there are some cases (event listeners) where Angular's handler is not called.
+### Guidelines for non-Angular asynchronous event-handling functions
+
+In general, we should only implement event-handling functions within the Angular framework. However, in the event that we must implement an event-handler outside of Angular, it must be wrapped so that the same exception handling logic is invoked.
+
+>Note that we have not currently defined the exact implementation for this catcher function. The rough sketch of this function follows. We should also decide if this should be an Angular provider of some form.
+
+```javascript
+function catcher(fn) {
+  try {
+    fn.apply(this, arguments);
+  } catch (e) {
+    // call the $exceptionHandler service here
+    // or call the same function called internally
+    // by the $exceptionHandler
+  }
+}
+```
+
+Usage example:
+
+```javascript
+<... event-type="catcher(my_event_handler_fn);" ...>  
+```
 
 ### Guideline for window.onerror
 
-The `window.onerror` handler may be called by the browser for many error conditions outside of the scope of our applications, therefore we have decided that we do not want to alter the default `onerror` handler or use it with our `catch_all` handler. There are also known browser compatibility issues at the time of writing this guideline. The default `onerror` handler typically logs messages to the console, which is sufficient for our purposes.
+The `window.onerror` handler may be called by the browser for many error conditions outside of the scope of our applications, therefore we have decided that we do not want to alter the default `onerror` handler. There are also known browser compatibility issues at the time of writing this guideline. The default `onerror` handler typically logs messages to the console, which is sufficient for our purposes.
 
 ### References
 - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
