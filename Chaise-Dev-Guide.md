@@ -176,6 +176,9 @@ promise.then(
 );
 ```
 
+### Special Case: $uibModal
+The promise used to create an instance of $uibModal is rejected if the user dismisses the modal. Unless you have logic for when the modal is dismissed, there's no need to attach an error callback to this promise. There's also no need to add a `.catch()` because `$exceptionHandler` will handle any errors in the success callback.
+
 ### Guidelines for synchronous try/catch blocks
 
 There are essentially two rules here:
