@@ -30,3 +30,61 @@ DETAIL:  Key (key, value)=(content_write_user, https://auth.globus.org/9d596ac6-
 ```
 
 Anyone can do this for any catalog they create.
+
+### **Extending webauthn cookie duration**
+
+  By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
+
+* If you don't have your webauthn cookie yet, get it by:
+   - Going to [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/).
+   - Log in.
+   - Open your browser's console and type `$.cookie("webauthn")`. Your cookie will be returned in the console.
+* Log in to a machine (e.g. dev.isrd.isi.edu) and become the root user.
+
+```
+  ssh dev.isrd.isi.edu
+  sudo su -
+```
+* Switch to the ermrestddl user.
+
+```
+  su - ermrestddl
+```
+* Access the list of sessions from webauthn.
+
+```
+  psql webauthn
+  select * from webauthn2_globus_auth.session;
+```
+* Set your new expiration timestamp for your cookie. In the following example, my cookie is       `EwUuy327498dDfuidY32djh3` and I want it expire on `2017-12-31`.
+
+```
+  update webauthn2_globus_auth.session set expires='2017-12-31' where key='EwUuy327498dDfuidY32djh3';
+```
+
+### Give isrd-tester group write access 
+* login to the server and run the following command to access the db directly
+```
+ssh dev.isrd.isi.edu
+sudo su -
+su - ermrest
+# get a list of catalog
+psql -l 
+# (or if you only have a catalog number, log in as ermrest user and check the `simple_registry` table)
+psql ermrest 
+SELECT * FROM simple_registry;
+# access a specific catalog
+psql <catalog name>
+```
+* give isrd-tester group write access to a specific catalog
+
+```
+INSERT INTO _ermrest.meta (key, value) VALUES 
+('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
+('write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
+('schema_write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d')
+ON CONFLICT DO NOTHING;
+
+/* run the following command to view the current acl */
+select value, array_agg(key) from _ermrest.meta group by value;
+```
