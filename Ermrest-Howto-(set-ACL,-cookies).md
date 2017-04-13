@@ -74,10 +74,10 @@ select value, array_agg(key) from _ermrest.meta group by value;
   ssh dev.isrd.isi.edu
   sudo su -
 ```
-* Switch to the ermrestddl user.
+* Switch to the ermrest user.
 
 ```
-  su - ermrestddl
+  su - ermrest
 ```
 * Access the list of sessions from webauthn.
 
