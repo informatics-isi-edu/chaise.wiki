@@ -176,32 +176,20 @@ promise.then(
 );
 ```
 
+### Guideline for $exceptionHandler
+
+The angularJS global exception handler, `$exceptionHandler`, is used as the final catch for exceptions in the `chaise` applications. Any exceptions that need to be handled in a common way should throw and exception and leave it to the angular service to catch them. A function is registered with `$exceptionHandler` to manage how we want general cases to be handled.
+
 ### Special Case: $uibModal
 The promise used to create an instance of $uibModal is rejected if the user dismisses the modal. Unless you have logic for when the modal is dismissed, there's no need to attach an error callback to this promise. There's also no need to add a `.catch()` because `$exceptionHandler` will handle any errors in the success callback.
 
 ### Guidelines for synchronous try/catch blocks
 
-There are essentially two rules here:
-- always be specific about what error conditions you are catching; and
-- make sure that you throw unhandled exceptions.
+This section is deprecated. We now rely on a registered function with the global exception handler in angular JS ($exceptionHandler).
 
-```javascript
-try {
-  ...do stuff
-}
-catch (e) {
-  if (e is some type of error) {
-    ...handle it
-  }
-  else if (e is some other type of error) {
-    ...handle it
-  }
-  else {
-    // we encountered an error we were not expecting
-    throw e;
-  }
-}
-```
+~~There are essentially two rules here:~~
+~~- always be specific about what error conditions you are catching; and~~
+~~- make sure that you throw unhandled exceptions.~~
 
 ### Guideline for Angular components
 
@@ -213,27 +201,7 @@ Chaise overrides the default implementation of the `$exceptionHandler` service. 
 
 ### Guidelines for non-Angular asynchronous event-handling functions
 
-In general, we should only implement event-handling functions within the Angular framework. However, in the event that we must implement an event-handler outside of Angular, it must be wrapped so that the same exception handling logic is invoked.
-
->Note that we have not currently defined the exact implementation for this catcher function. The rough sketch of this function follows. We should also decide if this should be an Angular provider of some form.
-
-```javascript
-function catcher(fn) {
-  try {
-    fn.apply(this, arguments);
-  } catch (e) {
-    // call the $exceptionHandler service here
-    // or call the same function called internally
-    // by the $exceptionHandler
-  }
-}
-```
-
-Usage example:
-
-```javascript
-<... event_type="catcher(my_event_handler_fn);" ...>  
-```
+In general, we should only implement event-handling functions within the Angular framework. However, in the event that we must implement an event-handler outside of Angular, `window.onerror` will handle this.
 
 ### Guideline for window.onerror
 
