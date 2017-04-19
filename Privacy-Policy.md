@@ -1,28 +1,33 @@
 # Privacy Policy
 
-This policy provides information on how information is collected and used by data management platforms build on the DERIVA platform, created by the University of Southern California. Additional policy may apply for specific DERIVA deployments.  DERIVA and its applications may gather information from your use in order to improve your user experience and provide certain functionality. 
+This site is built on the DERIVA data management platform developed by the University of Southern California.  DERIVA and its applications may gather information from your use in order to improve your user experience and provide certain functionality. This policy provides information on how information is collected and used by data management platforms build on the DERIVA platform, created by the University of Southern California. Additional policy may apply for specific DERIVA deployments.  
 
 ## Types Of Information Collected
 
 ### Personal Information
-When interacting with this site, use of certain features may require you to register or sign in using an account managed by a third party identity provider such as Google, ORCHID, or Globus. As part of the registration process we may ask for and store personally identifying information such as your name, a verifiable email address, or phone number.
+When interacting with DERIVA, use of certain features may require you to register or sign in using an account managed by a third party identity provider such as Google, ORCHID, or Globus. As part of the registration process we may ask for and store personally identifying information such as your name, a verifiable email address, or phone number.
 
 In addition, you may be required to provide additional Personal Information, such as your real name, a phone number, and an address, when joining certain groups, depending on the policies set by that group’s administrators.
 
 ### Usage Data
 
-When interacting with our service, we may track and store details about your interactions including what records are search and viewed, data downloaded, time spend on each page, the user interface functions used. This information may include personal information.  Information may be collected via tools run within a web browser, or tools provided by USC that you download and run from personal computers.
+When using DERIVA, we may track and store details about your interactions including what records are searched and viewed, what data downloaded, time spend on each page, the user interface functions used. This information may include personal information.  Information may be collected via tools run within a web browser, or tools provided by USC that you download and run from computers you own.
 
-This usage data may be stored by a third party provider such as Google Analytics. In this case, no personally identifying information will be included with the usage data.
+Usage data may be stored by a third party provider such as Google Analytics. In this case, no personally identifying information will be included with the usage data.
 
 ## Use of Data
+Data is collected in order to improve your user experience and to the overall function of the DERIVA software.
+
+### Personalization of Features
+Data collected may be used to personalize your user experience based on your actions.  Data may also be aggregated with other data to improve the experience of other users of a DERIVA based system without including any personally identifiable information.  
+
 
 
 The data we collect may be used to personalize the functions of the 
 ### System Inprovement
 
 Data 
-### Personalization of Features
+
 
 We may use 
 
@@ -52,7 +57,13 @@ In particular, we use Google Analytics to help analyze data about how people use
 
 # Sharing of Information
 
-In some situations, we may share personalized information with the sponsor of a site.  In these 
+## Sharing with other Users
+
+DERIVA may allow you to collaborate with other users by sharing usage data. Such sharing will only be done with explicit permission from a user.
+
+## Sharing with Deployment Sponsors
+
+In some situations, we may share personalized information with the sponsor of a site.  In these. 
 # Data Retention
 
 Usage data collected by our applications may be retained indefinitely. 
