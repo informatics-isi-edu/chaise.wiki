@@ -42,19 +42,10 @@ You may disable any cookies already stored on your computer, but this may interf
 
 In particular, we use Google Analytics to help analyze data about how people use our website to help us continually improve the application.
 
-## This application WILL:
-
-- Remember searches and records you have previously visited
-
-
 ## This application MAY:
 
 - Require you to create and log in with an account to perform certain functions, such as downloading data. In this case,  your email address would be required to authenticate your account. We will not use this or distribute this email for any purpose other than the use of this application.
-- Track your activities once logged in for the purposes of customizing your user experience. This data will be maintained by Information Sciences Institute and will not be released to third parties.
 
-## This application WILL NOT:
-
-- Share any personal information with third parties.
 
 # Sharing of Information
 
