@@ -21,8 +21,6 @@ Data is collected in order to improve your user experience and to the overall fu
 ### Personalization of Features
 Data collected may be used to personalize your user experience based on your actions.  Data may also be aggregated with other data to improve the experience of other users of a DERIVA based system without including any personally identifiable information.  
 
-
-
 The data we collect may be used to personalize the functions of the 
 ### System Inprovement
 
@@ -37,14 +35,17 @@ Need to say that we may provide data to sponsor (such as NIH) for purposes of fo
 
 ## Cookies for usage data
 
-We use cookies to track how visitors use this application and to provide some of its functionality. You may disable any cookies already stored on your computer, but this may interfere with this application's usability.
+We use cookies to track how visitors use this application and to provide some of its functionality. 
+Cookies are small text files that are placed on your machine to help the DERIVA provide a better user experience. In general, cookies are used to retain user preferences, store information for things like shopping carts, and provide anonymized tracking data to third party applications like Google Analytics.
+
+You may disable any cookies already stored on your computer, but this may interfere with this application's usability.
 
 In particular, we use Google Analytics to help analyze data about how people use our website to help us continually improve the application.
 
 ## This application WILL:
 
 - Remember searches and records you have previously visited
-- Remember whether you have previously accepted cookies
+
 
 ## This application MAY:
 
@@ -67,3 +68,7 @@ In some situations, we may share personalized information with the sponsor of a 
 # Data Retention
 
 Usage data collected by our applications may be retained indefinitely. 
+
+## Third-Party Sites
+The Services may include links to other websites and storage providers. You should consult the respective privacy policies of these third-party sites. This Privacy Policy does not apply to, and we cannot control the activities of, such other websites.
+
