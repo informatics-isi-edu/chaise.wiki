@@ -1,22 +1,24 @@
 # Privacy Policy
 
-This policy provides information on information our website may gather from your visit in order to improve your user experience and provide certain functionality. We emphasize that we will never share this information with third parties.
+This policy provides information on how information is collected and used by data management platforms build on the DERIVA platform, created by the University of Southern California. Additional policy may apply for specific DERIVA deployments.  DERIVA and its applications may gather information from your use in order to improve your user experience and provide certain functionality. 
 
 ## Types Of Information Collected
 
 ### Personal Information
-When interacting with this site, use of certain features may require you to register with our service, or sign in using an account managed by a third party identity provider. As part of the registration process we may ask for and store personally identifying information such as your name, a verifiable email address, or phone number.
+When interacting with this site, use of certain features may require you to register or sign in using an account managed by a third party identity provider such as Google, ORCHID, or Globus. As part of the registration process we may ask for and store personally identifying information such as your name, a verifiable email address, or phone number.
 
-The Personal Information you will be required to provide consists of your name (though this need not be your real name, but rather whatever name by which you want to be known to the Service and other users) and a verifiable email address (which may be a work or anonymous email address). In addition, you may be required to provide additional Personal Information, such as your real name, a phone number, and an address, when joining certain groups, depending on the policies set by that group’s administrators.
+In addition, you may be required to provide additional Personal Information, such as your real name, a phone number, and an address, when joining certain groups, depending on the policies set by that group’s administrators.
 
 ### Usage Data
 
-When interacting with our service, we may track and store your interactions with the service including what records are search and viewed, data downloaded, time spend on each page, the user interface functions used. This information may include personal information.  Information may be collected via tools run within a web browser, or tools provided by USC that you download and run from personal computers.
+When interacting with our service, we may track and store details about your interactions including what records are search and viewed, data downloaded, time spend on each page, the user interface functions used. This information may include personal information.  Information may be collected via tools run within a web browser, or tools provided by USC that you download and run from personal computers.
 
 This usage data may be stored by a third party provider such as Google Analytics. In this case, no personally identifying information will be included with the usage data.
 
 ## Use of Data
 
+
+The data we collect may be used to personalize the functions of the 
 ### System Inprovement
 
 Data 
@@ -24,8 +26,8 @@ Data
 
 We may use 
 
-Marketing
-
+### Marketing
+We may use perusal information to notify you 
 Need to say that we may provide data to sponsor (such as NIH) for purposes of follow up.  In facebase case, do we need an additional disclaimer?
 
 ## Cookies for usage data
@@ -48,7 +50,9 @@ In particular, we use Google Analytics to help analyze data about how people use
 
 - Share any personal information with third parties.
 
+# Sharing of Information
+
+In some situations, we may share personalized information with the sponsor of a site.  In these 
 # Data Retention
 
 Usage data collected by our applications may be retained indefinitely. 
-
