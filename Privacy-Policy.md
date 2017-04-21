@@ -26,11 +26,7 @@ Data collected may be used to personalize your user experience based on your act
 Data collected about your interactions with DERIVA based systems may be used by the DERIVA developers to improve the design and implementation of DERIVA function, or to evaluate and test new DERIVA features.
 
 ### Marketing
-We may use perusal information to notify you of system updates and status. 
-
-
-_Need to say that we may provide data to sponsor (such as NIH) for purposes of follow up.  In facebase case, do we 
- need an additional disclaimer?_
+We may use personal information to notify you of system updates and status. 
 
 ## Cookies for usage data
 
