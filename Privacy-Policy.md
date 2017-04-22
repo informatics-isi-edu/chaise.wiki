@@ -15,6 +15,9 @@ When using DERIVA, we may track and store details about your interactions includ
 
 Usage data may be stored by a third party provider such as Google Analytics. In this case, no personally identifying information will be included with the usage data.
 
+### Data and Metadata
+In order to deliver data management services, DERIVA based platforms may store information about data (metadata), or the data itself.  This data my be located in a third party storage provider (e.g. Amazon Web Services, Microsoft Azure). In these cases, data will be sorted using best practice access control and security and access will not be provided to the storage provider. 
+
 ## Use of Data
 Data is collected in order to improve your user experience and to the overall function of the DERIVA software.
 
@@ -26,7 +29,7 @@ Data collected may be used to personalize your user experience based on your act
 Data collected about your interactions with DERIVA based systems may be used by the DERIVA developers to improve the design and implementation of DERIVA function, or to evaluate and test new DERIVA features.
 
 ### Marketing
-We may use personal information to notify you of system updates and status. 
+We may use personal information to notify you of system updates and status. In addition, information about system usage may be provided to the sponsor to the DERIVER site who may use this information to contact you with regards to assessing the system utility and usage. 
 
 ## Cookies for usage data
 
