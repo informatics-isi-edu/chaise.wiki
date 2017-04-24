@@ -38,9 +38,9 @@ Cookies are small text files that are placed on your machine to help the DERIVA 
 
 You may disable any cookies already stored on your computer, but this may interfere with this application's usability.
 
-# Sharing of Information
+## Sharing of Information
 
-## Sharing with other Users
+### Sharing with other Users
 
 DERIVA may allow you to collaborate with other users by sharing usage data. Such sharing will only be done with explicit permission from a user.
 
@@ -48,9 +48,14 @@ DERIVA may allow you to collaborate with other users by sharing usage data. Such
 
 In some situations, we may share personalized information with the sponsor of a site.  Notice will be provided if sharing of this information with a sponsor is a condition of use.
 
-# Data Retention
+## Mode and place of processing the Data
+###Methods of processing
 
-Usage data collected by our applications may be retained indefinitely. 
+USC processes the Data of Users in a proper manner and shall take appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. The Data processing is carried out using computers and/or IT enabled tools, following organizational procedures and modes strictly related to the purposes indicated. In addition to USC, in some cases, the Data may be accessible to certain types of persons in charge, involved with the operation of the site (administration, legal, system administration) or external parties (such as third party technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, if necessary, as Data Processors by the Owner. 
+
+### Place
+
+The Data is processed at the Data Controller's operating offices and in any other places where the parties involved with the processing are located. For further information, please contact the Data Controller.
 
 ## Third-Party Sites
 The Services may include links to other websites and storage providers. You should consult the respective privacy policies of these third-party sites. This Privacy Policy does not apply to, and we cannot control the activities of, such other websites.
