@@ -48,8 +48,12 @@ DERIVA may allow you to collaborate with other users by sharing usage data. Such
 
 In some situations, we may share personalized information with the sponsor of a site.  Notice will be provided if sharing of this information with a sponsor is a condition of use.
 
-## Mode and place of processing the Data
+## Data retention
+Usage data collected by our applications may be retained indefinitely. 
 
+Data and Metadata stored within a DERIVA system may be stored even after deletion for purposes of backup and recovery for a period to time that will be stated for each DERIVA deployment.
+
+## Mode and place of processing the Data
 ### Methods of processing
 
 USC processes the Data of Users in a proper manner and shall take appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. The Data processing is carried out using computers and/or IT enabled tools, following organizational procedures and modes strictly related to the purposes indicated. In addition to USC, in some cases, the Data may be accessible to certain types of persons in charge, involved with the operation of the site (administration, legal, system administration) or external parties (such as third party technical service providers, mail carriers, hosting providers, IT companies, or communications agencies) appointed, if necessary, as Data Processors by the Owner. 
