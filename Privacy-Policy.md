@@ -1,6 +1,6 @@
 # Privacy Policy
 
-This site is built on the DERIVA data management platform developed by the University of Southern California.  DERIVA and its applications may gather information about you and your use of the platform in order to improve your user experience and provide certain functionality. This policy provides information on how information is collected and used by data management platforms built on the DERIVA platform, created by the University of Southern California. Additional policies may apply for specific DERIVA deployments.  
+This site is built on the DERIVA data management platform developed by the University of Southern California.  DERIVA and its applications may gather information about you and your use of the platform in order to improve your user experience and provide certain functionality. This policy provides information on how information is collected and used by systems built on the DERIVA platform. Additional policies may apply for specific DERIVA deployments.  
 
 ## Types Of Information Collected
 
