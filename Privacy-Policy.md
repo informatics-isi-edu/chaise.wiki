@@ -16,7 +16,7 @@ When using DERIVA, we may track and store details about your interactions, inclu
 Usage data may be stored by a third party provider such as Google Analytics. In this case, no personally identifying information will be included with the usage data.
 
 ### Data and Metadata
-In order to deliver data management services, DERIVA-based platforms may store information about data (metadata), or the data itself.  This data may be located in a third party storage provider (e.g. Amazon Web Services, Microsoft Azure). In these cases, data will be sorted using best practice access control and security and access will not be provided to the storage provider. 
+In order to deliver data management services, DERIVA-based platforms may store information about data (metadata), or the data itself.  This data may be located in a third party storage provider (e.g. Amazon Web Services, Microsoft Azure). In these cases, data will be managed using best practice access control and security and access will not be provided to the storage provider. 
 
 ## Use of Data
 Data is collected in order to improve your user experience and the overall function of the DERIVA software.
@@ -56,7 +56,7 @@ Data and Metadata stored within a DERIVA system may be stored even after deletio
 ## Mode and place of processing the Data
 ### Methods of processing
 
-USC processes the Data of Users in a proper manner and shall take appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. The Data processing is carried out using computers and/or IT enabled tools, following organizational procedures and modes strictly related to the purposes indicated. In addition to USC, in some cases, the Data may be accessible to certain types of persons in charge, involved with the operation of the site (administration, legal, system administration) or external parties (such as third party technical service providers, mail carriers, hosting providers, IT companies, or communications agencies) appointed, if necessary, as Data Processors by the Owner. 
+USC will process a  users in a proper manner and shall take appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the data.  In addition to USC, in some cases, the data may be accessible to certain types of persons in charge, involved with the operation of the site (administration, legal, system administration) or external parties (such as third party technical service providers, mail carriers, hosting providers, IT companies, or communications agencies). 
 
 ## Third-Party Sites
 
