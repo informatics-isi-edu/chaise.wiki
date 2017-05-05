@@ -1,0 +1,26 @@
+# Accounts
+- github
+- zenhub
+- slack
+- globus
+  - add to `isrd-testers` group
+
+# Codebases
+- [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front end code exists (and this wiki page).
+- [EmrestJS](https://github.com/informatics-isi-edu/ermrestjshttps://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between `Chaise` and [Ermrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
+
+## [Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
+
+Includes Angular related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
+
+## [E2E Test Guide](https://github.com/informatics-isi-edu/chaise/wiki/E2E-tests-guide)
+
+This wiki page details how the E2E (end-to-end) test suite works including tools used, setting up the environment, and running it. This is for testing the functionality of the UI and is done automatically on Travis-CI and SauceLabs when code is merged into `master` branch.
+
+## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
+
+This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
+
+## [Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
+
+This document explains the `Mustache` templating and how that is translated to markdown patterns that are then converted into html for the UI to display.
