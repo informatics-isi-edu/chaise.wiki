@@ -1,4 +1,5 @@
 # Accounts
+- *@isi.edu email address
 - github
 - zenhub
 - slack
