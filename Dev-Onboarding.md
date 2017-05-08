@@ -11,9 +11,9 @@ Once you have github and globusid accounts, send them to Hongsuda to be added to
 
 # Overall systems
 Read the following papers to get a high-level understanding of our systems.
-* ERMRest: An Entity-relationship Data Storage Service for Web-based, Data-oriented CollaborationK. Czajkowski, C. Kesselman, R. Schuler, H. Tangmunarunkit. Submitted for conference 2016
+* ERMRest: An Entity-relationship Data Storage Service for Web-based, Data-oriented CollaborationK. Czajkowski, C. Kesselman, R. Schuler, H. Tangmunarunkit. Submitted for conference 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDU1BCajFLQWZtbTQ)
 * Accelerating Data-driven Discovery with Scientific Asset ManagementR. Schuler, C. Kesselman, K. Czajkowski
-In Proceedings of the 12th IEEE International Conference on eScience 2016
+In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDQ0sxNDRyTVdSMEMxNG50clZoeEphVHhjUkZv)
 
 # Codebases
 - [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front end code exists (and this wiki page).
@@ -31,6 +31,11 @@ This wiki page details how the E2E (end-to-end) test suite works including tools
 
 This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
 
+## Annotations
+* search: [chaise/doc/annotation.md(deprecated with search)](https://github.com/informatics-isi-edu/chaise/blob/master/doc/annotation.md)
+* everything else: [ermrest/user-doc/annotation.md](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md)
+
 ## [Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
 
 This document explains the `Mustache` templating and how that is translated to markdown patterns that are then converted into html for the UI to display.
+
