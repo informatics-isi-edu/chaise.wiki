@@ -4,7 +4,7 @@
   - github. You can use usc/isi/personal email to create a github account. 
   - zenhub. This is linked to the github account. 
   - slack. This is an isi-wide service. It probably needs your isi account.
-  - [globusid](https://globus.org)
+  - [globusid](https://globus.org). You can use whatever email for account creation.
     - add to `isrd-testers` group
 * Once you have github and globusid accounts, send them to Hongsuda to be added to the group. 
 * [action.isi.edu](http://action.isi.edu) contains all information about HW/SW/Network infrastructure provided at ISI. 
