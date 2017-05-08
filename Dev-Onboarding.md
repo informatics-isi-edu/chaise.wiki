@@ -1,16 +1,16 @@
 # Accounts
-Make sure to have access to the following accounts: 
-- *@isi.edu email address
-- github
-- zenhub
-- slack
-- globus
-  - add to `isrd-testers` group
+* Make sure to have access to the following accounts: 
+  - *@isi.edu email address
+  - github
+  - zenhub
+  - slack
+  - globusid
+    - add to `isrd-testers` group
+* Once you have github and globusid accounts, send them to Hongsuda to be added to the group. 
+* [action.isi.edu](http://action.isi.edu) contains all information about HW/SW/Network infrastructure provided at ISI. 
 
-Once you have github and globusid accounts, send them to Hongsuda to be added to the group. 
-
-# Overall systems
-Read the following papers to get a high-level understanding of our systems.
+# Readings
+Read the following papers to get a high-level understanding of the overall systems.
 * ERMRest: An Entity-relationship Data Storage Service for Web-based, Data-oriented CollaborationK. Czajkowski, C. Kesselman, R. Schuler, H. Tangmunarunkit. Submitted for conference 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDU1BCajFLQWZtbTQ)
 * Accelerating Data-driven Discovery with Scientific Asset ManagementR. Schuler, C. Kesselman, K. Czajkowski
 In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDQ0sxNDRyTVdSMEMxNG50clZoeEphVHhjUkZv)
