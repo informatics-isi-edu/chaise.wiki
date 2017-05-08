@@ -23,13 +23,15 @@ In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](
 
 Includes Angular related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
 
+## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
+
+This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
+
+
 ## [E2E Test Guide](https://github.com/informatics-isi-edu/chaise/wiki/E2E-tests-guide)
 
 This wiki page details how the E2E (end-to-end) test suite works including tools used, setting up the environment, and running it. This is for testing the functionality of the UI and is done automatically on Travis-CI and SauceLabs when code is merged into `master` branch.
 
-## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
-
-This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
 
 ## Annotations
 * search: [chaise/doc/annotation.md(deprecated with search)](https://github.com/informatics-isi-edu/chaise/blob/master/doc/annotation.md)
