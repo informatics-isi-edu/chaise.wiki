@@ -34,7 +34,6 @@ This wiki page details how the E2E (end-to-end) test suite works including tools
 
 
 ## Annotations
-* search: [chaise/doc/annotation.md(deprecated with search)](https://github.com/informatics-isi-edu/chaise/blob/master/doc/annotation.md)
 * everything else: [ermrest/user-doc/annotation.md](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md)
 
 ## [Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
