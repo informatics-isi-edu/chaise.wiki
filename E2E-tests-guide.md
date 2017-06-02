@@ -226,29 +226,32 @@ export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 ```
 
 - To execute all test cases in sequential order set the following:
-```
-export SHARDING=false
-```
+    ```sh
+    export SHARDING=false
+    ```
 
-and then run the following command:
+    and then run the following command:
 
-```sh
-$ make test
-```
+    ```sh
+    $ make test
+    ```
 - To run a specific test-case
 
-```sh
-$ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js
-```
+    ```sh
+    $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js
+    ```
 
 - To run the tests in parallel, set the following:
-```
-export SHARDING=true
-```
-and then run the following command:
-```
-$ make testparallel
-```
+
+    ```sh
+    export SHARDING=true
+    ```
+
+    and then run the following command:
+
+    ```sh
+    $ make testparallel
+    ```
 
 ### How To Get Your AUTH_COOKIE
 
