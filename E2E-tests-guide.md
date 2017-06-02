@@ -225,7 +225,12 @@ export AUTH_COOKIE=YOUR_ERMREST_COOKIE
 export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 ```
 
-To execute all test cases run the following command
+To execute all test cases in sequential order set the following:
+```
+export SHARDING=false
+```
+
+and then run the following command:
 
 ```sh
 $ make test
@@ -234,6 +239,15 @@ or to run a specific test-case
 
 ```sh
 $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js
+```
+
+To run the tests in parallel, set the following:
+```
+export SHARDING=true
+```
+and then run the following command:
+```
+$ make testparallel
 ```
 
 ### How To Get Your AUTH_COOKIE
@@ -246,10 +260,11 @@ $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor
 
 ### Sample Environment Variables
 ```sh
-export CHAISE_BASE_URL=https://dev.isrd.isi.edu/chaise # No trailing `/`
+export CHAISE_BASE_URL=https://dev.isrd.isi.edu/~<your-user-directory>chaise # No trailing `/`
 export ERMREST_URL=https://dev.isrd.isi.edu/ermrest # No trailing `/`
 export AUTH_COOKIE="webauthn=PutYourCookieHere;" # You have to put `webauthn=` at the beginging and `;` at the end.
 export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise # No trailing `/`
+export SHARDING=false
 ```
 
 ## Running tests in TRAVIS
@@ -415,6 +430,10 @@ You should try to put the performLogin function inside an `it` statement or `bef
 **NOTE**: Our Travis environment doesn't uses HTTPS for CHAISE. When we setup the cookie we set the secure flag in the path for cookie depending on environment. [Reference](http://resources.infosecinstitute.com/securing-cookies-httponly-secure-flags/#gref)
 
 ## Test Parallelization
+
+By default the e2e tests will run in parallel. To avoid this, set the `Sharding` environment variable to `false`.
+
+```export SHARDING=false```
 
 To run a set of specs in parallel you can set some flags in the `protractor.conf.js`.
 
