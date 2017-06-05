@@ -35,6 +35,8 @@
    > The best way to tackle this is deleting your `node_modules` folder and reinstall all dependencies. Once you're done deleting the folder, run `sudo make deps`. This command will install all possible dependencies defined in the `package.json` and update your selenium-driver.
 
    > An alternative is to run this command: `node_modules/.bin/webdriver-manager update --standalone`
+   
+   > **Error: No selenium server jar found at the specified location** can be handled by running this command: `node_modules/protractor/bin/webdriver-manager update`  
 
 ***
 
