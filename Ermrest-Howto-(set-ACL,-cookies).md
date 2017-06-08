@@ -105,5 +105,5 @@ To get the list of databases through psql:
 ssh dev.isrd.isi.edu
 sudo su - ermrest
 psql
-\list
-```s
+\\list
+```
