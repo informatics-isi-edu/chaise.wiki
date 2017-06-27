@@ -35,7 +35,7 @@ Let's assume a typical scenario in this app:
     // display Filters
 ```
 
-> Currently ermrestjs only supports conjunctions or disjunctions in filters. But to support faceting, parser should support combination of these (conjunction of disjunctions).
+- Currently ermrestjs only supports conjunctions or disjunctions in filters. But to support faceting, parser should support combination of these (conjunction of disjunctions).
 
 3. Now that we show the results and filters, we must show the facets. We must,
 
@@ -91,6 +91,7 @@ Let's assume a typical scenario in this app:
         
         // show facet results.
     ```
+    - In case of `vocabulary`, the aggregate function should return a "paged" result. We should investigate how that is possible and how we can manage that.
     
     4.3. We must keep the filters that have selected and are active for this facet. We can keep them in `scope.activeFilters`.
     
