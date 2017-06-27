@@ -202,6 +202,20 @@ Facet.prototype = {
 
 ```
 
+## Tasks
+
+- [ ] (ermrestjs) Change parser to support combination of conjunction and disjunction in filters.
+- [ ] (chaise) Display the provided filters in the Location object.
+- [ ] (ermrest) Draft a visible-facet annotation.
+- [ ] (ermrestjs) Support visible-facet annotation and create `Facet` class, and `Reference.facets` api.
+- [ ] (ermrestjs) Add aggregate APIs to `Reference` and `ReferenceColumn`.
+- [ ] (chaise) Get list of `facets` and show appropriate directives for each of them.
+- [ ] (chaise) Directives for integer and vocabulary facets.
+- [ ] (chaise or ermrestjs) A function that goes through the facets and based on column type create a bulk aggregate request.
+- [ ] (chaise) Ability to search within a facet based on its type.
+- [ ] (ermrestjs) Add `applyFilters` function to reference that given a list of filters returns a new filtered reference.
+- [ ] (chaise) Use the `applyFilters` function to apply all the filters and show the results.
+
 ## Issues 
 * Link naming (directional)
 * Link ordering (within core table)
