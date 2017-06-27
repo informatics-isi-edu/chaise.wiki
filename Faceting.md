@@ -5,7 +5,7 @@ The follwing is a proof of concept of how faceting would integrate in recordset 
 
 ![Faceting](https://dev.isrd.isi.edu/~ashafaei/faceting.png)
 
-## Sample Scenario
+## Faceting Scenario in Chaise
 
 Let's assume a typical scenario in this app:
 
@@ -117,7 +117,7 @@ Let's assume a typical scenario in this app:
 
 
 
-## API
+## ERMrestjs API
 
 
 The following is the propossed API in ermrestjs:
