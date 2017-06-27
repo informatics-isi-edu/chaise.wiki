@@ -44,11 +44,17 @@ Let's assume a typical scenario in this app:
         var visibleFacets = reference.facets;
     ```
 
-    3.2. Go through the list of facts and append the required aggregate functions for a bulk request. And then show the results fo this bulk request.
+    3.2. Go through the list of facts and append the required aggregate functions for a bulk request. And then show the results for this bulk request. There are 3 types of aggregates: 
+  - table aggregate: row count
+  - column-level single aggregate: min, max, not-null count
+  - group aggregate: histogram, term frequency
+
     ```javascript
         var aggFns = [];
 
-        // go through the visible facets to generate required Aggregate functions
+        // HT: get table aggregate: count(*)
+
+        // go through the visible facets to generate required single Aggregate functions. 
         for (var facet in visibleFacts) {
             switch(facet.column.type.name) {
                 case "int":
@@ -81,7 +87,7 @@ Let's assume a typical scenario in this app:
     ```javascript
         scope.reference = vm.reference.unfiltered;
     ```
-    Now we can call the column aggergate functions on this reference to get the results for search within a facet.
+    Now we can call the column aggregate functions on this reference to get the results for search within a facet or group aggregates. [HT: Add content for histogram and term frequency. I think it is the same level as search within]
     ```javascript
         var aggFn = scope.facet.column.aggregate.search(scope.text);
         
@@ -166,7 +172,7 @@ function ColumnAggregateFn(column) {
 ColumnAggregateFn.prototype = {    
     get min() {},
     get max() {},
-    get CountNull() {},
+    get CountNotNull() {},
     get CountDistinct() {},    
     get wordFrequency() {},
     histogram: function (min, max, bucketCount) {},
@@ -205,9 +211,10 @@ Facet.prototype = {
 
 - [ ] (ermrestjs) Change parser to support combination of conjunction and disjunction in filters.
 - [ ] (chaise) Display the provided filters in the Location object.
-- [ ] (ermrest) Draft a visible-facet annotation.
-- [ ] (ermrestjs) Support visible-facet annotation and create `Facet` class, and `Reference.facets` api.
 - [ ] (ermrestjs) Add aggregate APIs to `Reference` and `ReferenceColumn`.
+- [ ] (ermrestjs) Support default visible-facet annotation and create `Facet` class, and `Reference.facets` api.
+- [ ] (ermrest) Draft a visible-facet annotation.
+- [ ] (ermrestjs) Support visible-facet annotation 
 - [ ] (chaise) Get list of `facets` and show appropriate directives for each of them.
 - [ ] (chaise) Directives for integer and vocabulary facets.
 - [ ] (chaise or ermrestjs) A function that goes through the facets and based on column type create a bulk aggregate request.
