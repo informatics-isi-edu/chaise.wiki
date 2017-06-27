@@ -1,7 +1,7 @@
 ## Faceting
 
 ## Proof of Concept
-The follwing is a proof of concept of how faceting would integrate in recordset app. You can check it out in [here](dev.isrd.isi.edu/~ashafaei/chaise2/recordset/#1/isa:dataset).
+The follwing is a proof of concept of how faceting would integrate in recordset app. You can check it out in [here](https://dev.isrd.isi.edu/~ashafaei/chaise2/recordset/#1/isa:dataset).
 
 ![Faceting](https://dev.isrd.isi.edu/~ashafaei/faceting.png)
 
