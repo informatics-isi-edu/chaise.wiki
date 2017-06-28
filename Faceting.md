@@ -44,15 +44,13 @@ Let's assume a typical scenario in this app:
         var visibleFacets = reference.facets;
     ```
 
-    3.2. Go through the list of facts and append the required aggregate functions for a bulk request. And then show the results for this bulk request. There are 3 types of aggregates: 
-  - table aggregate: row count
-  - column-level single aggregate: min, max, not-null count
-  - group aggregate: histogram, term frequency
+    3.2. Go through the list of facts and append the required aggregate functions for a bulk request. And then show the results for this bulk request.
 
     ```javascript
         var aggFns = [];
 
-        // HT: get table aggregate: count(*)
+        // for showing number of resutls
+        aggFns.push(reference.aggregate.count);
 
         // go through the visible facets to generate required single Aggregate functions. 
         for (var facet in visibleFacts) {
@@ -70,6 +68,13 @@ Let's assume a typical scenario in this app:
         });
     ```
     
+      -  There are 3 types of aggregates: 
+         - Table aggregate: Row count.
+         - Column-level aggregate: min, max, not-null count
+         - Group aggregate: histogram, term frequency
+      - Based on the column type, we need different aggregated data,
+          - For numbers: We need min, max, and histogram.
+          - For vocabulary: We need total distinct count, and word frequency. We should present these values page by page.
       - we might need to break this bulk request into different requests to avoid getting into the url length limit.
       - For the reasons that we will explain later, we cannot show aggergate results for the filtered reference. We should use the unfiltered reference.
 
@@ -87,7 +92,7 @@ Let's assume a typical scenario in this app:
     ```javascript
         scope.reference = vm.reference.unfiltered;
     ```
-    Now we can call the column aggregate functions on this reference to get the results for search within a facet or group aggregates. [HT: Add content for histogram and term frequency. I think it is the same level as search within]
+    Now we can call the column aggregate functions on this reference to get the results for search within a facet or group aggregates.
     ```javascript
         var aggFn = scope.facet.column.aggregate.search(scope.text);
         
@@ -97,7 +102,9 @@ Let's assume a typical scenario in this app:
         
         // show facet results.
     ```
-    - In case of `vocabulary`, the aggregate function should return a "paged" result. We should investigate how that is possible and how we can manage that.
+    - Based on column type, we should provide different search-within methods,
+        - For numbers: Users expect to zoom in or zoom out in histogram. So we should change the histogram based on current zoom (minimum and maximum).
+        - For vocabulary: Users should be able to narrow down the word frequency result based on a string. So we need search functionality in here. The aggregate function should return a "paged" result. We should investigate how that is possible and how we can manage that.
     
     4.3. We must keep the filters that have selected and are active for this facet. We can keep them in `scope.activeFilters`.
     
@@ -227,4 +234,3 @@ Facet.prototype = {
 * Link ordering (within core table)
 * Customization via modeling/view vs annotation 
 * scalability
-
