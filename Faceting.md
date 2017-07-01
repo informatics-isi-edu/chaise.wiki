@@ -5,9 +5,7 @@ The follwing is a proof of concept of how faceting would integrate in recordset 
 
 ## Faceting Scenario in Chaise
 
-Let's assume a typical scenario in this app:
-
-1. Users open a url that might or might not have some filters (facets) in it. To show the results we do something like the following in chaise:
+1. Users open a url that might or might not have some filters in it. To show the results we do something like the following in chaise:
 
 ```javascript
     const COUNT = 25;
@@ -35,7 +33,7 @@ Let's assume a typical scenario in this app:
     // display Filters
 ```
 
-- Currently ermrestjs only supports conjunctions or disjunctions in filters. But to support faceting, parser should support combination of these (conjunction of disjunctions).
+- We should rewrite the filter parsing logic to handle more complex cases. We can represent the filters as a encoded JSON in the url. This will make it easier for chaise to create the filters as it doesn't need to know the exact syntax of ermrest for filters. Ermrestjs should take this new object and create its ermrest url.
 
 3. Now that we show the results and filters, we must show the facets. We must,
 
@@ -63,7 +61,7 @@ Let's assume a typical scenario in this app:
         }
 
         // aggregate bulk request
-        reference.unfilteredReference.getAggregates(aggFns).then(function (res) {
+        reference.getAggregates(aggFns).then(function (res) {
             // TODO map aggregates to each facet directive.
         });
     ```
@@ -76,7 +74,6 @@ Let's assume a typical scenario in this app:
           - For numbers: We need min, max, and histogram.
           - For vocabulary: We need total distinct count, and word frequency. We should present these values page by page.
       - we might need to break this bulk request into different requests to avoid getting into the url length limit.
-      - For the reasons that we will explain later, we cannot show aggergate results for the filtered reference. We should use the unfiltered reference.
 
 4. Now for each facets, 
 
@@ -88,9 +85,9 @@ Let's assume a typical scenario in this app:
         // display current filters for the given facet.
     ```
     
-    4.2. Users must be able to search-within. To do so, each facet directive must maintain a reference that can filter that. This reference must be unfiltered, because if it's filtered then we must always keep updating the reference and since it's expensive we want to avoid that. What we mean by unfiltered is that the reference will not apply the filters of other facets to show aggregate results of another facet.
+    4.2. Users must be able to do domain filter. To do so, each facet directive must maintain a reference that can filter that. This reference must have the filters from other facets.
     ```javascript
-        scope.reference = vm.reference.unfiltered;
+        scope.reference = vm.reference;
     ```
     Now we can call the column aggregate functions on this reference to get the results for search within a facet or group aggregates.
     ```javascript
@@ -108,16 +105,15 @@ Let's assume a typical scenario in this app:
     
     4.3. We must keep the filters that have selected and are active for this facet. We can keep them in `scope.activeFilters`.
     
-5. Now after changing the filters, user clicks on "update" to update the results based on new filters. We must,
+5. After applying each of the filters,
 
-    5.1. Collect the new applied filters, apply those filters to the reference. And then reload the page with this new Reference.
+    5.1. Collect the new applied filters, apply those filters to the reference.
 
     ```javascript
         var appliedFilters = getAllFilters(); // get all active filters from facets
         
         var newRef = ref.unfiltered.applyFilters(appliedFilters);
         
-        window.location = newRef.appLink.compact;
     ```
     
     - ermrestjs might not be able to apply all the filters because of the url length limit. Chaise should display an error in that case. ermrestjs can fail silently (truncate the url) and chaise should compare new reference filters with appliedFilters and show the proper warning.
@@ -216,7 +212,7 @@ Facet.prototype = {
 
 ## Tasks
 
-- [ ] (ermrestjs) Change parser to support combination of conjunction and disjunction in filters.
+- [ ] (ermrestjs/chaise) Change url parsing methods regarding filters.
 - [ ] (chaise) Display the provided filters in the Location object.
 - [ ] (ermrestjs) Add aggregate APIs to `Reference` and `ReferenceColumn`.
 - [ ] (ermrestjs) Support default visible-facet annotation and create `Facet` class, and `Reference.facets` api.
