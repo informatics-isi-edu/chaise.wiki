@@ -219,7 +219,7 @@ When writing tests, there will be times where the spec will attempt to run befor
 
 ## How To Run Tests
 
-Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL` and `AUTH_COOKIE`  environment variables.
+Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL`, `AUTH_COOKIE`, and `REMOTE_CHAISE_DIR_PATH` environment variables.
 
 ```sh
 export CHAISE_BASE_URL=YOUR_CHAISE_BASE_URL
