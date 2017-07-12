@@ -18,11 +18,6 @@ To run E2E tests on your machine, make sure that you've following stuff installe
 * **JAVA**
 * **JDK**
 
-Once you've all of above on your machine, delete the `node_modules` folder in your `chaise` project and run following command
-```
-$ sudo make deps
-```
-
 This will newly install all **node.js** dependencies and update the *selenium* web-driver.
 
 ## File structure
