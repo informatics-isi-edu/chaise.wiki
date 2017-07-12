@@ -131,7 +131,7 @@ The follwing is a proof of concept of how faceting would integrate in recordset 
 The following is the propossed API in ermrestjs:
 
 ```javascript
-function ReferenceColumn () {
+function Reference () {
     // ..
     
     /**
