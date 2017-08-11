@@ -94,11 +94,8 @@ select value, array_agg(key) from _ermrest.meta group by value;
 ### Check the status of catalogs
 This guide is specifically for test catalogs but can be used on any server to verify which catalogs are present.
 To get an output of the existing catalogs with their `deleted_on` and `created_on` value:
-```
-ssh dev.isrd.isi.edu
-sudo su - ermrest
-./list_catalogs.sh
-```
+
+We had an issue where dev.isrd had to be wiped and rebuilt, deleting `list_catalogs.sh`.
 
 To get the list of databases through psql:
 ```
