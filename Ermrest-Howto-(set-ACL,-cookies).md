@@ -83,7 +83,7 @@ select value, array_agg(key) from _ermrest.meta group by value;
 
 ```
   psql webauthn
-  select * from webauthn2_globus_auth.session;
+  select email, display_name, id, key, expires from webauthn2_globus_auth.session ;
 ```
 * Set your new expiration timestamp for your cookie. In the following example, my cookie is       `EwUuy327498dDfuidY32djh3` and I want it expire on `2017-12-31`.
 
