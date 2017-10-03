@@ -1,232 +1,236 @@
-## Proof of Concept
-The follwing is a proof of concept of how faceting would integrate in recordset app. You can check it out in [here](https://dev.isrd.isi.edu/~ashafaei/chaise2/recordset/#1/isa:dataset).
+## Alternative Table
 
-![Faceting](https://dev.isrd.isi.edu/~ashafaei/wiki-images/faceting.png)
+By using [`table-alternatives` annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.md#2016-table-alternatives), data modelers can define alternative table (or view) for different contexts. By definition, the table that you are adding this annotation to will be the base table and all the listed tables are alternative tables for this base table ([Link to the initial issue](https://github.com/informatics-isi-edu/ermrestjs/issues/170)).
 
-## Faceting Scenario in Chaise
+The following are constraints for alternative tables:
 
-1. Users open a url that might or might not have some filters in it. To show the results we do something like the following in chaise:
+1. Alternative tables cannot have any inbound foreignkeys.
+2. A base table cannot be an alternative table for other base tables (i.e. flat 2-level forest).
+3. Alternative table has exactly one base table.
+4. Alternative table must have exactly one not-null unique key that is a foreign key to the base table.
+5. All alternative tables associated with the base table have not-null unique keys that are foreign keys to the SAME primary keys of the base table.
 
-```javascript
-    const COUNT = 25;
-    var reference, columns, rows;
-    
-    ERMrest.resolve(ermrestURI).then(function(result) {
-        reference = result;
-        
-        columns = reference.columns;
-        
-        reference.read(COUNT).then(function(readResult){
-            rows = readResult;
-        });
-        
-    });
-    
-    // display Results
-```
+## ERMrestJS Restrictions
 
-2. Now we need to add some functionalities to get filters and show them:
+Some of the ERMrestjs APIs are working based on relationship of different tables. For instance the related entities, and faceting APIs. In these cases, we should have extra logic to deal with alternative tables.
 
-```javascript
-    var filters = reference.location.filters;
-    
-    // display Filters
-```
+## Related Entities
 
-- We should rewrite the filter parsing logic to handle more complex cases. We can represent the filters as a encoded JSON in the url. This will make it easier for chaise to create the filters as it doesn't need to know the exact syntax of ermrest for filters. Ermrestjs should take this new object and create its ermrest url.
+- Alternative tables should not be considered as related entites of the base table.
+- Since alternative table cannot have any inbound foreignkeys, the related entities for an alternative table always returns an empty list (In the future we can change this behaviour to return the related entities of the base table).
 
-3. Now that we show the results and filters, we must show the facets. We must,
 
-    3.1. Get list of visible facets. 
-    ```javascript
-        var visibleFacets = reference.facets;
-    ```
+## Faceting
 
-    3.2. Go through the list of facts and append the required aggregate functions for a bulk request. And then show the results for this bulk request.
+### Alternative Table For Main Table
 
-    ```javascript
-        var aggFns = [];
+In chaise, we are using `compact` context for recordset app, which has the faceting features. If you have defined an alternative table for the `compact` context and navigate to the base table, the facet list comes from the list defined on the alternative table. Therefore you have to define the facet list on the **alternative table**. The facet list on the base table will be ignored.
 
-        // for showing number of resutls
-        aggFns.push(reference.aggregate.count);
+The `filter` context is not supported under the `alternative-table` annotation.
 
-        // go through the visible facets to generate required single Aggregate functions. 
-        for (var facet in visibleFacts) {
-            switch(facet.column.type.name) {
-                case "int":
-                    aggFns.push(facet.column.aggregate.min, facet.column.aggregate.max);
-                    break;
-                // TODO same for different column types based on required facets
+If the annotation was not defined, ermrsetjs will apply the following heuristics for generating the facet list:
+
+   1. Create facets for visible columns in `compact` context. Columns participating in outbound fks will be presented as an entity facet (instead of scalar facet).
+   2. Create facets for related entities in `detailed` context. For each of the related tables R, 
+        - If there isn't an alternative table defined for `detailed` context: Create an entity facet based on R.
+        - If there is an alternative table defined for `detailed` context: Since alternative tables don't have any related entities, no extra facet control will be added (until we change the heuristics to automatically derived proper related tables based on the base table mentioned above).
+
+#### Example
+
+As an example, take a look at the following schema definition. In this example, table `base` has a related table `related_table`, and an alternative table in `compact` context called `compact alt`. As you can see, we have defined the facet list on the alternative table, and the path starts from `compact alt`. This is the facet list that would be created in different scenarios:
+
+1. [Current scenario](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34126/schema:base): `col` (`base` table) , `related_ID` (`related_table` table) , `compact col` (`comp alt` table) 
+2. [Without faceting annotation, having alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34155/schema:base):`compact col` (`comp alt` table)
+2. [Without faceting annotation, without alternative table for `compact`](https://dev.isrd.isi.edu/~ashafaei/chaise/recordset/#34150/schema:base): `compact col` (`comp alt` table) , `related_ID` (`related_table` table). [Aref: if alternative table is not defined, then shouldn't the columns are from the base table? yes, but it's not implemented yet!]
+
+![ER Diagram 01](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_main.png)
+
+```json
+{
+    "schema_name": "schema",
+    "tables": {
+        "base": {
+            "kind": "table",
+            "table_name": "base",
+            "schema_name": "schema",
+            "column_definitions": [
+                {
+                    "name": "ID",
+                    "type": {
+                        "typename": "serial4"
+                    }
+                },
+                {
+                    "name": "col",
+                    "type": {
+                        "typename": "text"
+                    }
+                }
+            ],
+            "keys": [{"unique_columns": ["ID"]}],
+            "annotations": {
+                "tag:isrd.isi.edu,2016:table-alternatives": {
+                    "compact": [ "schema", "compact alt"]
+                }
+            }
+        },
+        "related_table": {
+            "kind": "table",
+            "table_name": "related_table",
+            "schema_name": "schema",
+            "column_definitions": [
+                {
+                    "name": "related_ID",
+                    "type": {
+                        "typename": "serial4"
+                    }
+                }
+            ],
+            "keys": [{"unique_columns": ["related_ID"]}],
+            "foreign_keys": [
+                {
+                    "names": [
+                        ["schema", "related_fk_to_base"]
+                    ],
+                    "foreign_key_columns": [
+                        {
+                            "table_name": "related_table",
+                            "schema_name": "schema",
+                            "column_name": "related_ID"
+                        }
+                    ],
+                    "referenced_columns": [
+                        {
+                            "table_name": "base",
+                            "schema_name": "schema",
+                            "column_name": "ID"
+                        }
+                    ]
+                }
+            ]
+        },
+        "compact alt": {
+            "kind": "table",
+            "table_name": "compact alt",
+            "schema_name": "schema",
+            "column_definitions": [
+                {
+                    "name": "ID",
+                    "type": {
+                        "typename": "serial4"
+                    }
+                },
+                {
+                    "name": "compact col",
+                    "type": {
+                        "typename": "text"
+                    }
+                }
+            ],
+            "keys": [{"unique_columns": ["ID"]}],
+            "foreign_keys": [
+                {
+                    "names": [
+                        ["schema", "alternative_fk_to_base"]
+                    ],
+                    "foreign_key_columns": [
+                        {
+                            "table_name": "compact alt",
+                            "schema_name": "schema",
+                            "column_name": "ID"
+                        }
+                    ],
+                    "referenced_columns": [
+                        {
+                            "table_name": "base",
+                            "schema_name": "schema",
+                            "column_name": "ID"
+                        }
+                    ]
+                }
+            ],
+            "annotations": {
+                "tag:isrd.isi.edu,2016:visible-columns": {
+                    "filter": {
+                        "and": [
+                            {
+                                "source": [
+                                    {"outbound": ["schema", "alternative_fk_to_base"]}, 
+                                    "col"
+                                ], 
+                                "markdown_name": "Column in Main Table"
+                            },
+                            {
+                                "source": [
+                                    {"outbound": ["schema", "alternative_fk_to_base"]}, 
+                                    {"inbound": ["schema", "related_fk_to_base"]},
+                                    "related_ID"
+                                ], 
+                                "markdown_name": "Related Entity"
+                            },
+                            {
+                                "source": "compact col",
+                                "markdown_name": "Column in Alternative Table"
+                            }
+                        ]
+                    }
+                }
             }
         }
-
-        // aggregate bulk request
-        reference.getAggregates(aggFns).then(function (res) {
-            // TODO map aggregates to each facet directive.
-        });
-    ```
-    
-      -  There are 3 types of aggregates: 
-         - Table aggregate: Row count.
-         - Column-level aggregate: min, max, not-null count
-         - Group aggregate: histogram, term frequency
-      - Based on the column type, we need different aggregated data,
-          - For numbers: We need min, max, and histogram.
-          - For vocabulary: We need total distinct count, and word frequency. We should present these values page by page.
-      - we might need to break this bulk request into different requests to avoid getting into the url length limit.
-
-4. Now for each facets, 
-
-    4.1. We must also show the applied filters. Each directive of these facets should have access to a `facet` object, and therefore has access to the filter.
-    ```javascript
-        // in each facet directives
-        scope.filters = scope.facet.filter;
-        
-        // display current filters for the given facet.
-    ```
-    
-    4.2. Users must be able to do domain filter. To do so, each facet directive must maintain a reference that can filter that. This reference must have the filters from other facets.
-    ```javascript
-        scope.reference = vm.reference;
-    ```
-    Now we can call the column aggregate functions on this reference to get the results for search within a facet or group aggregates.
-    ```javascript
-        var aggFn = scope.facet.column.aggregate.search(scope.text);
-        
-        scope.reference.getAggregates(aggFn).then( function(result) {
-            scope.facetResults = result;
-        });
-        
-        // show facet results.
-    ```
-    - Based on column type, we should provide different search-within methods,
-        - For numbers: Users expect to zoom in or zoom out in histogram. So we should change the histogram based on current zoom (minimum and maximum).
-        - For vocabulary: Users should be able to narrow down the word frequency result based on a string. So we need search functionality in here. The aggregate function should return a "paged" result. We should investigate how that is possible and how we can manage that.
-    
-    4.3. We must keep the filters that have selected and are active for this facet. We can keep them in `scope.activeFilters`.
-    
-5. After applying each of the filters,
-
-    5.1. Collect the new applied filters, apply those filters to the reference.
-
-    ```javascript
-        var appliedFilters = getAllFilters(); // get all active filters from facets
-        
-        var newRef = ref.unfiltered.applyFilters(appliedFilters);
-        
-    ```
-    
-    - ermrestjs might not be able to apply all the filters because of the url length limit. Chaise should display an error in that case. ermrestjs can fail silently (truncate the url) and chaise should compare new reference filters with appliedFilters and show the proper warning.
-    
-
-
-
-
-
-
-
-## ERMrestjs API
-
-
-The following is the propossed API in ermrestjs:
-
-```javascript
-function Reference () {
-    // ..
-    
-    /**
-     * @type {ERMrest.ColumnAggregateFn}
-     **/
-    this.aggregate = new ReferenceAggregateFn(this);
-}
-
-
-Reference.prototype = {
-
-    /**
-     * @type {ERMrest.Facet[]}
-     **/
-    get facets () {
-        // TODO parse visible-facets annotation and return facets.
-    },
-    
-    /**
-     * @param {AggregateFn[]}
-     **/
-    getAggregates = function(aggregateList) {
-        // TODO
     }
-
 }
+```
+### Alternative Table in Facet List
 
-function ReferenceColumn () {
-    // ..
-    
-    /**
-     * @type {ERMrest.ColumnAggregateFn}
-     **/
-    this.aggregate = new ColumnAggregateFn(this);
+**In entity mode**, what users will see is some rows from the table that you have defined a path to in the annotation. The context that is being used for these rows is `compact/select`. Therefore, if you have defined an alternative table for one of the facet tables in this context, we are going to show the alternative table. This might cause a problem. To better understand this issue, let's explain based on different scenarios.
+
+> This is just for entity mode. In scalar mode we're not changing the table and alternative table logic is not going to be applied.
+
+#### Scenario 1: Table With Alternative For compact/select, Facet on Base Table
+
+Entity Relationship Diagram:
+![ER Diagram 02](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_1_1.png)
+Facet List for table `main`:
+```json
+"filter": {
+    "and": [
+        {"source": [{"inbound": ["schema", "FK1"]}, "ID_base"]}
+    ]
 }
+```
+Since we're going to show the table in `compact/select`, instead of seeing `base`, you will see `compact alt` in your list of facets. ERMrestjs is capable of doing this automatically since we defined our filter based on the key column that is being used by alternative table. Therefore in the following scenario, ERMrestjs cannot change the table and will just ignore this entry from facet list.
 
-function ColumnAggregateFn(column) {
-    this.column = column;
+![ER Diagram 03](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_1_2.png)
+```json
+"filter": {
+    "and": [
+        {"source": [{"inbound": ["schema", "FK1"]}, "mainanother ID"]}
+    ]
 }
-
-ColumnAggregateFn.prototype = {    
-    get min() {},
-    get max() {},
-    get CountNotNull() {},
-    get CountDistinct() {},    
-    get wordFrequency() {},
-    histogram: function (min, max, bucketCount) {},
-    search: function (str) {}
-};
-
-ReferenceAggregateFn.prototpye = {
-    get count() {}
-}
-
-
-/**
- * TODO we might be able to reuse ReferenceColumn
- * 
- * @param {ERMrest.ReferenceColumn} refColumn
- **/
-function Facet(reference, refColumn) {
-    this.reference = reference;
-    this.refColumn = refColumn;
-}
-
-Facet.prototype = {
-
-    /**
-     * @type {ERMrest.ParsedFilter}
-     **/
-    get filter () {
-        // TODO use the reference.location.filters to return filters of this facet
-    }
-    
-};
-
 ```
 
-## Tasks
+#### Scenario 2: Table With Alternative For compact/select, Facet on Another Alternative Table
 
-- [ ] (ermrestjs/chaise) Change url parsing methods regarding filters.
-- [ ] (chaise) Display the provided filters in the Location object.
-- [ ] (ermrestjs) Add aggregate APIs to `Reference` and `ReferenceColumn`.
-- [ ] (ermrestjs) Support default visible-facet annotation and create `Facet` class, and `Reference.facets` api.
-- [ ] (ermrest) Draft a visible-facet annotation.
-- [ ] (ermrestjs) Support visible-facet annotation 
-- [ ] (chaise) Get list of `facets` and show appropriate directives for each of them.
-- [ ] (chaise) Directives for integer and vocabulary facets.
-- [ ] (chaise or ermrestjs) A function that goes through the facets and based on column type create a bulk aggregate request.
-- [ ] (chaise) Ability to search within a facet based on its type.
-- [ ] (ermrestjs) Add `applyFilters` function to reference that given a list of filters returns a new filtered reference.
-- [ ] (chaise) Use the `applyFilters` function to apply all the filters and show the results.
+Entity Relationship Diagram:
+![ER Diagram 04](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_3.png)
+```json
+"filter": {
+    "and": [
+        {"source": [{"inbound": ["schema", "FK1"]}, "ID"]}
+    ]
+}
+```
+In this scenario, we are faceting based on `detailed alt` table. ERMrestjs is not supporting this case, and if encounters this scenario will ignore this entry from facet list.
 
-## Issues 
-* Link naming (directional)
-* Link ordering (within core table)
-* Customization via modeling/view vs annotation 
-* scalability
+#### Scenario 3: Table Without Alternative For compact/select, Facet on Another Alternative Table
+
+Entity Relationship Diagram:
+![ER Diagram 04](https://dev.isrd.isi.edu/~ashafaei/wiki-images/alt_in_facet_2.png)
+```json
+"filter": {
+    "and": [
+        {"source": [{"inbound": ["schema", "FK1"]}, "ID"]}
+    ]
+}
+```
+In this scenario, we are faceting based on `detailed alt` table. ERMrestjs is not supporting this case, and if encounters this scenario will ignore this entry from facet list.
