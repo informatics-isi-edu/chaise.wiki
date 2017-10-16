@@ -1,3 +1,10 @@
+# Manual Tests 
+
+## Recordset with Faceting Functionality
+
+- Making sure facets open smoothly and border is highlighted when focused
+- clicking facet name in chiclets focuses facet
+
 # Testing row level security
 
 ## Testing with one entity
