@@ -12,5 +12,5 @@ should show a dropdown | 2 | 10-12-2017
 
 
 ## Travis failures
-# "This Computer's Local Hostname is Already in Use" Pop-up in OS X or iOS
+### "This Computer's Local Hostname is Already in Use" Pop-up in OS X or iOS
 Sometimes travis will fail because of a popup notification out of our control. Looking at Saucelabs video for the tests shows a popup notification with the above text. We can safely ignore this failure and rerun the build. https://support.saucelabs.com/hc/en-us/articles/115002013093--This-Computer-s-Local-Hostname-is-Already-in-Use-Pop-up-in-OS-X-or-iOS
