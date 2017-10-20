@@ -9,7 +9,7 @@
 - The height of facet should remain fixed upon changing the data.
 - Left panel should be draggable (should adjust the width accordingly).
 - pagination buttons should be visible.
-- Selected are always visible (no show more)
+- Selected are always visible in facet (not in show more)
 - No value vs. empty in tables
 - show more is showing the same list.
 
