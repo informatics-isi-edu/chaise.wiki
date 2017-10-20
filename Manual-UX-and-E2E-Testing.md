@@ -2,8 +2,41 @@
 
 ## Recordset with Faceting Functionality
 
-- Making sure facets open smoothly and border is highlighted when focused
-- clicking facet name in chiclets focuses facet
+### UI/UX Correctness
+- Making sure facets open smoothly and border is highlighted when focused.
+- clicking facet name in chiclets focuses facet.
+- Spinners are showing/hiding properly.
+- The height of facet should remain fixed upon changing the data.
+- Left panel should be draggable (should adjust the width accordingly).
+- pagination buttons should be visible.
+- Selected are always visible (no show more)
+- No value vs. empty in tables
+- show more is showing the same list.
+
+### Data Correctness
+- The last facet that you have changed should not be updated.
+- Verify that min/max are updated appropriately.
+- Make sure create/download/permalink work with and without faceting.
+- Make sure edit/delete work with and without faceting.
+- Changing filter, should remove the pagination.
+- Main Search: add search. change search. clear search. Search + facet.
+- Facet search: 
+  - add search, change another facet. Then go to show more.
+  - search, select, change search and make sure that selected is shown.
+- Range picker:
+  - User should not be able to add duplicate filters.
+  - User can submit just min or just max (should be in e2e).
+  - Make sure integer/float/date/timestamp validators are working properly.
+    - min and max values. validate the type. min should be less than max.
+    - Removing the value, should remove the error message.
+- Make sure count is updated.
+- System columns:
+  - RID is integer scalar (range)
+  - RCB, RMB are text scalar (choice)
+  - RCT, RMT are timestamp scalar (range)
+
+### Flow Control
+
 
 # Testing row level security
 
