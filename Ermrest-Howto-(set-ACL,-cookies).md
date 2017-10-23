@@ -91,6 +91,8 @@ select value, array_agg(key) from _ermrest.meta group by value;
   update webauthn2_globus_auth.session set expires='2017-12-31' where key='EwUuy327498dDfuidY32djh3';
 ```
 
+## Catalog and Domain Types
+
 ### Check the status of catalogs
 This guide is specifically for test catalogs but can be used on any server to verify which catalogs are present.
 To get an output of the existing catalogs with their `deleted_on` and `created_on` value:
