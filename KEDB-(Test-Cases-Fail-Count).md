@@ -8,7 +8,7 @@ visible column related table with inline inbound fk should display 'None' in mar
 should open a modal search and select a foreign key value | 2 | 10-06-2017
 apply different searches | 1 | 10-06-2017
 should open a modal search and select a foreign key value | 3 | 10-06-2017
-should show a dropdown | 2 | 10-12-2017
+should show a dropdown | 3 | 10-23-2017
 
 
 ## Travis failures
