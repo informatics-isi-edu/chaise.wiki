@@ -107,7 +107,7 @@ psql
 
 ### Lookup catalog mapping
 
-`
+```
 psql ermrest;
 select * from ermrest.simple_registry;
-`
+```
