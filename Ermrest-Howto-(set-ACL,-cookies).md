@@ -105,6 +105,14 @@ psql
 \list
 ```
 
+### Create a new catalog w/ new domain types
+
+1. Create the catalog either in psql or using remrestDataUtils
+2. Follow [this](https://github.com/informatics-isi-edu/division/wiki/Adding-new-domain-types-(e.g.-markdown)) for creating domain types.
+    - make sure to `psql <catalog_name>`
+    - domain types for public should be used for other schemas created as well
+3. Create schema, tables, and data
+
 ### Lookup catalog mapping
 
 ```
