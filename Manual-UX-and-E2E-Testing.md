@@ -37,6 +37,44 @@
 
 ### Flow Control
 
+#### Expected Behaviour
+
+The recordset page with faceting is written in a way that it won't block users from generating new requests (via select/deselecting facets, add/remove search, etc.) but it will only issue maximum of four requests at a time. The way it works is that it will keep generating new requests as long as we have empty slot. When a result comes back, if it is a stale result (it is based on previous state of the page) we will generate another new request. This will keep continuing untill every piece of the page has been updated.
+
+Recordset will generate request to ermrset for different sections of the page. The following is a priority list of these sections:
+
+1. Main table result.
+2. Each facet data, from top to bottom.
+3. Total count of values in the database.
+
+This means that we will only update the "total count", if we got the updated data for all the facets and main table. 
+
+#### Before Testing
+
+1. For testing this feature, make sure that you have `debug:true` in your `chaise-config.js` to be able to look at the logs that we generate (You can also use the `network` tab in browsers to look at the actual ermrest requests).
+
+    - If you're using chrome make sure that it's showing [verbose](https://dev.isrd.isi.edu/~ashafaei/wiki-images/verbose.png) logs.
+
+2. It's better if you throttle your network speed ([chrome](https://developers.google.com/web/tools/chrome-devtools/network-performance/network-conditions)/[firefox](https://blog.nightly.mozilla.org/2016/11/07/simulate-slow-connections-with-the-network-throttling-tool/)) to simulate slower networks and make the flow-control more visible.
+
+
+#### Test Scenarios
+
+Based on these descriptions, in each scenario you should confirm the following:
+
+
+1. We're not generating more than 4 requests at a time.
+2. We're not showing stale data to the users.
+3. Main result has priority over facets.
+4. Priority of facets are determined based on their position in the page (top to bottom).
+5. We're updating count after updating all the facets.
+6. We're not blocking users from generating requests and are sending them as soon as user requested.
+
+You can test this feature on any data that you feel more comfortable with, but make sure that you are testing all of the following scenarios:
+
+1. When page has more than 4 facets open.
+2. Combination of search on the main page, facets, and search on a facet.
+3. Combination of filters on different facets.
 
 # Testing row level security
 
