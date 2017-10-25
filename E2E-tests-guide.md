@@ -460,3 +460,22 @@ if (options.parallel) {
 ```
 
 You can see the code [here](https://github.com/informatics-isi-edu/chaise/blob/parallel-test/test/e2e/utils/protractor.configuration.js)
+
+## Running tests using SAUCE LABS locally
+
+To run tests locally using [Sauce Labs](https://saucelabs.com) you need to have an account with them. Once you signup you will need to set your `username` and `access key`.
+
+You can access them from the `My account` link in user dropdown. On the `My account` page you will find your username and access key. After which you need to set them in your environment.
+
+```sh
+export SAUCE_USERNAME="your_username"
+export SAUCE_ACCESS_KEY="your_access_key"
+```
+
+Now when run the tests, they will be executed on Sauce Labs instead of your machine. You can monitor them on their dashboard.
+
+
+
+
+
+  
