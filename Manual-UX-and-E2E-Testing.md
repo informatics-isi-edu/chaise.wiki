@@ -1,5 +1,9 @@
 # Manual Tests 
 
+## Record (url to page pending..)
+- Making sure markdown displayed entities show properly
+- Single lists don't have a bullet before the only item
+
 ## Recordset with Faceting Functionality
 
 ### UI/UX Correctness
