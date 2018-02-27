@@ -15,6 +15,7 @@ This is a guide for people who develop Chaise. Because this is not an exhaustive
 The general guidelines for handling errors in promises are that:
 - do not let your handlers "silence" any unhandled errors, _always_ throw an unhandled error so that later catch blocks may handle it;
 - even when you do not have any (or any _more_) catch blocks, throw an unhandled error so that the general exception handler service can handle it.
+- reject is a callback function that gets carried out after the promise is rejected, whereas throw cannot be used asynchronously. If you chose to use reject, your code will continue to run normally in asynchronous fashion whereas throw will prioritize completing the resolver function (this function will run immediately).
 
 ### Promise with success, reject, and catch handlers
 
