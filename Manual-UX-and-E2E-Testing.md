@@ -1,8 +1,16 @@
-# Manual Tests 
+# Manual Tests
+
+## General
+- Navigate to app with user not logged in
+   - make sure prompt to continue anonymously or login shows up (may have local storage set, so clear it first)
 
 ## Record (url to page pending..)
 - Making sure markdown displayed entities show properly
 - Single lists don't have a bullet before the only item
+- ToC scroll is working appropriately.
+   - scrolls related tables
+   - top scrolls to top
+   - Main scrolls to top
 
 ## Recordset with Faceting Functionality
 
