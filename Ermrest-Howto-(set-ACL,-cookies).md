@@ -48,8 +48,8 @@ SELECT * FROM simple_registry;
 psql <catalog name>
 ```
 * give isrd-tester group write access to a specific catalog
-
-```
+Table is now `_acl_admin.group_lists`
+<pre><del>
 INSERT INTO _ermrest.meta (key, value) VALUES 
 ('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
 ('write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
@@ -57,8 +57,8 @@ INSERT INTO _ermrest.meta (key, value) VALUES
 ON CONFLICT DO NOTHING;
 
 /* run the following command to view the current acl */
-select value, array_agg(key) from _ermrest.meta group by value;
-```
+select value, array_agg(key) from _acl_admin.group_lists group by value;
+</del></pre>
 
 ### **Extending webauthn cookie duration**
 
