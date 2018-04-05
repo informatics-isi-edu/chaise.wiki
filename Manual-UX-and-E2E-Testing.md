@@ -25,6 +25,7 @@
 - Spinners are showing/hiding properly.
 - The height of facet should remain fixed upon changing the data.
 - Left panel should be draggable (should adjust the width accordingly).
+- Left panel should be scrollable with scrollbar present in that DOM element (all places with faceting)
 - pagination buttons should be visible.
 - Selected are always visible in facet (not in show more)
 - No value vs. empty in tables
