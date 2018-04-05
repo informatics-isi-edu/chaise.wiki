@@ -2,7 +2,7 @@
 
 ## General
 - Navigate to app with user not logged in
-   - make sure prompt to continue anonymously or login shows up (may have local storage set, so clear it first)
+   - make sure alert to login shows up (may have local storage set, so clear it first)
 ## Login link for 404 error
 - Navigate to app with user not logged in
    - An error pop-up should appear with login link and ask the user to check the availability after logging in. 
