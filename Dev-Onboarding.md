@@ -11,7 +11,7 @@
 
 # Readings
 Read the following papers to get a high-level understanding of the overall systems.
-* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](https://drive.google.com/drive/folders/1Vtq9xnScT0Eg7KytIUksP9uCDxUCoBYh)
+* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](https://drive.google.com/open?id=1J7X3OvqYJ0nZ1GVDG538N8qFqWqBtyGU)
 * Experiences with DERIVA: An Asset Management Platform for Accelerating eScience. Bugacov, A; Czajkowski, K; Kesselman, C; Kumar, A; Schuler, R.; and Tangmunarunkit, H. In Proceedings of the 13th IEEE International Conference on eScience, Auckland, NZ, 2017. [pdf](http://isrd.isi.edu/downloads/deriva-experiences.pdf)
 * ERMRest: An Entity-relationship Data Storage Service for Web-based, Data-oriented Collaboration. K. Czajkowski, C. Kesselman, R. Schuler, H. Tangmunarunkit. Submitted for conference 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDU1BCajFLQWZtbTQ)
 * Accelerating Data-driven Discovery with Scientific Asset ManagementR. Schuler, C. Kesselman, K. Czajkowski
