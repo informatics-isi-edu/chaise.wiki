@@ -9,6 +9,7 @@ should open a modal search and select a foreign key value | 2 | 10-06-2017
 apply different searches | 1 | 10-06-2017
 should open a modal search and select a foreign key value | 3 | 10-06-2017
 should show a dropdown | 3 | 10-23-2017
+History for errorneous Url | 2 | 05-9-2018
 
 
 ## Travis failures
