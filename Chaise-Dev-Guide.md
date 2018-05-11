@@ -206,20 +206,11 @@ In general, we should only implement event-handling functions within the Angular
 
 ### Guideline for window.onerror
 
-The `window.onerror` handler may be called by the browser for many error conditions outside of the scope of our applications, therefore we have decided that we do not want to alter the default `onerror` handler. There are also known browser compatibility issues at the time of writing this guideline. The default `onerror` handler typically logs messages to the console, which is sufficient for our purposes.
+The `window.onerror` handler may be called by the browser for many error conditions outside of the scope of our applications. There are also known browser compatibility issues at the time of writing this guideline.
 
 ### References
 - This old article discussed issues with window.onerror. https://danlimerick.wordpress.com/2014/01/18/how-to-catch-javascript-errors-with-window-onerror-even-on-chrome-and-firefox/
 - This article summarizes window.onerror support for each browser and provide an example to wrap a function so the exception can be logged. Maybe we can use the same method? https://blog.sentry.io/2016/01/04/client-javascript-reporting-window-onerror.html
-
-### Guidelines to Handle 401(Unauthorized) Error
-
-To handle 401 errors returned from ermrestjs, we should use a common callback function. The approach is simple.
-Chaise will subscribe to 401 errors by registering a callback in ermrest.js. If `http.js` encounters any 401, it will stop firing any more http requests and call the registered chaise function for the handling passing it a SUCCESS and ERROR callback. 
-
-The **Chaise** function will follow the login process and accordingly call the SUCCESS or ERROR callback passed to it by **ermrestjs** to notify that it is done handling the case. If the SUCCESS callback is called then `http.js` should reissue all other http requests that erred on 401.
-
-The chaise function will be a global error handler which should be a part of the `errorService` module. It should be called once the app initializes and should be able to differentiate and handle cases like whether the user was logged in or the session expired.
 
 ## General 
 
@@ -234,8 +225,6 @@ NOTE: This was causing a race condition before when we were relying on the sessi
 
 ### Use variable vs string in lookup
 The purpose of using variables or enumeration is to avoid rewriting (or copy-and-pasting) the same string in multiple places. 
-- if you need to make a lookup based on a tag name only in one call site, simply use a string (e.g., "tag:isrd...")
-- if you have more than one use for the tag name string, but only in one script comprising ERMrest, then define it toward the top of the closure, and keep it local to that closure (e.g., var _tag_default = "tag:...default")
 - if you have more than one call site in more than one script, then define the variable in the utilities.js script and add it to the module (e.g., module._tag_default = "tag:...default") and it may then be used by code in different ermrestjs scripts (e.g., referencing module._tag_default somewhere). Note that this is not being added to the public interface. Code outside of the various ermrestjs scripts are not intended to use these variables. Hence we follow the underscore prefix convention _variableName, which by convention indicates that the variable should be considered private to the module and clients are at least warned not to use it.
 - Example: The `messageMap` constant can be used to store and display user-facing messages in Chaise.
 
@@ -248,9 +237,6 @@ There are a few naming conventions that are being used across the apps. This per
 - Service, Factory, Provider, Controller, and other angular classes should be defined with camel case text leading with a capital letter. For example: `ErrorDialogController` is the convention for naming controllers. Don't shorten the text to `ctrl` because we should be using controller as syntax and want to have a more readable structure to our code. 
 - Variables should follow a similar naming convention using camel case text. Variables and functions that are prefixed with an underscore `_`, should be treated as private variables and used with caution.
 - Folder names should be different from file names. Of course folders don't have an extension so it's more apparent that they are folders, but developers should use `-` separated names for folders, i.e. `common\templates\data-link`.
-
-### Placeholder hyperlinks
-When using `<a></a>` tags to trigger in-page functionality instead of linking to an external website, do not use the `href` attribute. In the past it may have been common to use `<a href="#" onclick="myJsFunc();">Link</a>` or `<a href="javascript:void(0)" onclick="myJsFunc();">Link</a>` in order to satisfy validation requirements and other reasons; however, the [HTML5 spec](https://www.w3.org/TR/html-markup/a.html#a.attrs.href) now allows anchor tags without `href` and instruct browsers to treat these as placeholder hyperlinks.
 
 ## Communication Between Parent and Child Tabs
 
