@@ -23,7 +23,7 @@
 - Test Guides
   - [Automated Testing FAQ](https://github.com/informatics-isi-edu/chaise/wiki/Automated-Testing-FAQ's)
   - [E2E tests guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/E2E-tests-guide)
-  - [KEDB(Test Cases Fail Count)](https://github.com/informatics-isi-edu/chaise/wiki/KEDB-(Test-Cases-Fail-Count)
+  - [KEDB(Test Cases Fail Count)](https://github.com/informatics-isi-edu/chaise/wiki/KEDB-(Test-Cases-Fail-Count))
   - [Manual UX and E2E Testing
 ](https://github.com/informatics-isi-edu/chaise/wiki/Manual-UX-and-E2E-Testing)
   - [Unit Test Guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/Unit-Test-Guide)
