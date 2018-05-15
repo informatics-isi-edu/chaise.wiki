@@ -38,7 +38,7 @@ This wiki page details how the unit test suite works for testing the web service
 This wiki page details how the E2E (end-to-end) test suite works including tools used, setting up the environment, and running it. This is for testing the functionality of the UI and is done automatically on Travis-CI and SauceLabs when code is merged into `master` branch.
 
 
-## [ERMrest Simplified](https://github.com/informatics-isi-edu/ermrestjs/wiki/Simplified-ERMrest)
+## [ERMrest 101](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrest-101)
 
 This wiki explains how we can use ERMrest from the point of view of Chaise/ERMrestJS developers.
 
