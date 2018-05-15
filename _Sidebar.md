@@ -10,7 +10,7 @@
   - [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
   - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
 
-- Chaise/ERMrestJS Dev Guides
+- Dev Guides
   - [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
   - [Dev Onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding)
   - [ERMrest 101](https://github.com/informatics-isi-edu/ermrestjs/wiki/ERMrest-101)
@@ -29,7 +29,7 @@
   - [Unit Test Guide in chaise](https://github.com/informatics-isi-edu/chaise/wiki/Unit-Test-Guide)
   - [Unit Testing in ermrestjs](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
   
-- Other:
+- Others:
   - [ERMrestJS Whishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
   - [Chaise Whishlit](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
   - [Privacy Policy](https://github.com/informatics-isi-edu/chaise/wiki/Privacy-Policy)
