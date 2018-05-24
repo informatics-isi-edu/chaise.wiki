@@ -25,33 +25,33 @@ This will newly install all **node.js** dependencies and update the *selenium* w
 ```
 chaise/
 `-- test/
-	|-- unit
-	`-- e2e
-		|-- data_setup                       
-		|   |-- config                       # test configuration files 
-                |   |   |-- record
-                |   |   |   |-- *.dev.json  # lists the schema config files (*.config.json)
-                |   |   |   `-- *.config.json # the configuration for data utils that connects the schema and data together
-		|   |	`-- recordedit
-		|   |-- data                         # Data
-		|   |   `-- SCHEMA_NAME
-		|   |		`-- TABLE_NAME.json      # Table entites json
-		|   `-- schema
-                |       |-- record
-                |       |   `-- SCHEMA_NAME.json
-		|	`-- SCHEMA_NAME.json         # Schema Definition json
-		|-- specs
-		|   `-- all-features
-		|       |-- record           
-		|       |   |-- TEST_NAME1.spec.js   
-		|       |   `-- TEST_NAME1.conf.js   # protractor configuration for similarly named single test
-		|       |-- recordedit         
-		|    	|                            # They introspect the existing schema to run the cases*/
-		|       `-- protractor.conf.js   # configuration for the parallel tests
-		`-- utils
-		    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
-		    |-- page.utils.js                # Utilities for Page objects
-		    `-- protractor.configuration.js  # Scaffolding for all configurations
+    |-- unit
+    `-- e2e
+	|-- data_setup                       
+	|   |-- config                       # test configuration files 
+        |   |   |-- record
+        |   |   |   |-- *.dev.json  # lists the schema config files (*.config.json)
+        |   |   |   `-- *.config.json # the configuration for data utils that connects the schema and data together
+	|   |	`-- recordedit
+	|   |-- data                         # Data
+	|   |   `-- SCHEMA_NAME
+	|   |		`-- TABLE_NAME.json      # Table entites json
+	|   `-- schema
+        |       |-- record
+        |       |   `-- SCHEMA_NAME.json
+	|	`-- SCHEMA_NAME.json         # Schema Definition json
+	|-- specs
+	|   `-- all-features
+	|       |-- record           
+	|       |   |-- TEST_NAME1.spec.js   
+	|       |   `-- TEST_NAME1.conf.js   # protractor configuration for similarly named single test
+	|       |-- recordedit         
+	|    	|                            # They introspect the existing schema to run the cases*/
+	|       `-- protractor.conf.js   # configuration for the parallel tests
+	`-- utils
+	    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
+	    |-- page.utils.js                # Utilities for Page objects
+	    `-- protractor.configuration.js  # Scaffolding for all configurations
 		
 ```
 
