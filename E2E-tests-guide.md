@@ -9,6 +9,7 @@ For now, we only have E2E tests in Chaise. E2E tests are automation tests that s
 - **SauceLabs**: platform for executing E2E tests and record (in video) the testing results by Travis CI
 - **Travis CI**: to test automatically every time code is pushed to Github repo
 - **Makefile**: to invoke NPM to install packages necessary for running tests and invoke Protractor (which will run the tests).
+- **ErmrestDataUtils**: tool created in house for catalog/schema creation and seeding data ([Found here](https://github.com/informatics-isi-edu/ErmrestDataUtils))
 
 ## Setup
 
@@ -19,6 +20,62 @@ To run E2E tests on your machine, make sure that you've following stuff installe
 * **JDK**
 
 This will newly install all **node.js** dependencies and update the *selenium* web-driver.
+
+## How To Run Tests
+
+Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL`, `AUTH_COOKIE`, and `REMOTE_CHAISE_DIR_PATH` environment variables.
+
+```sh
+export CHAISE_BASE_URL=YOUR_CHAISE_BASE_URL
+export ERMREST_URL=YOUR_ERMREST_URL
+export AUTH_COOKIE=YOUR_ERMREST_COOKIE
+export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
+```
+
+### To execute all test cases in sequential order, set the following:
+```sh
+export SHARDING=false
+```
+
+and then run the following command:
+
+```sh
+$ make test
+```
+- To run a specific test-case
+
+    ```sh
+    $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js
+    ```
+
+### To execute all the test cases in parallel, set the following:
+
+```sh
+export SHARDING=true
+```
+
+and then run the following command:
+
+```sh
+$ make testparallel
+```
+
+### How To Get Your AUTH_COOKIE
+
+1. Open up [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/) website. 
+2. Login. The account that you are using must have delete and create access. We use this cookie to create and delete catalogs.
+3. Open the Developer tools in your browser.
+4. Go to the console section and write `$.cookie("webauthn")`.
+6. voilà! :satisfied:
+
+### Sample Environment Variables
+```sh
+export CHAISE_BASE_URL=https://dev.isrd.isi.edu/~<your-user-directory>chaise # No trailing `/`
+export ERMREST_URL=https://dev.isrd.isi.edu/ermrest # No trailing `/`
+export AUTH_COOKIE="webauthn=PutYourCookieHere;" # You have to put `webauthn=` at the beginging and `;` at the end.
+export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise # No trailing `/`
+export SHARDING=false
+```
 
 ## File structure
 
@@ -214,62 +271,6 @@ To write the tests, usually one has to first find the DOM elements on the page, 
 ## [Expected Conditions](http://www.protractortest.org/#/api?view=ProtractorExpectedConditions)
 
 When writing tests, there will be times where the spec will attempt to run before the elements are available in the DOM. Having tests fail because an element isn't visible has been a sporadic but common enough issue. Protractor has a library called Expected Conditions that allows for waiting for a certain part of the DOM to be available before continuing to run tests.
-
-## How To Run Tests
-
-Before running the test cases you need to set `ERMREST_URL`, `CHAISE_BASE_URL`, `AUTH_COOKIE`, and `REMOTE_CHAISE_DIR_PATH` environment variables.
-
-```sh
-export CHAISE_BASE_URL=YOUR_CHAISE_BASE_URL
-export ERMREST_URL=YOUR_ERMREST_URL
-export AUTH_COOKIE=YOUR_ERMREST_COOKIE
-export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
-```
-
-### To execute all test cases in sequential order, set the following:
-```sh
-export SHARDING=false
-```
-
-and then run the following command:
-
-```sh
-$ make test
-```
-- To run a specific test-case
-
-    ```sh
-    $ node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js
-    ```
-
-### To execute all the test cases in parallel, set the following:
-
-```sh
-export SHARDING=true
-```
-
-and then run the following command:
-
-```sh
-$ make testparallel
-```
-
-### How To Get Your AUTH_COOKIE
-
-1. Open up [https://dev.isrd.isi.edu/chaise/search/](https://dev.isrd.isi.edu/chaise/search/) website. 
-2. Login. The account that you are using must have delete and create access. We use this cookie to create and delete catalogs.
-3. Open the Developer tools in your browser.
-4. Go to the console section and write `$.cookie("webauthn")`.
-6. voilà! :satisfied:
-
-### Sample Environment Variables
-```sh
-export CHAISE_BASE_URL=https://dev.isrd.isi.edu/~<your-user-directory>chaise # No trailing `/`
-export ERMREST_URL=https://dev.isrd.isi.edu/ermrest # No trailing `/`
-export AUTH_COOKIE="webauthn=PutYourCookieHere;" # You have to put `webauthn=` at the beginging and `;` at the end.
-export REMOTE_CHAISE_DIR_PATH=chirag@dev.isrd.isi.edu:public_html/chaise # No trailing `/`
-export SHARDING=false
-```
 
 ## Running tests in TRAVIS
 
