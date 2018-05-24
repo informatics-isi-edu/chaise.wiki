@@ -32,6 +32,8 @@ export AUTH_COOKIE=YOUR_ERMREST_COOKIE
 export REMOTE_CHAISE_DIR_PATH=USERNAME@HOST:public_html/chaise
 ```
 
+These variables are used in `ErmrestDataUtils` to communicate with `ERMrest`. A copy of `ErmrestDataUtils` should be pulled from master and placed alongside chaise in your workspace.
+
 ### To execute all test cases in sequential order, set the following:
 ```sh
 export SHARDING=false
