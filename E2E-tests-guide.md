@@ -35,7 +35,8 @@ chaise/
 	|   |	`-- recordedit
 	|   |-- data                         # Data
 	|   |   `-- SCHEMA_NAME
-	|   |		`-- TABLE_NAME.json      # Table entites json
+	|   |       |-- TABLE_NAME.json
+	|   |	    `-- TABLE_NAME.json      # Table entities json
 	|   `-- schema
         |       |-- record
         |       |   `-- SCHEMA_NAME.json
