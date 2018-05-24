@@ -36,16 +36,14 @@ chaise/
 		|	`-- schema
 		|		`-- SCHEMA_NAME.json         # Schema Definition json
 		|-- specs
-		|   `-- SPEC_NAME
-		|       |-- data-dependent           # All the possible test cases that are dependent on some static data should be in this folder
+		|   `-- all-features
+		|       |-- record           
 		|       |   |-- 01.TEST_NAME1.js 
 		|       |   |-- 02.TEST_NAME3.js                 
 		|       |   `-- protractor.conf.js  
-		|       |-- data-independent         # All the possible test cases that are independent of data for a spec should be in this folder  
+		|       |-- recordedit         
 		|    	|                            # They introspect the existing schema to run the cases*/
-		|       `-- 01.TEST_NAME1.js 
-		|           |-- 02.TEST_NAME3.js     
-		|           `-- protractor.conf.js   # change this to specify your test configuration             
+		|       `-- protractor.conf.js   # configuration for the parallel tests
 		`-- utils
 		    |-- chaise.page.js               # To declare Page Objects, google "page object pattern" for details
 		    |-- page.utils.js                # Utilities for Page objects
