@@ -29,18 +29,22 @@ chaise/
 	`-- e2e
 		|-- data_setup                       
 		|   |-- config                       # test configuration files 
-		|	|	`-- CONFIG_NAME.json
-		|	|-- data                         # Data
-		|	|   `-- SCHEMA_NAME
-		|	|		`-- TABLE_NAME.json      # Table entites json
-		|	`-- schema
-		|		`-- SCHEMA_NAME.json         # Schema Definition json
+                |   |   |-- record
+                |   |   |   |-- *.dev.json  # lists the schema config files (*.config.json)
+                |   |   |   `-- *.config.json # the configuration for data utils that connects the schema and data together
+		|   |	`-- recordedit
+		|   |-- data                         # Data
+		|   |   `-- SCHEMA_NAME
+		|   |		`-- TABLE_NAME.json      # Table entites json
+		|   `-- schema
+                |       |-- record
+                |       |   `-- SCHEMA_NAME.json
+		|	`-- SCHEMA_NAME.json         # Schema Definition json
 		|-- specs
 		|   `-- all-features
 		|       |-- record           
-		|       |   |-- 01.TEST_NAME1.js 
-		|       |   |-- 02.TEST_NAME3.js                 
-		|       |   `-- protractor.conf.js  
+		|       |   |-- TEST_NAME1.spec.js   
+		|       |   `-- TEST_NAME1.conf.js   # protractor configuration for similarly named single test
 		|       |-- recordedit         
 		|    	|                            # They introspect the existing schema to run the cases*/
 		|       `-- protractor.conf.js   # configuration for the parallel tests
