@@ -51,10 +51,10 @@ The table below summarizes all the requests that we currently are logging in cha
 | #  | Description                                                   | Action                                  | Extra            | Notes                   |
 |----|---------------------------------------------------------------|-----------------------------------------|------------------|-------------------------|
 | 1  | read primary table                                            | record/main                             |                  |                         |
-| 2  | read related tables                                           | record/related                          | referrer         | secondary               |
-| 3  | update related tables (after edit/delete)                     | record/related/update                   | referrer         | secondary               |
-| 4  | create entities                                               | create/new                              |                  |                         |
-| 5  | read foreignkey values for prefill                            | pre-create/prefill                      | referrer         |                         |
+| 2  | read related tables                                           | record/related                          | referrer       | secondary               |
+| 3  | update related tables (after edit/delete)                     | record/related/update                   | referrer        | secondary               |
+| 4  | create entities                                               | create/new                              |                   |                          |
+| 5  | read foreignkey values for prefill                            | pre-create/prefill                      | referrer        |                         |
 | 6  | create inbound related (click add on related)                 | create/prefill                          |                  |                         |
 | 7  | read association values to add new one (click on add for p&b) | pre-create/prefill/association          | referrer         |                         |
 | 8  | read existing p&b entities in the modal            | pre-create/prefill/association/disabled |                  | secondary               |
