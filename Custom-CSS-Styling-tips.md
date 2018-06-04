@@ -1,6 +1,5 @@
-The default styling for specific elements can be altered by adding a custom css file to the deployment folder. This folder path then must be added as the value for the `customCSS` in config option for [chaise-config.js](https://github.com/informatics-isi-edu/chaise/blob/master/doc/configuration.md).
+The default styling for specific elements can be altered by adding a custom css file to the deployment folder. This folder path then must be added as the value for the `customCSS` in config option for [chaise-config.js](https://github.com/informatics-isi-edu/chaise/blob/master/doc/configuration.md). For example:
 
-_e.g._
 ```javascript
  var chaiseConfig = {
      name: 'Sample',
