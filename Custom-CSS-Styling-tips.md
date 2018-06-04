@@ -1,14 +1,4 @@
-## Custom Styles/css
-
-To make changes to Bootstrap styles, do not edit the bootstrap style sheet. Add your own file (usually named `custom.css`), add it to the `css` directory and link to it from your `<head>` tag _after_ the Bootstrap style sheet (this will make sure that custom styles override the Bootstrap styles):
-
-~~~~
- <link href="css/bootstrap.min.css" rel="stylesheet">
- <link href="css/custom.css" rel="stylesheet">
-~~~~
-
-## Custom Markdown Styles
-Markdown component applies [github](https://github.com/sindresorhus/github-markdown-css/blob/gh-pages/github-markdown.css) css for all general purpose preview and content rendering. This default styling for specific elements, however, can be altered by adding custom css file to respective deployment folders. This folder path then must be added as `customCSS` in `chaise-confog.js`.
+The default styling for specific elements can be altered by adding a custom css file to the deployment folder. This folder path then must be added as the value for the `customCSS` in config option for [chaise-config.js](https://github.com/informatics-isi-edu/chaise/blob/master/doc/configuration.md).
 
 _e.g._
 ```javascript
@@ -17,7 +7,11 @@ _e.g._
      customCSS: '/assets/css/chaise.css'
 }
 ```
-Custom style classes with modified styling attributes can be added in `chaise.css`. Make sure to use same class names and hierarchy as described below to avoid any discrepancy. Here are some of the samples: 
+
+Custom style classes with modified styling attributes can be added in `chaise.css`. Make sure to use same class names and hierarchy as described below to avoid any discrepancy.
+
+## Custom Markdown Styles
+Markdown component applies [github](https://github.com/sindresorhus/github-markdown-css/blob/gh-pages/github-markdown.css) css for all general purpose preview and content rendering. Here are some of the examples: 
 
 ```css
 /* Sample chaise.css */
@@ -86,4 +80,12 @@ Custom style classes with modified styling attributes can be added in `chaise.cs
   border: 0;
 }
 ```
-All other elements can be modified in similar fashion by changing their class attributes in `chaise.css`.
+
+## Bootstrap styles
+
+To make changes to Bootstrap styles, do not edit the bootstrap style sheet. Add your own file (usually named `custom.css`), add it to the `css` directory and link to it from your `<head>` tag _after_ the Bootstrap style sheet (this will make sure that custom styles override the Bootstrap styles):
+
+```
+ <link href="css/bootstrap.min.css" rel="stylesheet">
+ <link href="css/custom.css" rel="stylesheet">
+```
