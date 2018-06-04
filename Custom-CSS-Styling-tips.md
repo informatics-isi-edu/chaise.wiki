@@ -9,6 +9,33 @@ The default styling for specific elements can be altered by adding a custom css 
 
 Custom style classes with modified styling attributes can be added in `chaise.css`. Make sure to use same class names and hierarchy as described below to avoid any discrepancy.
 
+With the current HTML structure, it is possible to apply different styles to the table part of the recordset directive. There are a few key HTML ids/classes to be aware of:
+ - `recordset` identifier (`#recordset`)
+   - identifies (scopes) the HTML used only for the `recordset` application
+   - should be specified when CSS rules are to be applied ONLY to `recordset` app
+ - `recordset-container` class (`.recordset-container`)
+   -  identifies the recordset directive container
+   - should be specified when CSS rules are to be applied anywhere the recordset directive is used
+   - this would be applied to all popups in `record` and `recordedit` as well
+ - `rs-<table.displayname>` identifier (`#rs-<table.displayname>`)
+   - identifies the record table directive
+   - should be specified when CSS rules are to be applied anywhere a that named table appears
+   - NOTE: currently will apply cross schemas if multiple tables with the same displayname exist in different schemas (the described enhancement below addresses this issue)
+
+For the `#catalog/schema:table` defined above, the following rule can be used to apply styling to specific columns:
+```
+#recordset #rs-Specimen thead>tr>th:nth-child(3) {
+  ...
+}
+```
+   - This scopes the defined styling to the recordset application (`#recordset`)
+     - without this, the rule would also apply to the related tables whenever they may appear in the `record`
+     - or to the search popups in `recordedit` or `record`
+   - This scopes it to only the `Specimen` table (`#rs-Specimen`)
+   - adds the styling to the table header's 3rd child (`thead>tr>th:nth-child(3)`)
+     - `nth-child(#)` allows any heading to be manipulated based on the order defined in the visible-columns annotation
+     - we are using `thead` here because the HTML column element sizing for `<table>` relies on the properties of `thead>tr>th` before those defined for `tbody>tr>td`
+
 ## Custom Markdown Styles
 Markdown component applies [github](https://github.com/sindresorhus/github-markdown-css/blob/gh-pages/github-markdown.css) css for all general purpose preview and content rendering. Here are some of the examples: 
 
