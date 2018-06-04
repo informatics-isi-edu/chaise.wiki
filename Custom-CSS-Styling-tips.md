@@ -9,7 +9,9 @@ The default styling for specific elements can be altered by adding a custom css 
 
 Custom style classes with modified styling attributes can be added in `chaise.css`. Make sure to use same class names and hierarchy as described below to avoid any discrepancy.
 
-With the current HTML structure, it is possible to apply different styles to the table part of the recordset directive. There are a few key HTML ids/classes to be aware of:
+
+## Changing chaise table styles
+With the current HTML structure, it is possible to apply different styles to the table directive. There are a few key HTML ids/classes to be aware of:
  - `recordset` identifier (`#recordset`)
    - identifies (scopes) the HTML used only for the `recordset` application
    - should be specified when CSS rules are to be applied ONLY to `recordset` app
