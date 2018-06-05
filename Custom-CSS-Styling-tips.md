@@ -21,6 +21,14 @@ With the current HTML structure, it is possible to apply different styles to the
    - should be specified when CSS rules are to be applied anywhere the recordset directive is used
    - this would be applied to all popups in `record` and `recordedit` as well
    - leaves out the related tables in `record` app
+ - `record display` identifier (`#tblRecord`)
+   - identifies the record directive container
+   - should be specified when CSS rules are to be applied to only the main body of `record` app
+   - can be used to scope CSS rules to the inline related tables
+ - `related tables container` identifier (`#rt-container`)
+   - identifies the related tables container
+   - should be specified when CSS rules are to be applied to only the related tables portion of `record` app
+   - can be used to scope CSS rules to the related tables not in the main body
  - `s_<schema.name>` class (`.s_<schema.name>`) and `t_<table.name>` class (`.t_<table.name>`)
    - identifies the record table directive, for applying styling to the whole table (`<table>`) DOM element
    - schema class should be specified when scoping CSS rules to all tables in that schema
