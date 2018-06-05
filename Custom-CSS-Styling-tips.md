@@ -15,28 +15,111 @@ With the current HTML structure, it is possible to apply different styles to the
  - `recordset` identifier (`#recordset`)
    - identifies (scopes) the HTML used only for the `recordset` application
    - should be specified when CSS rules are to be applied ONLY to `recordset` app
+   - also have `#recordedit` and `#record` to scope rules to those apps as well
  - `recordset-container` class (`.recordset-container`)
-   -  identifies the recordset directive container
+   - identifies the recordset directive container
    - should be specified when CSS rules are to be applied anywhere the recordset directive is used
    - this would be applied to all popups in `record` and `recordedit` as well
- - `rs-<table.displayname>` identifier (`#rs-<table.displayname>`)
-   - identifies the record table directive
-   - should be specified when CSS rules are to be applied anywhere a that named table appears
-   - NOTE: currently will apply cross schemas if multiple tables with the same displayname exist in different schemas (the described enhancement below addresses this issue)
+   - leaves out the related tables in `record` app
+ - `s_<schema.name>` class (`.s_<schema.name>`) and `t_<table.name>` class (`.t_<table.name>`)
+   - identifies the record table directive, for applying styling to the whole table (`<table>`) DOM element
+   - schema class should be specified when scoping CSS rules to all tables in that schema
+     - use in conjunction with table class to identify a unique table to apply styling to
+   - table class should be specified when scoping CSS rules to all tables with that name
+     - NOTE: currently will apply cross schemas if multiple tables with the same name exist in different schemas
+ - `c_<column.name>` class (`.c_<column.name>`)
+   - identifies the table heading, for applying styling to an individual table heading (`<th>`) DOM element
+   - column class should be specified when scoping CSS rules to all columns with that name
+   - use in conjunction with schema class and table class to be more specific as to what table headings to apply styling to
 
-For the `#catalog/schema:table` defined above, the following rule can be used to apply styling to specific columns:
+More often than not, you will want to apply styling for each of the columns rather than at the table level, so the `c_<column.name>` identifier should almost always be included in the selector.
+
+### General HTML structure:
+```html
+<html id="<appname>"
+  <head>...</head>
+  <body>
+    <navbar></navbar>
+    <bookmark-container>...</bookmark-container>
+    <div class="<appname>-container">
+      <div class="s_<schema.name> t_<table.name>">
+        <table>
+          <thead>
+            <tr>
+              <th class="c_<column.name>">...</th>
+            </tr>
+          <thead>
+          <tbody>...</tbody>
+        </table>
+      </div> <!-- end schema name, table name div -->
+    </div> <!-- end appname container div -->
+    <footer></footer>
+  </body>
+</html>
 ```
-#recordset #rs-Specimen thead>tr>th:nth-child(3) {
+
+### General example:
+For the a generic `#catalog/schema:table`, the following rule can be used to apply styling to a specific column:
+```css
+.s_schema.t_table .c_column {
   ...
+}
+```
+
+### More specific examples (using RBK [.../#2/Gene_Expression:Specimen](https://dev.rebuildingakidney.org/chaise/recordset/#2/Gene_Expression:Specimen)):
+```css
+#recordset .s_Gene_Expression.t_Specimen .c_Images {
+  min-width: 210px;
 }
 ```
    - This scopes the defined styling to the recordset application (`#recordset`)
      - without this, the rule would also apply to the related tables whenever they may appear in the `record`
      - or to the search popups in `recordedit` or `record`
-   - This scopes it to only the `Specimen` table (`#rs-Specimen`)
-   - adds the styling to the table header's 3rd child (`thead>tr>th:nth-child(3)`)
-     - `nth-child(#)` allows any heading to be manipulated based on the order defined in the visible-columns annotation
+   - This scopes it to only the `Specimen` table in the `Gene_Expression` schema (`.s_Gene_Expression.t_Specimen`)
+   - This scopes it to only the `Images` column (`.c_Images`)
+   - adds the styling to the table header
      - we are using `thead` here because the HTML column element sizing for `<table>` relies on the properties of `thead>tr>th` before those defined for `tbody>tr>td`
+
+By relaxing the selector, we can make the rule more general:
+```css
+.s_Gene_Expression.t_Specimen .c_Images {
+  min-width: 210px;
+}
+```
+   - this will apply the styling to the `Images` column for all `Gene_Expression:Specimen` tables in all apps
+     - useful when the column in `s:t` needs to be styled the same in all apps
+```css
+.t_Specimen .c_Images {
+  min-width: 210px;
+}
+```
+   - this will apply the styling to the `Images` column for all `Specimen` tables in all apps
+     - useful when the column in `t` needs to be styled the same in all apps for all schemas that it may exist in
+```css
+.s_Gene_Expression .c_Images {
+  min-width: 210px;
+}
+```
+   - this will apply the styling to the `Images` columns in all the tables for the `Gene_Expression` schema (if it exists)
+     - useful when the column in `s` needs to be styled the same in all apps regardless of what table that it may exist in
+```css
+.c_Images {
+  min-width: 210px;
+}
+```
+   - this will apply the styling to all columns with `column.name = Images`
+     - useful if multiple Images columns are defined in many different tables in many different schemas
+
+### Caveats
+Some characters are not allowed in HTML class names. We replace those characters with HTML safe characters:
+ - `&` is replaced by: `&amp;`
+ - `\s` (any whitespace character) is replaced by `&nbsp;`
+ - `<` is replaced by `&lt;`
+ - `>` is replaced by `&gt;`
+ - `"` is replaced by `&quot;`
+ - `'` is replaced by `&#39;`
+
+For pseudocolumns, it's not immediately obvious what they name will be. We use a hashing function in `ermrestJS` that is based on the full path of the column. So `this/path/id=value` will become something like `hsoinel`.
 
 ## Custom Markdown Styles
 Markdown component applies [github](https://github.com/sindresorhus/github-markdown-css/blob/gh-pages/github-markdown.css) css for all general purpose preview and content rendering. Here are some of the examples: 
