@@ -39,9 +39,7 @@ More often than not, you will want to apply styling for each of the columns rath
 <html id="<appname>"
   <head>...</head>
   <body>
-    <navbar></navbar>
-    <bookmark-container>...</bookmark-container>
-    <div class="<appname>-container">
+    ...
       <div class="s_<schema.name> t_<table.name>">
         <table>
           <thead>
@@ -52,8 +50,7 @@ More often than not, you will want to apply styling for each of the columns rath
           <tbody>...</tbody>
         </table>
       </div> <!-- end schema name, table name div -->
-    </div> <!-- end appname container div -->
-    <footer></footer>
+    ...
   </body>
 </html>
 ```
