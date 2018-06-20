@@ -106,18 +106,18 @@ In [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils), 
 ## Test priviledges
  - Verify that files uploaded by another user that you don't have permission to read, will properly create a new version of that file in hatrac.
    1. Need to have 2 user accounts. One cannot be a part of any of the globus groups that we rely on to set blanket permissions (`isrd-staff`, `isrd-testers`).
-     - `curl -H 'cookie: webauthn=<admin-cookie-here>' -X PUT -H "Content-Type: application/json" -d '[<user-2-globus-id>]' -i "https://dev.isrd.isi.edu/hatrac/js;acl/subtree-create"`
+      - `curl -H 'cookie: webauthn=<admin-cookie-here>' -X PUT -H "Content-Type: application/json" -d '[<user-2-globus-id>]' -i "https://dev.isrd.isi.edu/hatrac/js;acl/subtree-create"`
    2. User 1 creates file1 in hatrac
    3. user 2 doesn't have permission to update that object in hatrac
    4. user 2 tries to upload the same exact file to the same namespace in hatrac
-     - should get 403
+      - should get 403
    5. change permissions on hatrac obj to include update for user 2
-     - `curl -H 'cookie: webauthn=<admin-cookie-here>' -X PUT -H "Content-Type: application/json" -d '[<user-2-globus-id>]' -i "https://dev.isrd.isi.edu/hatrac/js/chaise/<timestamp_txt-value>/<id-value>/<object-id>;acl/update"`
+      - `curl -H 'cookie: webauthn=<admin-cookie-here>' -X PUT -H "Content-Type: application/json" -d '[<user-2-globus-id>]' -i "https://dev.isrd.isi.edu/hatrac/js/chaise/<timestamp_txt-value>/<id-value>/<object-id>;acl/update"`
    6. user 2 tries to upload same exact file to the same namespace again
    7. navigate to hatrac folder and verify a new version was created
-     - ssh to `dev.isrd.isi.edu`
-     - `cd /var/www/hatrac/js/chaise/<timestamp_txt-value>/<id-value>/`
-     - `ls -al` to list all contents and file sizes
+      - ssh to `dev.isrd.isi.edu`
+      - `cd /var/www/hatrac/js/chaise/<timestamp_txt-value>/<id-value>/`
+      - `ls -al` to list all contents and file sizes
 
 # Testing row level security
 
