@@ -26,27 +26,18 @@
 ## Recordset - Tooltip on Column Headers
 
 ### Auto placement of tooltips
-- By default the tootips on column headers should appear on top-center
-- For the right most column if the tooltip text(comment) is too long then the tooltip should be placed on top-right
-![right-most-column-tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/right-most-column-tooltip.png) 
+- By default, the tooltips on column headers should appear on top-center
+- For the rightmost column if the tooltip text(comment) is too long then the tooltip should be placed on top-right
+[Right-most-column-tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/right-most-column-tooltip.png)
 - Similarly, for other columns too if the tooltip text is long and they appear on the left or right edge of the window then their tooltip should be placed on top-left or top-right respectively
+[Default tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-center-arrow.png)
+[Long text on the leftmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-left-arrow.png)
+[Long text on the rightmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-right-arrow.png)
 
-Default tooltip
-
-![default](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-center-arrow.png)
-
-Long text on left most column
-
-![left](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-left-arrow.png)
-
-Long text on right most column
-
-![right](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-right-arrow.png)
-
-- Make sure the tooltip does not flicker or overlap the header text, if the text is too long.
+- Make sure the tooltip does not flicker or overlap the header text if the text is too long.
 
 ### Test Setup
-- Run the "make testrecordsetmanually" command in Chaise. This will setup a recordset table named Accomodation with long tooltips on the last column (Max Image ID) and the Image count column. 
+- Run the "make testrecordsetmanually" command in Chaise. This will set up a recordset table named Accommodation with long tooltips on the last column (Max Image ID) and the Image count column. 
 - Manually check the position of the tooltips by hovering over these columns and resizing the window so that these columns are on the window margins.
 - The test spec is present at "chaise/test/e2e/specs/all-features-confirmation/manual/recordset-tooltip.spec.js"
 - The tooltip text can be changed at "chaise/test/e2e/data_setup/schema/recordset/product-recordset-long-tooltip.json"
