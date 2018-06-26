@@ -28,11 +28,11 @@
 ### Auto placement of tooltips
 - By default, the tooltips on column headers should appear on top-center
 - For the rightmost column if the tooltip text(comment) is too long then the tooltip should be placed on top-right
-[Right-most-column-tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/right-most-column-tooltip.png)
+[(Right-most-column-tooltip)](https://dev.isrd.isi.edu/~dsingh/wiki-images/right-most-column-tooltip.png)
 - Similarly, for other columns too if the tooltip text is long and they appear on the left or right edge of the window then their tooltip should be placed on top-left or top-right respectively
-[Default tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-center-arrow.png)
-[Long text on the leftmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-left-arrow.png)
-[Long text on the rightmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-right-arrow.png)
+([Default tooltip](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-center-arrow.png), 
+[Long text on the leftmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-left-arrow.png), 
+[Long text on the rightmost column](https://dev.isrd.isi.edu/~dsingh/wiki-images/top-right-arrow.png))
 
 - Make sure the tooltip does not flicker or overlap the header text if the text is too long.
 
