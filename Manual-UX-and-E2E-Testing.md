@@ -37,10 +37,10 @@
 - Make sure the tooltip does not flicker or overlap the header text if the text is too long.
 
 ### Test Setup
-- Run the "make testrecordsetmanually" command in Chaise. This will set up a recordset table named Accommodation with long tooltips on the last column (Max Image ID) and the Image count column. 
+- Run the "make testrecordsetmanually" command in Chaise. This will set up a recordset table named Accommodation with long tooltips on the last column (Number of Rooms) and the "Operation Since" column. 
 - Manually check the position of the tooltips by hovering over these columns and resizing the window so that these columns are on the window margins.
-- The test spec is present at "chaise/test/e2e/specs/all-features-confirmation/manual/recordset-tooltip.spec.js"
-- The tooltip text can be changed at "chaise/test/e2e/data_setup/schema/recordset/product-recordset-long-tooltip.json"
+- The test spec is present at "chaise/test/manual/specs/recordset.spec.js"
+- The tooltip text can be changed at "chaise/test/manual/data_setup/schema/product-recordset.json"
 
 
 ## Recordset with Faceting Functionality
