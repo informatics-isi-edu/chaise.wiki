@@ -39,6 +39,7 @@
 ### Test Setup
 - Run the "make testmanually" command in Chaise. This will set up a recordset table named Accommodation with long tooltips on the last column (Number of Rooms) and the "Operation Since" column. 
 - Manually check the position of the tooltips by hovering over these columns and resizing the window so that these columns are on the window margins.
+- End the test spec by pressing ^D in the terminal
 - The test spec is present at "chaise/test/manual/specs/recordset.spec.js"
 - The tooltip text can be changed at "chaise/test/manual/data_setup/schema/product-recordset.json"
 
