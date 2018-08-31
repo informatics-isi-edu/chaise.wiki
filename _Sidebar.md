@@ -11,7 +11,7 @@
 * [Export Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Export-Annotation-Guide)
 * [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
 * [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
-* [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)
+* [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/template-markdown.md)
 
 # Dev Guides
 * [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
