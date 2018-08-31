@@ -1,7 +1,7 @@
 - General Guides
   - [Model Annotation](https://github.com/informatics-isi-edu/ermrest/blob/master/docs/user-doc/annotation.md)
   - [Preformat Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pre-Format-Annotation)
-  - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Template-and-Markdown-Guide)  
+  - [Template and Markdown Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/template-markdown.md)  
   - [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
   - [Facet Examples](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facet-Examples)
   - [Facets JSON Structure](https://github.com/informatics-isi-edu/ermrestjs/wiki/Facets-JSON-Structure): What the facet filter looks like.
