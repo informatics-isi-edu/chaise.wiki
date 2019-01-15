@@ -121,3 +121,12 @@ psql
 psql ermrest;
 select * from ermrest.simple_registry;
 ```
+
+### drop hatrac and redeploy it
+```
+sudo service httpd stop
+sudo -u postgres dropdb hatrac
+sudo -u postgres createdb -O hatrac hatrac
+sudo -u hatrac hatrac-deploy  "long ugly globus group uri"
+sudo service httpd start
+```
