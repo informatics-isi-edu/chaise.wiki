@@ -1,5 +1,5 @@
 ## Test Cases Failure Counts
-### Tests from Failed and Erred builds
+### Tests from Failed and Errored builds
 Test case description | Count 
 ------- | ------- 
  should filter on just a max value and update the search criteria.| 4
