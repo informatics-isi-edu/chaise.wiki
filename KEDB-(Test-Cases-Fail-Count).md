@@ -173,8 +173,8 @@ Test case description | Count
 
 ***
 ### Tests from Failed builds only (13 builds used to collect data)
-Test case description | Count | rate
---------------------- | ----- | ----
+Test case description | Count | Failure Rate
+--------------------- | ----- | ------------
  rows of data should be correct and respect the given page_size.| 25| 21.37%
  'View Details' button should have the correct link.| 24| 20.51%
  should be displayed.| 21| 12.43%
