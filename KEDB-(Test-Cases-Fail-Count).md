@@ -1,5 +1,5 @@
 ## Test Cases Failure Counts
-### Tests from Failed and Errored builds (13 builds used to collect data)
+### Tests from Failed and Errored builds (36 builds used to collect data)
 Test case description | Failure Count | Occurrence per Build (total Occurrences) | Failure Rate
 --------------------- | ------------- | ---------------------------------------- | ------------
  should show all of the related tables in the correct order.| 22| 1 (36)| 61.11%
