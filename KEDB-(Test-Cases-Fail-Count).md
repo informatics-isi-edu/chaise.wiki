@@ -174,7 +174,7 @@ Test case description | Count
 ***
 ### Tests from Failed builds only (13 builds used to collect data)
 Test case description | Failure Count | Occurrence per Build (total Occurrences) | Failure Rate
---------------------- | ----- | ------------
+--------------------- | ------------- | ---------------------------------------- | ------------
  fk_to_f1| 11| 1 (13)| 84.62%
  should change fk value in form 1.| 11| 1 (13)| 84.62%
  current values must be disabled.| 9| 1 (13)| 69.23%
