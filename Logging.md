@@ -45,55 +45,65 @@ The following are the optional attributes that you might find on requests:
 
 ## Action List
 
-The table below summarizes all the requests that we currently are logging in chaise and their respective `action`. 
+The tables below summarizes all the requests that we currently are logging in chaise and their respective `action`. 
 
-| #  | App        | Description                                 | Action                                  | Extra            | Notes                   |
-|----|------------|---------------------------------------------|-----------------------------------------|------------------|-------------------------|
-| 1  | record     | load main entity                            | record/main/load                        |                  | CNG ACT                 |
-| 2  |            | update main entity                          | record/main/update                      |                  | MISSING                 |
-| 3  |            | load aggregates in main entity              | record/aggregate                        |                  |                         |
-| 4  |            | update aggregates in main entity            | record/aggregate/update                 |                  |                         |
-| 5  |            | load inline entities                        | record/inline                           |                  |                         |
-| 6  |            | update inline entities                      | record/inline/update                    |                  |                         |
-| 7  |            | load aggregates in inline entities          | record/inline/aggregate                 |                  |                         |
-| 8  |            | update aggregates in inline entities        | record/inline/aggregate/update          |                  |                         |
-| 9  |            | load related entities                       | record/related                          | referrer         |                         |
-| 10 |            | update related entities                     | record/related/update                   | referrer         |                         |
-| 11 |            | load aggregates in related entities         | record/related/aggregate                |                  |                         |
-| 12 |            | update aggregates in related entities       | record/related/aggregate/update         |                  |                         |
-| 13 |            | read p&b values to add                      | pre-create/prefill/association          |                  |                         |
-| 14 |            | read pre selected p&b values to add         | pre-create/prefill/association/disabled |                  |                         |
-| 15 |            | create p&b                                  | create/prefill/association              |                  |                         |
-|    |            |                                             |                                         |                  |                         |
-|    |            | requests in modal in record?                |                                         |                  |                         |
-|    |            |                                             |                                         |                  |                         |
-| 1  | recordedit | create record                               | create/new                              |                  |                         |
-| 2  |            | read the foreignkey values for prefill      | pre-create/prefill                      |                  |                         |
-| 3  |            | create by add button on fk modal            | create/prefill                          |                  |                         |
-| 4  |            | read the current row for copy               | pre-create/copy                         |                  |                         |
-| 5  |            | create record from copy                     | create/copy                             |                  |                         |
-| 6  |            | creating row by clicking on add in fk modal | create/modal                            |                  |                         |
-| 7  |            | read entities to be updated                 | pre-update                              |                  | page_size is inaccurate |
-| 8  |            | update entities                             | update                                  |                  |                         |
-| 9  |            | get default value for fks                   | recordedit/default                      |                  |                         |
-|    |            |                                             |                                         |                  |                         |
-|    |            | requests in fk modal picker?                |                                         |                  |                         |
-|    |            |                                             |                                         |                  |                         |
-| 1  | recordset  | recordset main data read on load            | recordset/main/load                     |                  |                         |
-| 2  |            | recordset main data read on update          | recordset/main/update                   |                  |                         |
-| 3  |            | recordset main data read on page change     | recordset/main/page                     | sort, page       |                         |
-| 4  |            | recordset main data read on sort change     | recordset/main/sort                     | sort             |                         |
-| 5  |            | recordset main data read on limit change    | recordset/main/limit                    |                  |                         |
-| 6  |            | recordset main data read on facet change    | recordset/main/facet                    |                  |                         |
-| 7  |            | recordset get main count                    | recordset/main/count                    |                  |                         |
-| 8  |            | recordset get aggregated values             | recordset/main/aggregate                |                  |                         |
-| 9  |            | recordset read facet                        | recordset/facet                         | referrer, source |                         |
-| 10 |            | recordset click on show details             | recordset/viewmore                      | referrer, source |                         |
-|    |            |                                             |                                         |                  |                         |
-| 1  |            | delete from record                          | delete/record                           |                  |                         |
-| 2  |            | delete from recordedit                      | delete/recordedit                       |                  |                         |
-| 3  |            | delete row from recordset table             | delete/recordset                        |                  |                         |
-| 4  |            | delete related entity rows                  | delete/recorset/related                 |                  |                         |
+### Record
+| Description                                 | Action                                  | Extra            | Notes                   |
+|---------------------------------------------|-----------------------------------------|------------------|-------------------------|
+| load main entity                            | record/main/load                        |                  | CNG ACT                 |
+| update main entity                          | record/main/update                      |                  | MISSING                 |
+| load aggregates in main entity              | record/aggregate                        |                  |                         |
+| update aggregates in main entity            | record/aggregate/update                 |                  |                         |
+| load inline entities                        | record/inline                           |                  |                         |
+| update inline entities                      | record/inline/update                    |                  |                         |
+| load aggregates in inline entities          | record/inline/aggregate                 |                  |                         |
+| update aggregates in inline entities        | record/inline/aggregate/update          |                  |                         |
+| load related entities                       | record/related                          | referrer         |                         |
+| update related entities                     | record/related/update                   | referrer         |                         |
+| load aggregates in related entities         | record/related/aggregate                |                  |                         |
+| update aggregates in related entities       | record/related/aggregate/update         |                  |                         |
+| read p&b values to add                      | pre-create/prefill/association          |                  |                         |
+| read pre selected p&b values to add         | pre-create/prefill/association/disabled |                  |                         |
+| create p&b                                  | create/prefill/association              |                  |                         |
+|                                             |                                         |                  |                         |
+| requests in modal in record?                |                                         |                  |                         |
+
+### Recordedit
+| Description                                 | Action                                  | Extra            | Notes                   |
+|---------------------------------------------|-----------------------------------------|------------------|-------------------------|
+| create record                               | create/new                              |                  |                         |
+| read the foreignkey values for prefill      | pre-create/prefill                      |                  |                         |
+| create by add button on fk modal            | create/prefill                          |                  |                         |
+| read the current row for copy               | pre-create/copy                         |                  |                         |
+| create record from copy                     | create/copy                             |                  |                         |
+| creating row by clicking on add in fk modal | create/modal                            |                  |                         |
+| read entities to be updated                 | pre-update                              |                  | page_size is inaccurate |
+| update entities                             | update                                  |                  |                         |
+| get default value for fks                   | recordedit/default                      |                  |                         |
+|                                             |                                         |                  |                         |
+| requests in fk modal picker?                |                                         |                  |                         |
+
+### Recordset
+| Description                                 | Action                                  | Extra            | Notes                   |
+|---------------------------------------------|-----------------------------------------|------------------|-------------------------|
+| recordset main data read on load            | recordset/main/load                     |                  |                         |
+| recordset main data read on update          | recordset/main/update                   |                  |                         |
+| recordset main data read on page change     | recordset/main/page                     | sort, page       |                         |
+| recordset main data read on sort change     | recordset/main/sort                     | sort             |                         |
+| recordset main data read on limit change    | recordset/main/limit                    |                  |                         |
+| recordset main data read on facet change    | recordset/main/facet                    |                  |                         |
+| recordset get main count                    | recordset/main/count                    |                  |                         |
+| recordset get aggregated values             | recordset/main/aggregate                |                  |                         |
+| recordset read facet                        | recordset/facet                         | referrer, source |                         |
+| recordset click on show details             | recordset/viewmore                      | referrer, source |                         |
+
+### Delete actions
+| Description                                 | Action                                  | Extra            | Notes                   |
+|---------------------------------------------|-----------------------------------------|------------------|-------------------------|
+| delete from record                          | delete/record                           |                  |                         |
+| delete from recordedit                      | delete/recordedit                       |                  |                         |
+| delete row from recordset table             | delete/recordset                        |                  |                         |
+| delete related entity rows                  | delete/recorset/related                 |                  |                         |
 
 ## Error Log
 
