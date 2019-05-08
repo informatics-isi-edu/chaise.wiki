@@ -22,7 +22,7 @@ In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](
 
 # Codebases
 - [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front end code exists (and this wiki page).
-- [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjshttps://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between `Chaise` and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
+- [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between `Chaise` and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
 - [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in `Chaise` and `ermrestJS` to create catalogs/schemas and to populate their associated data.
 
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
