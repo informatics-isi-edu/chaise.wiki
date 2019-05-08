@@ -43,7 +43,7 @@ This wiki page details how the E2E (end-to-end) test suite works including tools
 
 This wiki explains how we can use ERMrest from the point of view of Chaise/ERMrestJS developers.
 
-## [Markdown Guide]
+## Markdown Guide
 
 [This document](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/mustache-templating.md) explains the `Mustache` templating and how that is translated to markdown patterns that are then converted into html for the UI to display. [This document](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/handlebars.md) explains the `Handlebars` templating.
 
