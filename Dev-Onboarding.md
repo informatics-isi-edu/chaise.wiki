@@ -17,7 +17,7 @@ Read the following papers to get a high-level understanding of the overall syste
 In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDQ0sxNDRyTVdSMEMxNG50clZoeEphVHhjUkZv)
 
 # Sample Deployments
-- [FaceBase](https://dev.facebase.org/data/recordset/#1/isa:dataset@sort(release_date::desc::,RID))
+- [FaceBase](https://dev.facebase.org/chaise/recordset/#1/isa:dataset@sort(release_date::desc::,RID))
 - [ReBuilding a Kidney (RBK)](https://dev.rebuildingakidney.org/chaise/recordset/#2/Protocol:Protocol)
 
 # Codebases
