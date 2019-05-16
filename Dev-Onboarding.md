@@ -47,3 +47,6 @@ This wiki explains how we can use ERMrest from the point of view of Chaise/ERMre
 
 [This document](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/mustache-templating.md) explains the `Mustache` templating and how that is translated to markdown patterns that are then converted into html for the UI to display. [This document](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/handlebars.md) explains the `Handlebars` templating.
 
+## [Deriva Cloud](http://docs.derivacloud.org)
+
+This website is where all the deriva docs are hosted. You can find ERMrestJS docs in [here](http://docs.derivacloud.org/ermrestjs/index.html) and Chaise in [here](http://docs.derivacloud.org/chaise/index.html).
