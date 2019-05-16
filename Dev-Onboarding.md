@@ -25,16 +25,16 @@ In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](
 - [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between `Chaise` and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
 - [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in `Chaise` and `ermrestJS` to create catalogs/schemas and to populate their associated data.
 
-## [Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
+## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
 Includes Angular related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
 
-## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
+## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md)
 
 This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
 
 
-## [E2E Test Guide](https://github.com/informatics-isi-edu/chaise/wiki/E2E-tests-guide)
+## [E2E Test Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md)
 
 This wiki page details how the E2E (end-to-end) test suite works including tools used, setting up the environment, and running it. This is for testing the functionality of the UI and is done automatically on Travis-CI and SauceLabs when code is merged into `master` branch.
 
