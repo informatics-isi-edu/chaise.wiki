@@ -136,3 +136,9 @@ sudo service httpd start
 ```
 curl -H 'cookie: webauthn=<insert-cookie-here>' -X PUT -H "Content-Type: application/json" -d '["https://auth.globus.org/<insert-globus-id-here>"]' -i "https://dev.isrd.isi.edu/hatrac/;acl/subtree-create"
 ```
+
+### add column to existing table
+
+```
+curl -H 'cookie: webauthn=<insert-cookie-here>' -X POST -H "Content-Type: application/json" -d '{"name": "text", "type": {"typename": "text"}, "default": "default", "nullok": true, "annotations": {}}' -i "<host>/ermrest/catalog/<cid>/schema/<schema_name>/table/<table_name>/column/"
+```
