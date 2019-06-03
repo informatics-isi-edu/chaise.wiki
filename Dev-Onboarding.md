@@ -7,6 +7,10 @@
   - [globusid](https://globus.org). You can use whatever email for account creation.
 * Once you have github and globusid accounts, send them to Hongsuda to be added to the group. 
 * [action.isi.edu](http://action.isi.edu) contains all information about HW/SW/Network infrastructure provided at ISI. 
+* Generate a SSH key and add it to the ssh-agent [(check here)](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+  - Send your **public key** to Hongsuda to be added to the server
+  - Access the server : ```ssh <hostname>```
+
 
 # Readings
 Read the following papers to get a high-level understanding of the overall systems.
