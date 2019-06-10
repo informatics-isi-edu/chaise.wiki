@@ -38,3 +38,4 @@
 * [Chaise Whishlit](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
 * [Privacy Policy](https://github.com/informatics-isi-edu/chaise/wiki/Privacy-Policy)
 * [Reading List](https://github.com/informatics-isi-edu/chaise/wiki/Reading-List)
+* [SEO](https://github.com/informatics-isi-edu/chaise/wiki/SEO)
