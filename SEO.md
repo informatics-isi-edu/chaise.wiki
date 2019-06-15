@@ -1,5 +1,6 @@
 ### Todos
 - Add canonical tags
+- Check google dataset
 
 ### References
 - https://searchengineland.com/guide/seo
