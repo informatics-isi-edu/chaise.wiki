@@ -1,6 +1,7 @@
 ### Todos
 - Add canonical tags
 - Check google dataset
+- Make the site mobile friendly when possible: https://support.google.com/webmasters/answer/9063469#touch_elements_too_close
 
 ### References
 - https://searchengineland.com/guide/seo
