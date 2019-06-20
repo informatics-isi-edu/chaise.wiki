@@ -4,6 +4,8 @@
 - Make the site mobile friendly when possible: https://support.google.com/webmasters/answer/9063469#touch_elements_too_close
 
 ### References
+
+- canonical tags: https://support.google.com/webmasters/answer/139066?hl=en
 - https://searchengineland.com/guide/seo
 - https://searchenginewatch.com/2019/04/02/using-google-dataset-search-seo/
 - survey: https://moz.com/search-ranking-factors/methodology
