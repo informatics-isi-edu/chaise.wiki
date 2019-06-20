@@ -3,6 +3,15 @@
 - Check google dataset
 - Make the site mobile friendly when possible: https://support.google.com/webmasters/answer/9063469#touch_elements_too_close
 
+#### Canonical Tags
+This is what Google says about when to use canonical URLs:
+- To specify which URL that you want people to see in search results. You might prefer people reach your green dresses product page via https://www.example.com/dresses/green/greendress.html rather than https://example.com/dresses/cocktail?gclid=ABCD.
+- To consolidate link signals for similar or duplicate pages. It helps search engines to be able to consolidate the information they have for the individual URLs (such as links to them) into a single, preferred URL. This means that links from other sites to http://example.com/dresses/cocktail?gclid=ABCD get consolidated with links to https://www.example.com/dresses/green/greendress.html.
+- To simplify tracking metrics for a single product/topic. With a variety of URLs, it's more challenging to get consolidated metrics for a specific piece of content.
+- To manage syndicated content. If you syndicate your content for publication on other domains, you want to consolidate page ranking to your preferred URL.
+- To avoid spending crawling time on duplicate pages. You want Googlebot to get the most out of your site, so it's better for it to to spend time crawling new (or updated) pages on your site, rather than crawling the desktop and mobile versions of the same pages.
+it's all about _not_ indexing the "duplicates".
+
 ### References
 
 - canonical tags: https://support.google.com/webmasters/answer/139066?hl=en
