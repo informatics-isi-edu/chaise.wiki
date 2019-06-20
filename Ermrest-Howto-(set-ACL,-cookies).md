@@ -142,3 +142,24 @@ curl -H 'cookie: webauthn=<insert-cookie-here>' -X PUT -H "Content-Type: applica
 ```
 curl -H 'cookie: webauthn=<insert-cookie-here>' -X POST -H "Content-Type: application/json" -d '{"name": "text", "type": {"typename": "text"}, "default": "default", "nullok": true, "annotations": {}}' -i "<host>/ermrest/catalog/<cid>/schema/<schema_name>/table/<table_name>/column/"
 ```
+
+## Server operations
+### Adding a new user and creating their directory
+
+The following should be done as the root user:
+```
+sudo su -
+useradd <username>
+mkdir /home/<username>/public_html
+mkdir /home/<username>/.ssh
+# from your local machine
+scp path/to/key.pub <self>@dev.isrd.isi.edu:/home/<self>/
+# back to the server
+mv /home/<self>/key.pub /home/<username>/.ssh/authorized_keys
+chown -R <username>:<username> /home/<username>/.ssh
+usermod -a -G wheel <username>
+chmod u=rwx,go=rx /home/<username>
+chmod u=rwx,go=rx /home/<username>/.ssh
+chmod u=rw,go=r /home/<username>/.ssh/authorized_keys
+restorecon -rv /home/<username>/public_html
+```
