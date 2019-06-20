@@ -10,7 +10,9 @@ This is what Google says about when to use canonical URLs:
 - To simplify tracking metrics for a single product/topic. With a variety of URLs, it's more challenging to get consolidated metrics for a specific piece of content.
 - To manage syndicated content. If you syndicate your content for publication on other domains, you want to consolidate page ranking to your preferred URL.
 - To avoid spending crawling time on duplicate pages. You want Googlebot to get the most out of your site, so it's better for it to to spend time crawling new (or updated) pages on your site, rather than crawling the desktop and mobile versions of the same pages.
-it's all about _not_ indexing the "duplicates".
+Note: from @lperlman: it's all about _not_ indexing the "duplicates".
+I do think that making a domain canonical is a good idea, but that can be done once per site in the search console.
+or, actually, if we're already doing 301s, that will take care of it too.
 
 ### References
 
