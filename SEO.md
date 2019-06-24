@@ -2,6 +2,13 @@
 - Add canonical tags
 - Check google dataset
 - Make the site mobile friendly when possible: https://support.google.com/webmasters/answer/9063469#touch_elements_too_close
+- Check the list of javascript guidelines [here](https://developers.google.com/search/docs/guides/fix-search-javascript) (are we doing "shadow DOM" and "light DOM"?) - Laura
+
+### Structured Data
+This supports Google Dataset Search but may also help Google understand our pages in general; from https://developers.google.com/search/docs/guides/intro-structured-data:
+> Google uses structured data that it finds on the web to understand the content of the page, as well as to gather information about the web and the world in general.
+
+I've (Laura) created a [github issue](https://github.com/informatics-isi-edu/chaise/issues/1801) about adding an annotation to add structured data to our record pages; there are some open questions, so I'd appreciate people reading and commenting on it. This will also enable Google Dataset Search for those pages.
 
 #### Canonical Tags
 This is what Google says about when to use canonical URLs:
@@ -11,7 +18,7 @@ This is what Google says about when to use canonical URLs:
 - To manage syndicated content. If you syndicate your content for publication on other domains, you want to consolidate page ranking to your preferred URL.
 - To avoid spending crawling time on duplicate pages. You want Googlebot to get the most out of your site, so it's better for it to to spend time crawling new (or updated) pages on your site, rather than crawling the desktop and mobile versions of the same pages.
 
-Note: from @lperlman: it's all about _not_ indexing the "duplicates".
+Note: from @lpearlman: it's all about _not_ indexing the "duplicates".
 I do think that making a domain canonical is a good idea, but that can be done once per site in the search console.
 or, actually, if we're already doing 301s, that will take care of it too.
 
