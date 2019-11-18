@@ -26,4 +26,4 @@ A few examples:
       - what if path includes another `related`?
     - partial logging of just parent relationship
       - `parent_schema_table` (related) and `schema_table` (leaf)
-      - don't log `main` because it's logged in previous request
+      - don't log `main` because it's logged in previous log requests
