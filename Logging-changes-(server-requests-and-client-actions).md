@@ -27,3 +27,26 @@ A few examples:
     - partial logging of just parent relationship
       - `parent_schema_table` (related) and `schema_table` (leaf)
       - don't log `main` because it's logged in previous log requests
+
+What would this mean for facet "Show More" dialogs? Let's explore the case with the Foreign Key (FK) picker in `recordedit` in create mode. When interacting with the "Set All" button, the following is logged for that client action (from the FK to [add another Species](https://dev.rebuildingakidney.org/chaise/recordedit/#2/Gene_Expression:Specimen/):
+```
+"action": "create/set-all/open",
+"column": "Wx-LAae_hMB_HL-5HbUnXA", // random hash 
+"catalog": "2",
+"schema_table": "Vocabulary:Species", // leaf schema_table
+"cid": "recordedit",
+"pid": "1gcd2s0h22ua2elu1l4t29w4",
+"wid": "2hjz26k21z282bxp2j621vyu",
+"elapsed_s": 5362
+```
+
+`source` will be added to this hash which will be the path to the FK. Based on the above, there are 3 scenarios for how to further define the log information for the action taken on a FK row in `recordedit`:
+  - add `main_schema_table`
+    - `main_schema_table` -> "Gene_Expression:Specimen"
+    - `schema_table` -> leaf (unchanged)
+  - add `leaf_schema_table`
+    - change `schema_table` -> "Gene_Expression:Specimen"
+    - `leaf_schema_table` -> "Vocabulary:Species"
+  - add `parent_schema_table`
+    - `parent_schema_table` -> "Gene_Expression:Specimen"
+    - `schema_table` -> leaf (unchanged)
