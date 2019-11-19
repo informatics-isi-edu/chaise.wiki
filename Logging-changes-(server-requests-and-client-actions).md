@@ -10,7 +10,7 @@ Currently `schema_table` is always pertaining to the leaf whenever possible. `ma
 
 Alternatively, it seems more logical that `schema_table` should always represent the same thing (main), and each subsequent request should have `leaf_schema_table` if it's acting on a table related to the main in some way.
 
-NOTE: Before this decision can be made, if we have a table with multiple hops, should the main/leaf always be what's referenced or should it reference one level above/below all the time and not worry about the full path.
+NOTE: Before this decision can be made, if we have a table with multiple hops, should the main/leaf always be what's referenced or should it reference one level above/below all the time and not worry about the full path? Using something like `parent_schema_table` in combination with what `schema_table` is currently used for.
 
 ## Working through an example:
   - main -> leaf
