@@ -12,7 +12,7 @@ Alternatively, it seems more logical that `schema_table` should always represent
 
 NOTE: Before this decision can be made, if we have a table with multiple hops, should the main/leaf always be what's referenced or should it reference one level above/below all the time and not worry about the full path.
 
-A few examples:
+## Working through an example:
   - main -> leaf
     - `main_schema_table` (main) and `schema_table` (leaf)
     - `schema_table` (main) and `leaf_schema_table` (leaf)
