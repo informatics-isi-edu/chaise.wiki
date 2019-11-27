@@ -1,4 +1,4 @@
-Changes to logging in branches (`ermrestjs:rid-loginfo` and chaise:client-actions-w-source`):
+Changes to logging in branches (`ermrestjs:rid-loginfo` and `chaise:client-actions-w-source`):
   - added attributes `rid`, `source`, `main_rid`, `main_st`
   - added function `Tuple.defaultLogInfo` in ermrestJS
 
