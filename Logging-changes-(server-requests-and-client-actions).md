@@ -1,3 +1,9 @@
+Changes to logging in branches (`ermrestjs:rid-loginfo` and chaise:client-actions-w-source`):
+  - added attributes `rid`, `source`, `main_rid`, `main_st`
+  - added function `Tuple.defaultLogInfo` in ermrestJS
+
+
+## Proposed modifications to logging info for nested content
 Need to decide on a few different properties:
   - `schema_table` & `main_schema_table`
   - `rid` & `main_rid`
