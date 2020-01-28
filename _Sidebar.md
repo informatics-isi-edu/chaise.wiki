@@ -34,8 +34,8 @@
 * [Unit Testing in ermrestjs](https://github.com/informatics-isi-edu/ermrestjs/wiki/Unit-Testing-In-ermrestjs)
 
 # Others
-* [ERMrestJS Whishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
-* [Chaise Whishlit](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
+* [ERMrestJS Wishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
+* [Chaise Wishlist](https://github.com/informatics-isi-edu/chaise/wiki/Wishlist)
 * [Privacy Policy](https://github.com/informatics-isi-edu/chaise/wiki/Privacy-Policy)
 * [Reading List](https://github.com/informatics-isi-edu/chaise/wiki/Reading-List)
 * [SEO](https://github.com/informatics-isi-edu/chaise/wiki/SEO)
