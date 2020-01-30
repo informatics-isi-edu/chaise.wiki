@@ -26,7 +26,7 @@ Some additional constraints:
 2. Account details (e.g., the Google Analytics account where events are sent to) should come from a configuration, it should not be hardcoded to one operators GA account.
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
-# search app
+# recordset app
 ### Inconsistent "display" column annotation behavior between Search and Record pages.https://github.com/informatics-isi-edu/chaise/issues/391. 
 
 ### showing wrong search result temporarily [#214](https://github.com/informatics-isi-edu/chaise/issues/214)
@@ -123,3 +123,22 @@ The table seems to be trying to include all of the text in a cell in the table r
 (formerly https://github.com/informatics-isi-edu/chaise/issues/138)
 
 There are a variety of failure modes possible with the chaise/record page but the error messages tend to be too generic to communicate the real underlying errors.
+
+# recordedit app
+
+### Show column comments in the form
+(formerly https://github.com/informatics-isi-edu/chaise/issues/380)
+
+Add a configurable option to show column comments inline in recordedit instead of the comment being hidden as a tooltip that users have to discover themselves.
+
+### preview or diff before submission
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1145)
+
+Add a preview of the submission data when the user clicks submit. Alternatively show a set of diffs instead.
+
+# General refactoring
+
+### consolidate index.html
+(formerly https://github.com/informatics-isi-edu/chaise/issues/266)
+
+Reduce the number of duplications across *.index.html files by consolidating into a single index.html that handles the variances between each app in the makefile.
