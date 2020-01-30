@@ -26,6 +26,11 @@ Some additional constraints:
 2. Account details (e.g., the Google Analytics account where events are sent to) should come from a configuration, it should not be hardcoded to one operators GA account.
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
+### Interval check to verify session is still alive
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1444)
+
+We discussed adding a polling function that will check the users session to see if it has changed. This can lead to a number of other feature improvements if we decide to add a session alive check in the background that talks with the server.
+
 # recordset app
 ### Inconsistent "display" column annotation behavior between Search and Record pages.https://github.com/informatics-isi-edu/chaise/issues/391. 
 
@@ -68,6 +73,10 @@ In addition to the heuristic pick-list presentation, it would be helpful to allo
 
 I would also like to see boolean support in the form of Yes/No radio buttons. This should be the default for boolean types in the discovered schema, and perhaps a configurable automatic option via annotation for integer types that range between 0 and 1 only.
 
+(related issue formerly https://github.com/informatics-isi-edu/chaise/issues/1186)
+
+Create a facet type that allows for free text searching.
+
 ### Search in Chiclet box...
 (formerly https://github.com/informatics-isi-edu/chaise/issues/35)
 
@@ -95,6 +104,11 @@ It could be argued that this might be better fixed by a proper model.....
 
 ### Long text field overflows box in card view
 https://github.com/informatics-isi-edu/chaise/issues/160
+
+## negation in faceting
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1356)
+
+Allow for more complicated facet queries to be made by allowing users to search for something like "not column1 = value1".
 
 # record app
 ### nested tables in record view are too small and not expandable
