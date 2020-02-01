@@ -50,6 +50,9 @@ https://github.com/informatics-isi-edu/ermrest/blob/master/user-doc/annotation.m
 
 Having these lined up with the new annotations is important to our active use cases that now have to set the old annotations and the news ones so that different pages in chaise will display consistently. 
 
+### update display annotation to include `show_empty`
+Similar to `show_null` support but for `''` (empty string). Will remove the heuristics discussion for show_null from handling empty string too. Allows data modelers to customize both separately
+
 ### Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
 
 There are several kinds of statistic that could be rendered graphically in facet widgets to help users understand the data.
