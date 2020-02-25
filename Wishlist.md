@@ -108,10 +108,15 @@ It could be argued that this might be better fixed by a proper model.....
 ### Long text field overflows box in card view
 https://github.com/informatics-isi-edu/chaise/issues/160
 
-## negation in faceting
+### negation in faceting
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1356)
 
 Allow for more complicated facet queries to be made by allowing users to search for something like "not column1 = value1".
+
+### Facets should expand with more content
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1290)
+
+When a facet is opened with 2 options, the height is fixed. When faceting criteria is removed, more options may be available but they won't show unless the facet is closed then opened again.
 
 # record app
 ### nested tables in record view are too small and not expandable
