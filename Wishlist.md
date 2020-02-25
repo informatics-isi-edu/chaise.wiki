@@ -153,6 +153,11 @@ Add a configurable option to show column comments inline in recordedit instead o
 
 Add a preview of the submission data when the user clicks submit. Alternatively show a set of diffs instead.
 
+### disable submit button
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1212)
+
+Disable the submit button when no changes have been made.
+
 # General refactoring
 
 ### consolidate index.html
