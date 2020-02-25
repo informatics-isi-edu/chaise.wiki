@@ -141,6 +141,11 @@ The table seems to be trying to include all of the text in a cell in the table r
 
 There are a variety of failure modes possible with the chaise/record page but the error messages tend to be too generic to communicate the real underlying errors.
 
+### annotation to hide "add link"
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1229)
+
+modify an existing annotation or create a new one to hide the add link above related tables
+
 # recordedit app
 
 ### Show column comments in the form
