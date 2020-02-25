@@ -118,6 +118,9 @@ Allow for more complicated facet queries to be made by allowing users to search 
 
 When a facet is opened with 2 options, the height is fixed. When faceting criteria is removed, more options may be available but they won't show unless the facet is closed then opened again.
 
+### have a distinct style for pre-selected filters
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1504)
+
 # record app
 ### nested tables in record view are too small and not expandable
 (formerly https://github.com/informatics-isi-edu/chaise/issues/81)
