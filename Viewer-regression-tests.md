@@ -3,9 +3,9 @@ The app should support zoom in and out according to the button clicks and mouse 
 
 It should support the following file formats: 
 - czi 
-- tiff from image server
+- tiff from image server (the `uri` prefix is `/iiif/` which uses the server as a proxy to the image server)
 - jpng
-- tiff 
+- tiff ?
 
 #### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
