@@ -36,11 +36,20 @@ Here are different test cases:
   - jpg
   - tiff
 - without attribution 
-
+  - czi
+  - tiff from image server
+  - jpg
+  - tiff
 - with scale bar 
-
+  - czi
+  - tiff from image server
+  - jpg
+  - tiff
 - without scale bar
-  
+  - czi
+  - tiff from image server
+  - jpg
+  - tiff
 
 #### Multi-channels  
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. 
