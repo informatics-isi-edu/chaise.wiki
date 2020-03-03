@@ -1,0 +1,57 @@
+#### Zoom and Pan
+The app should support zoom in and out according to the button clicks and mouse clicks.
+
+It should support the following file formats: 
+- czi 
+- tiff from image server
+- jpng
+- tiff 
+
+#### Scale bar
+If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
+
+Here are the use cases of default and scale information from different sources:   
+- no scale information (no scale bar shown): 
+  - czi 
+  - tiff from image server
+  - jpg
+  - tiff 
+- With the PixelPerMeters as a URL parameter. 
+  - czi
+  - tiff from image server
+  - jpg
+  - tiff
+- With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
+  - czi 
+- With both PixelPerMeters as a URL parameter and metadata from xml (czi only). This URL parameter overrides any other sources. 
+  - czi
+
+#### Screenshots
+The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. 
+
+Here are different test cases:
+- with attribution 
+  - czi
+  - tiff from image server
+  - jpg
+  - tiff
+- without attribution 
+
+- with scale bar 
+
+- without scale bar
+  
+
+#### Multi-channels  
+There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. 
+
+Support multiple channels of different file formats. 
+- czi <put example link here> 
+- tiff from image server: N/A 
+- jpg
+
+#### Annotations 
+- 
+
+
+
