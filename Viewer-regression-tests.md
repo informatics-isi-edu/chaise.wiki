@@ -3,8 +3,8 @@ The app should support zoom in and out according to the button clicks and mouse 
 
 It should support the following file formats: 
 - czi 
-- tiff from image server (the `uri` prefix is `/iiif/` which uses the server as a proxy to the image server)
-- jpng
+- tiff from image server (the `uri` prefix is `/iiif/` meaning the server is a proxy to the image server)
+- jpeg
 - tiff ?
 
 #### Scale bar
