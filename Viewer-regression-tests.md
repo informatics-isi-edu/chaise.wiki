@@ -65,12 +65,12 @@ Here are different test cases:
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels.
 
 - czi : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
-  - showing only xxx channel, only blue is shown
-  - showing only xxx channel, only red is shown
+  - showing only `DAPI` channel, only blue is shown
+  - showing only `Alexa Fluor 555` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
 - jpg : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG) --- vipul/serban please fill in the proper detail of the channels.
-  - showing only xxx channel, only blue is shown
-  - showing only xxx channel, only red is shown
+  - showing only `DAPI` channel, only blue is shown
+  - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
 - tiff from image server: N/A 
 
