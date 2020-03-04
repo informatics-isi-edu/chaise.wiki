@@ -22,7 +22,7 @@ Here are the use cases of default and scale information from different sources:
   - jpg
   - tiff
 - With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
-  - czi 
+  - czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `2 mm`)
 - With both PixelPerMeters as a URL parameter and metadata from xml (czi only). This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing.  
   - czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `50 µm`)
 
