@@ -11,8 +11,8 @@ It should support the following file formats:
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
 
 Here are the use cases of default and scale information from different sources:   
-- no scale information (no scale bar shown): 
-  - czi (remove scale metadata from xml): 
+- no scale information (no scale bar shown) : 
+  - czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
   - tiff from image server:
   - jpg:
   - tiff 
