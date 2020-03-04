@@ -31,24 +31,24 @@ The app should allow taking a screenshot of the existing zoom and pan. Once enga
 
 Here are different test cases:
 - with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
-  - czi
-  - tiff from image server
-  - jpg
+  - czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+  - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
 - with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
-  - czi
+  - czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
   - tiff from image server
-  - jpg
+  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
 - without attribution: no text shown on the lower left corner 
   - czi
   - tiff from image server
-  - jpg
+  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
 - with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
   - czi
   - tiff from image server
-  - jpg
+  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
 - with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
   - czi
