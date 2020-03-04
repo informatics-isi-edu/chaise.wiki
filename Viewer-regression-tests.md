@@ -56,9 +56,9 @@ Here are different test cases:
   - jpg: 
   - tiff
 - without scale bar: no scale shown
-  - czi: 
-  - tiff from image server: 
-  - jpg: 
+  - czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+  - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+  - jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
   - tiff
 
 #### Multi-channels  
