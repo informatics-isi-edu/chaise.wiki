@@ -17,7 +17,7 @@ Here are the use cases of default and scale information from different sources:
   - jpg:
   - tiff 
 - With the PixelPerMeters as a URL parameter. 
-  - czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
+  - czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
   - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
   - jpg
   - tiff
