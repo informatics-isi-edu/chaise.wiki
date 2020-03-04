@@ -37,28 +37,28 @@ Here are different test cases:
   - tiff
 - with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
   - czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-  - tiff from image server
+  - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
   - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
 - without attribution: no text shown on the lower left corner 
-  - czi
-  - tiff from image server
-  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+  - czi: 
+  - tiff from image server: 
+  - jpg: 
   - tiff
 - with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
-  - czi
-  - tiff from image server
-  - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+  - czi: 
+  - tiff from image server: 
+  - jpg: 
   - tiff
 - with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
-  - czi
-  - tiff from image server
-  - jpg
+  - czi: 
+  - tiff from image server: 
+  - jpg: 
   - tiff
 - without scale bar: no scale shown
-  - czi
-  - tiff from image server
-  - jpg
+  - czi: 
+  - tiff from image server: 
+  - jpg: 
   - tiff
 
 #### Multi-channels  
