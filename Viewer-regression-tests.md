@@ -40,7 +40,7 @@ Here are different test cases:
   - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
   - jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
   - tiff
-- without attribution: no text shown on the lower left corner 
+- **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
   - czi: 
   - tiff from image server: 
   - jpg: 
