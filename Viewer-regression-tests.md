@@ -14,12 +14,12 @@ Here are the use cases of default and scale information from different sources:
 - no scale information (no scale bar shown) : 
   - czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
   - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
-  - jpg:
+  - jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
   - tiff 
 - With the PixelPerMeters as a URL parameter. 
   - czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
   - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
-  - jpg
+  - jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
   - tiff
 - With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
   - czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `2 mm`)
