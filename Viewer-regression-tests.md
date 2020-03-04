@@ -2,9 +2,9 @@
 The app should support zoom in and out according to the button clicks and mouse clicks.
 
 It should support the following file formats: 
-- czi 
-- tiff from image server (the `uri` prefix is `/iiif/` meaning the server is a proxy to the image server)
-- jpg
+- czi (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0)
+- tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
+- jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
 - tiff ?
 
 #### Scale bar
