@@ -5,7 +5,7 @@ It should support the following file formats:
 - czi (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0)
 - tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
 - jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
-- tiff ?
+- tiff 
 
 #### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
@@ -13,12 +13,12 @@ If the scale information is available, the app should display the scale at the l
 Here are the use cases of default and scale information from different sources:   
 - no scale information (no scale bar shown) : 
   - czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
-  - tiff from image server:
+  - tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
   - jpg:
   - tiff 
 - With the PixelPerMeters as a URL parameter. 
-  - czi
-  - tiff from image server
+  - czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `50 µm`)
+  - tiff from image server: https://www.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
   - jpg
   - tiff
 - With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
