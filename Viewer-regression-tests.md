@@ -8,6 +8,11 @@ It should support the following file formats:
 - jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
 - tiff 
 
+Thumbnail should be visible based on file type:
+- jpg 
+(https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000)
+- czi
+(https://dev.gudmap.org/~vipul/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org)
 #### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
 
