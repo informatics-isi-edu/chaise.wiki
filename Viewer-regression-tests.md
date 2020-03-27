@@ -63,7 +63,7 @@ Here are different test cases:
   - tiff
 
 #### Multi-channels  
-There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels.
+There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
 - czi : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
   - showing only `DAPI` channel, only blue is shown
