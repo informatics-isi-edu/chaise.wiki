@@ -19,10 +19,12 @@ If the scale information is available, the app should display the scale at the l
 
 Here are the use cases of default and scale information from different sources:   
 - no scale information (no scale bar shown) : 
-  - #6 czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
-  - #7 tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+
+6. czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
+
+7. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
   - #8 jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
-  - tiff 
+
 - With the PixelPerMeters as a URL parameter. 
   - #9 czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
   - #10 tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
