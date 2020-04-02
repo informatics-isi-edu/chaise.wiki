@@ -1,4 +1,5 @@
 [Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
+
 ### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks.
 
@@ -112,8 +113,26 @@ There should be a control to turn on and off different channels. By default, all
   - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
 
+31. When there is no channel information, the channel button should be disabled. --- vipul/serban please fill in detail
+
 ### Annotations 
-- 
 
+32. When there is no annotation, the annotation button should be disabled. 
 
+Use this link to test an image with annotations --- vipul: please fill in the detail
 
+##### Proper control from term UI (left pane) to images/links
+33. Focus button
+34. Show/Hide button
+35. The term ID should link to the corresponding Term record page 
+
+##### Proper control from overlays to term UI (left pane)
+36. Hover over the overlay should show tooltip
+37. Clicking on the overlay should autoscroll and highlight the term UI element on the left 
+
+##### Searchbox behaviour
+38. typing a keyword should only show term UI that contains the keyword 
+
+##### thickness control 
+39. changing the thickness control should change the thickness of the overlays in the image 
+40. As the image is zoom-out (less detail), the thickness should automatically get thicker
