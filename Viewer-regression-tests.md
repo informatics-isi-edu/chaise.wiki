@@ -122,17 +122,27 @@ There should be a control to turn on and off different channels. By default, all
 Use this link to test an image with annotations --- vipul: please fill in the detail
 
 ##### Proper control from term UI (left pane) to images/links
-33. Focus button
-34. Show/Hide button
-35. The term ID should link to the corresponding Term record page 
+33. Highlight button: clicking highlight should emphasize the corresponding overlay on the image. Clicking Un-highlight should de-emphasize the corresponding overlay. 
+
+34. Show/Hide button: toggle to the show mode should show the overlay on the image. Toggle to the hide mode should hide the overlay on the image. 
+
+35. The term ID should link to the corresponding Term record page. The title on the record page should have the same name as what's shown in the term UI. For example, clicking "ureteric trunk" should direct to this [URL](https://staging.gudmap.org/demo/chaise/record/#2/Vocabulary:Anatomy/RID=14-4ZN0)
 
 ##### Proper control from overlays to term UI (left pane)
 36. Hover over the overlay should show tooltip
 37. Clicking on the overlay should autoscroll and highlight the term UI element on the left 
 
 ##### Searchbox behaviour
-38. typing a keyword should only show term UI that contains the keyword 
+38. Proper display of the search box. The version on staging has broken search button. Here is [the link to staging](https://staging.gudmap.org/demo/chaise-osd/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/demo/chaise-osd/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org)
+
+39. Clear term: Clicking an `x` should clear the term in the searchbox. 
+
+40. Typing a keyword should only show term UI that contains the keyword 
+
+##### Display all/none of annotations
+41. Clicking display `All`, show all annotation overlays
+42. Clicking display `None`, shows no overlay
 
 ##### thickness control 
-39. changing the thickness control should change the thickness of the overlays in the image 
-40. As the image is zoom-out (less detail), the thickness should automatically get thicker
+43. changing the thickness control should change the thickness of the overlays in the image 
+44. As the image is zoom-out (less detail), the thickness should automatically get thicker
