@@ -2,23 +2,25 @@
 #### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks.
 
-It should support the following file formats: 
+##### It should support the following file formats: 
 
 1. czi (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0)
 2. tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
 3. jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
-- tiff 
 
-Thumbnail should be visible based on file type:
+
+##### Thumbnail should be visible based on file type:
 
 4. jpg (https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000)
 
 5. czi (https://dev.gudmap.org/~vipul/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org)
+
 #### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
 
 Here are the use cases of default and scale information from different sources:   
-- no scale information (no scale bar shown) : 
+
+##### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
 6. czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
 
@@ -26,7 +28,7 @@ Here are the use cases of default and scale information from different sources:
 
 8. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
 
-- With the PixelPerMeters as a URL parameter. 
+##### With the PixelPerMeters as a URL parameter. 
 
 9. czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
 
@@ -34,11 +36,12 @@ Here are the use cases of default and scale information from different sources:
 
 11. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
 
-- With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
+
+##### With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
 
 12. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `1 mm`)
 
-- With both PixelPerMeters as a URL parameter and metadata from xml (czi only). This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing.  
+##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing.  
 
 13. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `50 µm`)
 
@@ -46,7 +49,7 @@ Here are the use cases of default and scale information from different sources:
 The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
 
 Here are different test cases:
-- with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
+##### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
 
 14. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
 
@@ -54,7 +57,7 @@ Here are different test cases:
 
 16. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
 
-- with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
+##### with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
 
 17. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
 
@@ -62,12 +65,13 @@ Here are different test cases:
 
 19. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
 
-- **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
+##### **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
   - czi: 
   - tiff from image server: 
   - jpg: 
   - tiff
-- with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
+
+##### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
 20. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
 
@@ -75,7 +79,7 @@ Here are different test cases:
 
 22. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
 
-- with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
+##### with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
 
 23. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
 
@@ -83,7 +87,7 @@ Here are different test cases:
 
 25. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
 
-- without scale bar: no scale shown
+##### without scale bar: no scale shown
 
 26. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
 
@@ -105,7 +109,6 @@ There should be a control to turn on and off different channels. By default, all
   - showing only `DAPI` channel, only blue is shown
   - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
-- tiff from image server: N/A 
 
 #### Annotations 
 - 
