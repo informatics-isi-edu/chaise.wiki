@@ -114,6 +114,7 @@ There should be a control to turn on and off different channels. By default, all
   - showing both channels, a mixture of red and blue is shown
 
 31. When there is no channel information, the channel button should be disabled. --- vipul/serban please fill in detail
+The `tiff` files don't have at this time channels. So the URL to be checked will be tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
 
 ### Annotations 
 
