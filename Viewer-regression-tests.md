@@ -1,5 +1,5 @@
 [Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
-#### Zoom and Pan
+### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks.
 
 ##### It should support the following file formats: 
@@ -15,7 +15,7 @@ The app should support zoom in and out according to the button clicks and mouse 
 
 5. czi (https://dev.gudmap.org/~vipul/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org)
 
-#### Scale bar
+### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
 
 Here are the use cases of default and scale information from different sources:   
@@ -41,11 +41,13 @@ Here are the use cases of default and scale information from different sources:
 
 12. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `1 mm`)
 
-##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing.  
+##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). 
+
+This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing.  
 
 13. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `50 µm`)
 
-#### Screenshots
+### Screenshots
 The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
 
 Here are different test cases:
@@ -96,7 +98,7 @@ Here are different test cases:
 28. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
 
 
-#### Multi-channels  
+### Multi-channels  
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
 29. czi : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
@@ -110,7 +112,7 @@ There should be a control to turn on and off different channels. By default, all
   - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
 
-#### Annotations 
+### Annotations 
 - 
 
 
