@@ -125,8 +125,10 @@ Use this link to test an image with annotations --- vipul: please fill in the de
 
 ##### Proper control from term UI (left pane) to images/links
 33. Highlight button: clicking highlight should emphasize the corresponding overlay on the image. Clicking Un-highlight should de-emphasize the corresponding overlay. 
+- Under `all Display = None` situation, when users click the highlight button of an item, the annotation should be shown on the `openseadragon-viewer` and the item should be emphasized and the `eye` icon should not be crossed out
 
 34. Show/Hide button: toggle to the show mode should show the overlay on the image. Toggle to the hide mode should hide the overlay on the image. 
+- Under `all Display = All` situation, when users click the hide button of an item, the annotation should disappear on the `openseadragon-viewer` and the item should remain emphasized and the `eye` icon should be crossed out
 
 35. The term ID should link to the corresponding Term record page. The title on the record page should have the same name as what's shown in the term UI. For example, clicking "ureteric trunk" should direct to this [URL](https://staging.gudmap.org/demo/chaise/record/#2/Vocabulary:Anatomy/RID=14-4ZN0)
 
@@ -142,8 +144,8 @@ Use this link to test an image with annotations --- vipul: please fill in the de
 40. Typing a keyword should only show term UI that contains the keyword 
 
 ##### Display all/none of annotations
-41. Clicking display `All`, show all annotation overlays
-42. Clicking display `None`, shows no overlay
+41. Clicking display `All`, show all annotation overlays. The `eye` icon of each item on the list should all not to be crossed out.
+42. Clicking display `None`, shows no overlay. The `eye` icon of each item on the list should all change to be crossed out.
 
 ##### thickness control 
 43. changing the thickness control should change the thickness of the overlays in the image 
