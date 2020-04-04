@@ -1,7 +1,10 @@
 [Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
 
 ### Zoom and Pan
-The app should support zoom in and out according to the button clicks and mouse clicks.
+The app should support zoom in and out according to the button clicks and mouse clicks:
+(a) Zoom in should happen on mouse right click 
+(b) Zoom out should happen on shift + mouse right click
+(c) Zoom In/ Zoom out should happen on the respective toolbar buttons
 
 ##### It should support the following file formats: 
 
