@@ -124,7 +124,7 @@ The `tiff` files don't have at this time channels. So the URL to be checked will
 
 32. When there is no annotation, the annotation button should be disabled. 
 
-Use this link to test an image with annotations --- vipul: please fill in the detail
+Use this [link](https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org) to test an image with annotations
 
 ##### Proper control from term UI (left pane) to images/links
 33. Highlight button: clicking highlight should emphasize the corresponding overlay on the image. Clicking Un-highlight should de-emphasize the corresponding overlay. 
