@@ -13,12 +13,14 @@
 * [action.isi.edu](http://action.isi.edu) (requires ISI network or VPN) contains all information about HW/SW/Network infrastructure provided at ISI. Only available within the ISI network.
 
 # Readings
+
 Read the following papers to get a high-level understanding of the overall systems.
-* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](https://drive.google.com/open?id=1J7X3OvqYJ0nZ1GVDG538N8qFqWqBtyGU)
+
+* Model-Adaptive Interface Generation for Data-Driven Discovery (in submission). Tangmunarunkit, H.; Shafaeibejestan, A.; Chudy, J.; Czajkowski, K.; Schuler, R.; and Kesselman, C. In Sophia Antipolis, France, June 2020. [pdf](http://isrd.isi.edu/downloads/Model_Adaptive__EICS.pdf)
+* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](http://isrd.isi.edu/downloads/ssdbm-2018.pdf)
 * Experiences with DERIVA: An Asset Management Platform for Accelerating eScience. Bugacov, A; Czajkowski, K; Kesselman, C; Kumar, A; Schuler, R.; and Tangmunarunkit, H. In Proceedings of the 13th IEEE International Conference on eScience, Auckland, NZ, 2017. [pdf](http://isrd.isi.edu/downloads/deriva-experiences.pdf)
-* ERMRest: An Entity-relationship Data Storage Service for Web-based, Data-oriented Collaboration. K. Czajkowski, C. Kesselman, R. Schuler, H. Tangmunarunkit. Submitted for conference 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDU1BCajFLQWZtbTQ)
-* Accelerating Data-driven Discovery with Scientific Asset ManagementR. Schuler, C. Kesselman, K. Czajkowski
-In Proceedings of the 12th IEEE International Conference on eScience 2016 [pdf](https://drive.google.com/open?id=0B078ZBI38peDQ0sxNDRyTVdSMEMxNG50clZoeEphVHhjUkZv)
+
+You can find the complete list of our publications [on ISRD website](http://isrd.isi.edu/publications/).
 
 # Sample Deployments
 - [FaceBase](https://dev.facebase.org/chaise/recordset/#1/isa:dataset@sort(release_date::desc::,RID))
