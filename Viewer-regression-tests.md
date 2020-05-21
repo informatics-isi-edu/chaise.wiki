@@ -40,6 +40,16 @@ Before testing, check that the following files don't have the `meterScaleInPixel
 
 8. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
 
+Before testing, check the value of `Pixels_Per_Meter`:
+```
+select "Pixels_Per_Meter" from "Gene_Expression"."Image" where "RID" = '16-2GN8';
+```
+If it is not `null` (originally it is `3624000`), set it to `null`:
+```
+update "Gene_Expression"."Image" set "Pixels_Per_Meter" = null where "RID" = '16-2GN8';
+```
+
+
 ##### With the PixelPerMeters as a URL parameter. 
 
 9. czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
