@@ -43,7 +43,7 @@ Here are the use cases of default and scale information from different sources:
 
 ##### With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
 
-12. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `1 mm`)
+12. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `2 mm`)
 
 ##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). 
 
