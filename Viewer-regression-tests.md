@@ -27,6 +27,7 @@ Here are the use cases of default and scale information from different sources:
 ##### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
 6. czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
+
 Before testing, check that the following files don't have the `meterScaleInPixels=` line:
 ```
 /var/www/html/data/Gene_Expression/2018/c15ed4a97f1ea32f9f2faec649d587e6/AF647/ImageProperties.xml
