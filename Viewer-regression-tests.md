@@ -54,6 +54,15 @@ update "Gene_Expression"."Image" set "Pixels_Per_Meter" = null where "RID" = '16
 
 9. czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
 
+Before testing, check the value of `Pixels_Per_Meter`:
+```
+select "Pixels_Per_Meter" from "Gene_Expression"."Image" where "RID" = '14-47ZM';
+```
+If it is not `70238000` (originally it is `3511900`), set it to `70238000`:
+```
+update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 70238000 where "RID" = '14-47ZM';
+```
+
 10. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
 
 11. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
