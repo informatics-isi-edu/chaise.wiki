@@ -89,7 +89,7 @@ Here are different test cases:
 
 23. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
 
-24. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+24. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
 
 25. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
 
