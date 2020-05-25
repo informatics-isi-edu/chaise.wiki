@@ -47,6 +47,8 @@ select "Pixels_Per_Meter" from "Gene_Expression"."Image" where "RID" = '16-2GN8'
 If it is not `null` (originally it is `3624000`), set it to `null`:
 ```
 update "Gene_Expression"."Image" set "Pixels_Per_Meter" = null where "RID" = '16-2GN8';
+update "Gene_Expression"."Image" set uri = '/openseadragon-viewer/mview.html?url=/hatrac/resources/gene_expression/2017/RBKUSC20170405EXP27/RBKUSC20170405EXP27-1.jpg&channelName=DAPI&aliasName=DAPI&url=/hatrac/resources/gene_expression/2017/RBKUSC20170405EXP27/RBKUSC20170405EXP27-2.jpg&channelName=combo&aliasName=GATA3' where "RID" = '16-2GN8';
+
 ```
 
 
