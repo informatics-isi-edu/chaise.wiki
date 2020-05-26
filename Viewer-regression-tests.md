@@ -2,7 +2,9 @@
 
 ### Prerequisites
 Before testing the viewer, you need to setup on the `rbk-dev` server the tests environment.
+
 It consists in doing some database updates as well as some files modifications.
+
 You can do them manually as described below by:
  - running some `SQL` commands
  - removing some lines from the `ImageProperties.xml` files.
