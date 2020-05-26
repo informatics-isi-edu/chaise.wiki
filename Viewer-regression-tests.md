@@ -9,7 +9,7 @@ You can do them manually as described below by:
  - running some `SQL` commands
  - removing some lines from the `ImageProperties.xml` files.
 
-Alternatively, you can run as the `root` user the script located at https://github.com/informatics-isi-edu/rbk-project/blob/master/config-scripts/tests/viewer_tests_setenv.sh which will setup the evironment for you.
+Alternatively, you can doing automatically by running as user `root` the script located at https://github.com/informatics-isi-edu/rbk-project/blob/master/config-scripts/tests/viewer_tests_setenv.sh .
 
 ### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks:
