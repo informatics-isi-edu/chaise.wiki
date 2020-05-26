@@ -1,5 +1,14 @@
 [Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
 
+### Prerequisites
+Before testing the viewer, you need to setup on the `rbk-dev` server the tests environment.
+It consists in doing some database updates as well as some files modifications.
+You can do them manually as described below by:
+ - running some `SQL` commands
+ - removing some lines from the `ImageProperties.xml` files.
+
+Alternatively, you can run as the `root` user the script located at https://github.com/informatics-isi-edu/rbk-project/blob/master/config-scripts/tests/viewer_tests_setenv.sh which will setup the evironment for you.
+
 ### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks:
 (a) Zoom in should happen on mouse right click 
