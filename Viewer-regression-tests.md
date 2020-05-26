@@ -90,6 +90,8 @@ update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 70238000 where "RID" =
 This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing. In the `ImageProperties.xml` file the value is `3082824.615385` (on `rbk-www` it shows `1 mm`), but the `Pixels_Per_Meter` value in the database is `35119000`, so the scalebar will show `100 µm`.  
 
 13. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `100 µm`)
+
+Before testing, do the following update in the database:
 ```
 update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 35119000 where "RID" = '14-47ZA';
 ```
