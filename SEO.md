@@ -23,7 +23,6 @@ I do think that making a domain canonical is a good idea, but that can be done o
 or, actually, if we're already doing 301s, that will take care of it too.
 
 ### References
-
 - canonical tags: https://support.google.com/webmasters/answer/139066?hl=en
 - https://searchengineland.com/guide/seo
 - https://searchenginewatch.com/2019/04/02/using-google-dataset-search-seo/
@@ -31,3 +30,14 @@ or, actually, if we're already doing 301s, that will take care of it too.
 - Control crawling of parameterized duplicate content (how to tell Google which query parameters control actual content and which don't): https://support.google.com/webmasters/answer/6080548?hl=en
 - "Make suer Google can index Javascript": https://developers.google.com/search/docs/guides/fix-search-javascript
 - https://developers.google.com/search/docs/guides/dynamic-rendering
+
+### Making Datasets Discoverable
+
+Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
+
+
+### Links to refer
+- Google Dataset - Making it easier to discover : https://www.blog.google/products/search/making-it-easier-discover-datasets/
+- Google Dataset - Data in tabular format directly show in Google search results : https://blog.google/outreach-initiatives/google-news-initiative/making-it-easier-discover-data-search/
+- Examples to make it discoverable : https://developers.google.com/search/docs/data-types/dataset
+- DataCite : How do i expose my dataset to google dataset search : https://support.datacite.org/docs/how-do-i-expose-my-datasets-to-google-dataset-search
