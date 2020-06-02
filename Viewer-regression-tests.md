@@ -1,15 +1,25 @@
 [Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
 
-### Prerequisites
-Before testing the viewer, you need to setup on the `rbk-dev` server the tests environment.
+## Prerequisites
+Before testing the viewer, you might need to setup on the `rbk-dev` server the tests environment.
 
-It consists in doing some database updates as well as some files modifications.
+It consists of doing some database updates as well as some file modifications.
 
 You can do them manually as described below by:
  - running some `SQL` commands
  - removing some lines from the `ImageProperties.xml` files.
 
 Alternatively, you can doing automatically by running as user `root` the script located at https://github.com/informatics-isi-edu/rbk-project/blob/master/config-scripts/tests/viewer_tests_setenv.sh .
+
+## Test Customized Chaise and OSD Locations
+The URLs in the document are written based on the default location of chaise (`/chaise/`) and openseadragon-viewer (`/openseadragon-viewer/`). If you're testing a branch of Chaise or openseadragon-viewer (osd-viewer) that is not already merged with master, you MUST modify the listed URLs to ensure testing the correct versions. 
+
+Based on the current implementation of Chaise and rbk/gudmap annotations, the osd-viewer iframe links are always pointing to `/chaise/`. So if you want to test a customized Chaise/osd-viewer location, you have to use the direct link to viewer app which can be found by clicking on the "full screen" link (or looking at the browser's Network tab.) To make the process of testing easier, wherever possible we've provided both record and viewer links.
+
+## Test Cases
+
+### Navbar
+By default, Chaise will not display navbar for chaise apps that are included in an iframe. To override this behavior, `hideNavbar` query parameter can be used. For more information about this please refer to [Chaise documentation] (https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/query-parameters.md#configurable-parameters-for-users). In the following tests, based on the existence of query parameter, make sure the navbar is properly displayed or is hidden.
 
 ### Zoom and Pan
 The app should support zoom in and out according to the button clicks and mouse clicks:
@@ -19,7 +29,9 @@ The app should support zoom in and out according to the button clicks and mouse 
 
 ##### It should support the following file formats: 
 
-1. czi (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0)
+1. czi
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 2. tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
 3. jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
 
