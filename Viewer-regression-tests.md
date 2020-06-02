@@ -32,8 +32,12 @@ The app should support zoom in and out according to the button clicks and mouse 
 1. czi
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
-2. tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
-3. jpg (https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG)
+2. tiff from image server
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
+3. jpg
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 
 ##### Thumbnail should be visible based on file type:
@@ -49,7 +53,9 @@ Here are the use cases of default and scale information from different sources:
 
 ##### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
-6. czi (remove scale metadata from xml): https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP 
+6. czi (remove scale metadata from xml): 
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org
 
 Before testing, check that the following files don't have the `meterScaleInPixels=` line:
 ```
@@ -59,9 +65,13 @@ Before testing, check that the following files don't have the `meterScaleInPixel
 /var/www/html/data/Gene_Expression/2018/c15ed4a97f1ea32f9f2faec649d587e6/AF555/ImageProperties.xml
 ```
 
-7. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+7. tiff from image server:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
-8. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+8. jpg: 
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
 
 Before testing, check the value of `Pixels_Per_Meter`:
 ```
@@ -77,7 +87,9 @@ update "Gene_Expression"."Image" set uri = '/openseadragon-viewer/mview.html?url
 
 ##### With the PixelPerMeters as a URL parameter. 
 
-9. czi: (no scale metadata in xml) https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM (the scale bar will show `50 µm`)
+9. czi: (no scale metadata in xml) (the scale bar will show `50 µm`)
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org&meterScaleInPixels=70238000
 
 Before testing, check the value of `Pixels_Per_Meter`:
 ```
@@ -88,20 +100,28 @@ If it is not `70238000` (originally it is `3511900`), set it to `70238000`:
 update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 70238000 where "RID" = '14-47ZM';
 ```
 
-10. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C (the scale bar will show `50 µm`)
+10. tiff from image server: (the scale bar will show `50 µm`)
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2H5C?waterMark=rebuildingakidney.org&meterScaleInPixels=3511900
 
-11. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+11. jpg: 
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
 
 
 ##### With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
 
-12. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0 (the scale bar will show `2 mm`)
+12. czi: (the scale bar will show `2 mm`)
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
 ##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). 
 
 This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing. In the `ImageProperties.xml` file the value is `3082824.615385` (on `rbk-www` it shows `1 mm`), but the `Pixels_Per_Meter` value in the database is `35119000`, so the scalebar will show `100 µm`.  
 
-13. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA (the scale bar will show `100 µm`)
+13. czi: (the scale bar will show `100 µm`)
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZA
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZA?waterMark=gudmap.org&meterScaleInPixels=35119000
 
 Before testing, do the following update in the database:
 ```
@@ -114,19 +134,31 @@ The app should allow taking a screenshot of the existing zoom and pan. Once enga
 Here are different test cases:
 ##### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
 
-14. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+14. czi:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-15. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+15. tiff from image server:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
-16. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+16. jpg: 
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 ##### with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
 
-17. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+17. czi:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-18. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+18. tiff from image server:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
-19. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+19. jpg:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 ##### **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
   - czi: 
@@ -136,42 +168,64 @@ Here are different test cases:
 
 ##### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
-20. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+20. czi:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-21. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+21. tiff from image server: 
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2H5C?waterMark=rebuildingakidney.org&meterScaleInPixels=3511900
 
-22. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+22. jpg:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 ##### with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
 
-23. czi: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+23. czi:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-24. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+24. tiff from image server:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2H5C?waterMark=rebuildingakidney.org&meterScaleInPixels=3511900
 
-25. jpg: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+25. jpg:
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 ##### without scale bar: no scale shown
 
-26. czi: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+26. czi: 
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org
 
-27. tiff from image server: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+27. tiff from image server:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
-28. jpg: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+28. jpg:
+   - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
 
 
 ### Multi-channels  
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
-29. czi : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
+29. czi : [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
   - showing only `DAPI` channel, only blue is shown
   - showing only `Alexa Fluor 555` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
+  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
 30. jpg : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG) --- vipul/serban please fill in the proper detail of the channels.
 
   - showing only `DAPI` channel, only blue is shown
   - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
+  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 31. When there is no channel information, the channel button should be disabled. --- vipul/serban please fill in detail
 
