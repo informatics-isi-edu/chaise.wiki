@@ -27,7 +27,7 @@ The app should support zoom in and out according to the button clicks and mouse 
 (b) Zoom out should happen on shift + mouse right click
 (c) Zoom In/ Zoom out should happen on the respective toolbar buttons
 
-##### It should support the following file formats: 
+#### It should support the following file formats: 
 
 1. czi
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
@@ -40,18 +40,20 @@ The app should support zoom in and out according to the button clicks and mouse 
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 
-##### Thumbnail should be visible based on file type:
+#### Thumbnail should be visible based on file type:
 
-4. jpg (https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000)
+Thumbnail is a miniature of the image and it appears usually in the upper right corner for the *.czi files.
 
-5. czi (https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org)
+4. jpg: should not be visible (https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000)
+
+5. czi: should be visible (https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org)
 
 ### Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom level. If there is no scale information, the app should show no scale on the image.
 
 Here are the use cases of default and scale information from different sources:   
 
-##### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
+#### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
 6. czi (remove scale metadata from xml): 
    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
@@ -85,7 +87,7 @@ update "Gene_Expression"."Image" set uri = '/openseadragon-viewer/mview.html?url
 ```
 
 
-##### With the PixelPerMeters as a URL parameter. 
+#### With the PixelPerMeters as a URL parameter. 
 
 9. czi: (no scale metadata in xml) (the scale bar will show `50 µm`)
    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM
@@ -109,13 +111,13 @@ update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 70238000 where "RID" =
    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
 
 
-##### With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
+#### With PixelPerMeters metadata from the xml file generated from czi processing (czi only)
 
 12. czi: (the scale bar will show `2 mm`)
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-##### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). 
+#### With both PixelPerMeters as a URL parameter and metadata from xml (czi only). 
 
 This URL parameter overrides any other sources. Note: We should use a different value for the URL parameter e.g. use 100,000 instead of 1,000,000 so that the scale label on the scale is different. Need to modify the record for testing. In the `ImageProperties.xml` file the value is `3082824.615385` (on `rbk-www` it shows `1 mm`), but the `Pixels_Per_Meter` value in the database is `35119000`, so the scalebar will show `100 µm`.  
 
@@ -132,7 +134,7 @@ update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 35119000 where "RID" =
 The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
 
 Here are different test cases:
-##### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
+#### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
 
 14. czi:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
@@ -146,7 +148,7 @@ Here are different test cases:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
-##### with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
+#### with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
 
 17. czi:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
@@ -160,13 +162,13 @@ Here are different test cases:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
-##### **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
+#### **without attribution**: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
   - czi: 
   - tiff from image server: 
   - jpg: 
   - tiff
 
-##### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
+#### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
 20. czi:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
@@ -180,7 +182,7 @@ Here are different test cases:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
-##### with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
+#### with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
 
 23. czi:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
@@ -194,7 +196,7 @@ Here are different test cases:
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
-##### without scale bar: no scale shown
+#### without scale bar: no scale shown
 
 26. czi: 
    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
@@ -212,32 +214,35 @@ Here are different test cases:
 ### Multi-channels  
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
-29. czi : [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0) --- vipul/serban please fill in the proper detail of the channels.
+29. czi : 
+  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
   - showing only `DAPI` channel, only blue is shown
   - showing only `Alexa Fluor 555` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
-  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
-30. jpg : [dev](https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG), [production--proper display](https://www.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG) --- vipul/serban please fill in the proper detail of the channels.
-
+30. jpg :
+  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
   - showing only `DAPI` channel, only blue is shown
   - showing only `PAX2` channel, only red is shown
   - showing both channels, a mixture of red and blue is shown
-  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
-  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 31. When there is no channel information, the channel button should be disabled. --- vipul/serban please fill in detail
 
-The `tiff` files don't have at this time channels. So the URL to be checked will be tiff from image server (https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT)
+ - The `tiff` files don't have at this time channels. So the URL to be checked will be tiff from image server 
+ - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+ - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
 ### Annotations 
 
-32. When there is no annotation, the annotation button should be disabled. 
+32. When there is no annotation, the annotation button should be disabled. You can use [this link](https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT) for testing this.
 
-Use this [link](https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org) to test an image with annotations
 
-##### Proper control from term UI (left pane) to images/links
+For the following test cases (image with annotations), use the following link: 
+  - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+#### Proper control from term UI (left pane) to images/links
 33. Highlight button: clicking highlight should emphasize the corresponding overlay on the image. Clicking Un-highlight should de-emphasize the corresponding overlay. 
 - Under `all Display = None` situation, when users click the highlight button of an item, the annotation should be shown on the `openseadragon-viewer` and the item should be emphasized and the `eye` icon should not be crossed out
 
@@ -246,21 +251,21 @@ Use this [link](https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expressi
 
 35. The term ID should link to the corresponding Term record page. The title on the record page should have the same name as what's shown in the term UI. For example, clicking "ureteric trunk" should direct to this [URL](https://staging.gudmap.org/demo/chaise/record/#2/Vocabulary:Anatomy/RID=14-4ZN0)
 
-##### Proper control from overlays to term UI (left pane)
+#### Proper control from overlays to term UI (left pane)
 36. Hover over the overlay should show tooltip
 37. Clicking on the overlay should autoscroll and highlight the term UI element on the left 
 
-##### Searchbox behaviour
-38. Proper display of the search box. The version on staging has broken search button. Here is [the link to staging](https://staging.gudmap.org/demo/chaise-osd/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/demo/chaise-osd/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org)
+#### Searchbox behaviour
+38. Proper display of the search box. The version on staging has broken search button.
 
 39. Clear term: Clicking an `x` should clear the term in the searchbox. 
 
 40. Typing a keyword should only show term UI that contains the keyword 
 
-##### Display all/none of annotations
+#### Display all/none of annotations
 41. Clicking display `All`, show all annotation overlays. The `eye` icon of each item on the list should all not to be crossed out.
 42. Clicking display `None`, shows no overlay. The `eye` icon of each item on the list should all change to be crossed out.
 
-##### thickness control 
+#### thickness control 
 43. changing the thickness control should change the thickness of the overlays in the image 
 44. As the image is zoom-out (less detail), the thickness should automatically get thicker
