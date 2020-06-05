@@ -1,0 +1,39 @@
+In this document, I will summarize all the assumptions that the code is making. I will also mention the changes that I think we should make to the code. 
+
+> This is written based on `annotation-drawing` in chaise (and `draw-annotation` in openseadragon-viewer.)
+
+## Assumptions
+
+
+### Image
+- [x] 1. There must an `id=<ID_VALUE>` filter in URL.
+- [ ] 2. There must be an `id` column in the image (main) table.
+- [ ] 3. There must be a `slide_id` column in the image table. This is displayed on the page and also used for the screenshot file name.
+
+### Annotation
+- [ ] 1. `Gene_Expression:Image_annotation/Image=<ID_VALUE>` is available on the catalog. This is used for getting the list of annotations, as well as adding new annotations.
+- [ ] 2. `File_URI` column in `Image_annotation` table (the asset column.)
+- [ ] 3. We're not showing any pagination for annotations, so the request is getting `201` rows.
+- [ ] 4. There must be an anatomy column on the annotation table. This is used in both chaise and osd-viewer.
+- [ ] 5. The visible columns of the table are hard-coded in the code (to display the form.)
+- [ ] 6. The database columns of the table are hard-coded in the code (to send the request to ermrest.)
+
+### OSD
+
+- [ ] 1. The hatrac path of SVG annotations is hard-coded in the code.
+
+## Issues
+
+- [ ] Errors are not displayed. If the record doesn't exist, we're not giving any feedbacks and the page will just be blank.
+- [ ] The `Record Status` and `Curation Status` values are ignored while creating the annotation.
+- [ ] Changing the `Anatomy` value, will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and image value.
+- [ ] alerts are not using displayed properly.
+- [ ] Search box clear button is misplaced.
+
+
+## Refactor
+
+- [x] The image request is not using Reference API, while other requests are properly using Reference.
+- [ ] We should delay the whole page while loading like the rest of Chaise. Currently, on load, it's showing `No Slider ID`. And when it loads it is changing the value. Because of this, we're not giving any feedback that we're sending request and it's a bit confusing.
+- [x] There used to be an `anatomy` table that had a direct relationship with the main table, but it's not used anymore.
+- [ ] `annotation_comment` request is removed from the code. But its directives are still part of the code.
