@@ -31,6 +31,10 @@ In this document, I will summarize all the assumptions that the code is making. 
 - [ ] Search box clear button is misplaced.
 
 
+## Needs clarification
+
+- If there's a `url` parameter in Chaise viewer, we're completely ignoring what's in the database. Is this intentional?
+
 ## Refactor
 
 - [x] The image request is not using Reference API, while other requests are properly using Reference.
