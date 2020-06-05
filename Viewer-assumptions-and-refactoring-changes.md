@@ -7,9 +7,9 @@ In this document, I will summarize all the assumptions that the code is making. 
 
 ### Image
 - [x] 1. There must an `id=<ID_VALUE>` filter in URL.
-- [ ] 2. There must be an `id` column in the image (main) table.
-- [ ] 3. There must be a `slide_id` column in the image table. This is displayed on the page and also used for the screenshot file name.
-- [ ] 4. There must be a `uri` column in the image table. Although if `url` query parameters are passed into viewer app, this column is not needed at all.
+- [ ] 2. There must be an `id` column in the main table (we're not making any assumption about the table, but to make it easier in the rest of the document I will refer to this table as Image table).
+- [ ] 3. There must be a `slide_id` column in the Image table. This is displayed on the page and also used for the screenshot file name.
+- [ ] 4. There must be a `uri` column in the Image table. Although if `url` query parameters are passed into the viewer app, this column is not needed at all.
 
 ### Annotation
 - [ ] 1. `Gene_Expression:Image_annotation/Image=<ID_VALUE>` is available on the catalog. This is used for getting the list of annotations, as well as adding new annotations.
@@ -18,6 +18,7 @@ In this document, I will summarize all the assumptions that the code is making. 
 - [ ] 4. There must be an anatomy column on the annotation table. This is used in both chaise and osd-viewer.
 - [ ] 5. The visible columns of the table are hard-coded in the code (to display the form.)
 - [ ] 6. The database columns of the table are hard-coded in the code (to send the request to ermrest.)
+- [ ] 7. The request for finding existing annotation is completely hard coded in the code (`Gene_Expression:Image_Annotation/Image=<ID_VALUE>&Anatomy=<ANATOMY_ID>`)
 
 ### OSD
 
@@ -27,7 +28,7 @@ In this document, I will summarize all the assumptions that the code is making. 
 
 - [ ] Errors are not displayed. If the record doesn't exist, we're not giving any feedbacks and the page will just be blank.
 - [ ] The `Record Status` and `Curation Status` values are ignored while creating the annotation.
-- [ ] Changing the `Anatomy` value will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and image value.
+- [ ] Changing the `Anatomy` value will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and Image value.
 - [ ] alerts are not using displayed properly.
 - [ ] Search box clear button is misplaced.
 
@@ -38,7 +39,7 @@ In this document, I will summarize all the assumptions that the code is making. 
 
 ## Refactor
 
-- [x] The image request is not using Reference API, while other requests are properly using Reference.
+- [x] The main request (for Image table) is not using Reference API, while other requests are properly using Reference.
 - [ ] We should delay the whole page while loading like the rest of Chaise. Currently, on load, it's showing `No Slider ID`. And when it loads it is changing the value. Because of this, we're not giving any feedback that we're sending request and it's a bit confusing.
 - [x] There used to be an `anatomy` table that had a direct relationship with the main table, but it's not used anymore.
 - [ ] `annotation_comment` request is removed from the code. But its directives are still part of the code.
