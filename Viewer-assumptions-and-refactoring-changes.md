@@ -26,7 +26,7 @@ In this document, I will summarize all the assumptions that the code is making. 
 
 - [ ] Errors are not displayed. If the record doesn't exist, we're not giving any feedbacks and the page will just be blank.
 - [ ] The `Record Status` and `Curation Status` values are ignored while creating the annotation.
-- [ ] Changing the `Anatomy` value, will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and image value.
+- [ ] Changing the `Anatomy` value will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and image value.
 - [ ] alerts are not using displayed properly.
 - [ ] Search box clear button is misplaced.
 
