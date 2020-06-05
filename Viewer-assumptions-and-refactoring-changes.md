@@ -9,6 +9,7 @@ In this document, I will summarize all the assumptions that the code is making. 
 - [x] 1. There must an `id=<ID_VALUE>` filter in URL.
 - [ ] 2. There must be an `id` column in the image (main) table.
 - [ ] 3. There must be a `slide_id` column in the image table. This is displayed on the page and also used for the screenshot file name.
+- [ ] 4. There must be a `uri` column in the image table. Although if `url` query parameters are passed into viewer app, this column is not needed at all.
 
 ### Annotation
 - [ ] 1. `Gene_Expression:Image_annotation/Image=<ID_VALUE>` is available on the catalog. This is used for getting the list of annotations, as well as adding new annotations.
