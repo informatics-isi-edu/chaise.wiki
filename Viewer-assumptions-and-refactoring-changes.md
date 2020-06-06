@@ -20,11 +20,7 @@ The openseadragon-orientated version of this doc can be found [here](https://git
 - [ ] 5. The format of displaying annotations are hard-coded. It's supposed to show a list of row names. Currently, it's using anatomy name and id.
 - [ ] 6. The annotation visible columns of the table are hard-coded in the code (to display the form for edit and create mode.)
 - [ ] 7. The database columns of the table are hard-coded in the code (to send the request to ermrest.)
-- [ ] 8. The request for finding existing annotation is completely hard coded in the code (`Gene_Expression:Image_Annotation/Image=<ID_VALUE>&Anatomy=<ANATOMY_ID>`)
-
-### OSD
-
-- [ ] 1. The hatrac path of SVG annotations is hard-coded in the code.
+- [ ] 8. The request for finding existing annotation is completely hardcoded in the code (`Gene_Expression:Image_Annotation/Image=<ID_VALUE>&Anatomy=<ANATOMY_ID>`)
 
 ## Issues
 
