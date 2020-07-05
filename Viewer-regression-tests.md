@@ -269,3 +269,24 @@ For the following test cases (image with annotations), use the following link:
 #### thickness control 
 43. changing the thickness control should change the thickness of the overlays in the image 
 44. As the image is zoom-out (less detail), the thickness should automatically get thicker
+
+#### SVG limitation handling
+Upload the test SVGs (https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/test/svg) to your directory to test the below mentioned features. Replace `--location--` in the URLs with the location where you save the files.
+
+45. The svg should be displayed properly even if the style tag contains white spaces: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+46. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+47. The application should properly assign an ID to each node while parsing the SVG. The cases include:
+* The node has an ID
+* The node has a name
+* The nodes parent has an ID
+* None of the above
+All these cases are implemented in one file: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+48. The application should work for the below mentioned variations of the viewBox of SVG:
+* The SVG has a viewBox with 4 values defining the position and dimension, in which case the SVG is displayed normally
+* The viewBox has less than 4 values, in this case the SVG shouldn't be displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+* The viewBox attribute is missing, but the file has an height and width, in this case the height and width is used to create a viewbox, and therefore the file is displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/heightWidthNoViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+* This viewBox is missing and the file does not have a height and width either, then the SVG is not displayed and a console error is displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/noViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
