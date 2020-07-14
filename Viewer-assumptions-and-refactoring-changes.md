@@ -75,8 +75,8 @@ The following is how we get the displayed image URL:
 ## Refactor
 
 - [x] The main request (for Image table) is not using Reference API, while other requests are properly using Reference.
-- [ ] We should delay the whole page while loading like the rest of Chaise. Currently, on load, it's showing `No Slider ID`. And when it loads it is changing the value. Because of this, we're not giving any feedback that we're sending request and it's a bit confusing.
+- [x] We should delay the whole page while loading like the rest of Chaise. Currently, on load, it's showing `No Slider ID`. And when it loads it is changing the value. Because of this, we're not giving any feedback that we're sending request and it's a bit confusing.
 - [x] There used to be an `anatomy` table that had a direct relationship with the main table, but it's not used anymore.
 - [ ] `annotation_comment` request is removed from the code. But its directives are still part of the code.
-- [ ] The left panel should be resizable the same as facet panel.
+- [x] The left panel should be resizable the same as facet panel.
 - [ ] The viewer has its own session service. Since it's not valid anymore, we should remove it.
