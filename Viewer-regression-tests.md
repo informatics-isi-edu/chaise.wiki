@@ -236,8 +236,14 @@ There should be a control to turn on and off different channels. By default, all
 
 ### Annotations 
 
-32. When there is no annotation, the annotation button should be disabled. You can use [this link](https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT) for testing this.
-
+32. The annotation button should be disabled in the following cases:
+  - The user doesn't have the required create ACL and the image doesn't have any annotations (find an image without any annotation and make sure you're not logged in.)
+  - czi
+     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
+  - jpg:
+     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
 
 For the following test cases (image with annotations), use the following link: 
   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
