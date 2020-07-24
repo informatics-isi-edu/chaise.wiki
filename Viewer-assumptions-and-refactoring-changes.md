@@ -6,33 +6,13 @@ The openseadragon-orientated version of this doc can be found [here](https://git
 
 ## Assumptions
 
-### Old version
-
-#### Image
-- [ ] 1. There must an `id=<ID_VALUE>` filter in URL.
-- [ ] 2. There must be an `id` column in the main table (we're not making any assumption about the table, but to make it easier in the rest of the document I will refer to this table as Image table).
-- [ ] 3. There must be a `slide_id` column in the Image table. This is displayed on the page and also used for the screenshot file name.
-- [ ] 4. There must be a `uri` column in the Image table. Although if `url` query parameters are passed into the viewer app, this column is not needed at all.
-
-#### Annotation
-- [ ] 1. `Gene_Expression:Image_annotation/Image=<ID_VALUE>` is available on the catalog. This is used for getting the list of annotations, as well as adding new annotations.
-- [ ] 2. `File_URI` column in `Image_annotation` table (the asset column.)
-- [ ] 3. We're not showing any pagination for annotations, so the request is getting `201` rows.
-- [ ] 4. There must be an anatomy column on the annotation table. This is used in both chaise and osd-viewer.
-- [ ] 5. The format of displaying annotations are hard-coded. It's supposed to show a list of row names. Currently, it's using anatomy name and id.
-- [ ] 6. The annotation visible columns of the table are hard-coded in the code (to display the form for edit and create mode.)
-- [ ] 7. The database columns of the table are hard-coded in the code (to send the request to ermrest.)
-- [ ] 8. The request for finding existing annotation is completely hardcoded in the code (`Gene_Expression:Image_Annotation/Image=<ID_VALUE>&Anatomy=<ANATOMY_ID>`)
-
-
-### New version
-
 #### Image
 
 - The main chaise URL returns a single row in a table that we are going to refer to as "Image". It must:
   - have a `RID` column which is displayed and used for fetching annotations.
   - have a `uri` column that stores the location of main image. If the stored value has query parameters, we will use the query parameter instead of the whole value (column name is configurable.)
-
+  - it could have a `Default_Z` column that populates the default value of `Z_Index` in `Image_Annotation` table .
+ 
 #### Annotation
 - There's an "Image annotation" table with the following structure (table name is configurable.):
   - a foreign key to the "Image" table (foreign key column name is configurable.)
@@ -42,6 +22,31 @@ The openseadragon-orientated version of this doc can be found [here](https://git
     - There's an `ID` column in the vocabulary table which is used for generating the group name and URL to vocabulary (column name is configurable).
     - There's a `Name` column in the vocabulary table which is used for generating the group name (column name is configurable.)
   - The combination of "Image" and the "annotated term" is unique.
+
+<details>
+<summary>old version of assumptions</summary>
+
+#### Image
+- There must an `id=<ID_VALUE>` filter in URL.
+- There must be an `id` column in the main table (we're not making any assumption about the table, but to make it easier in the rest of the document I will refer to this table as Image table).
+- There must be a `slide_id` column in the Image table. This is displayed on the page and also used for the screenshot file name.
+- There must be a `uri` column in the Image table. Although if `url` query parameters are passed into the viewer app, this column is not needed at all.
+
+#### Annotation
+- `Gene_Expression:Image_annotation/Image=<ID_VALUE>` is available on the catalog. This is used for getting the list of annotations, as well as adding new annotations.
+- `File_URI` column in `Image_annotation` table (the asset column.)
+- We're not showing any pagination for annotations, so the request is getting `201` rows.
+- There must be an anatomy column on the annotation table. This is used in both chaise and osd-viewer.
+- The format of displaying annotations are hard-coded. It's supposed to show a list of row names. Currently, it's using anatomy name and id.
+- The annotation visible columns of the table are hard-coded in the code (to display the form for edit and create mode.)
+- The database columns of the table are hard-coded in the code (to send the request to ermrest.)
+- The request for finding existing annotation is completely hardcoded in the code (`Gene_Expression:Image_Annotation/Image=<ID_VALUE>&Anatomy=<ANATOMY_ID>`)
+</details>
+
+
+## Behavior
+
+
 
 ## Issues
 
@@ -61,13 +66,6 @@ The openseadragon-orientated version of this doc can be found [here](https://git
 
 ## How it works
 
-### Regarding the Image URL
-
-The following is how we get the displayed image URL:
-
-1. If query parameters are passed and there's at least a `url` value, only use whatever is defined in the query parameter.
-2. Otherwise, if there's value in the `uri` column of the "Image" table, use it.
-3. Otherwise, throw an error.
 
 
 
