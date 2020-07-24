@@ -46,35 +46,35 @@ The openseadragon-orientated version of this doc can be found [here](https://git
 
 ## Behavior
 
+### Regarding the Image URL
 
+The following is how we get the displayed image URL:
+
+1. If query parameters are passed and there's at least a non-SVG `url` value, only use whatever is defined in the query parameter.
+2. Otherwise, if there's value in the `uri` column of the "Image" table, use it.
+3. Otherwise, throw an error.
+
+### Regarding the annotations
+
+1. If an SVG URL is present in the query parameter, we will only display the annotation in the URL. Users won't be able to manipulate the annotations.
+2. Otherwise, we will get the annotations from the database.
+    2.1. If there wasn't any annotation and user couldn't create a new one: disable the annotation sidebar
 
 ## Issues
 
+- [ ] Logging is not properly done.
 - [ ] Errors are not displayed. If the record doesn't exist, we're not giving any feedbacks and the page will just be blank.
-- [x] The `Record Status` and `Curation Status` values are ignored while creating the annotation.
-- [x] Changing the `Anatomy` value will create a new record in the `Image_annotation` table instead of updating the old one. This is because the existence check (to switch between edit and create) is done based on the combination of anatomy and Image value.
-- [x] alerts are not using displayed properly.
-- [x] Search box clear button is misplaced.
 - [ ] In edit mode, if you change the anatomy or drawing, it will be reflected right away. Canceling edit is not reverting this.
    - We should show an error popup to warn the users with continue, save, reset options.
-   - 
-- [ ] Deleting an annotation that is stored in database and also is drawn from a file is not working properly.
+- [ ] Deleting an annotation that is stored in the database and also is drawn from a file is not working properly.
 - [ ] We should show an indicator that the page is waiting for annotations. If there is no annotation, we shouldn't show the left panel on load.
 - [ ] Performance issue regarding annotations:
   - We're only reading 201 rows.
   - We might not be able to pass all the URLs in query parameters because of the length limitation.
 
-## How it works
-
-
-
-
 
 ## Refactor
 
-- [x] The main request (for Image table) is not using Reference API, while other requests are properly using Reference.
-- [x] We should delay the whole page while loading like the rest of Chaise. Currently, on load, it's showing `No Slider ID`. And when it loads it is changing the value. Because of this, we're not giving any feedback that we're sending request and it's a bit confusing.
-- [x] There used to be an `anatomy` table that had a direct relationship with the main table, but it's not used anymore.
 - [ ] `annotation_comment` request is removed from the code. But its directives are still part of the code.
-- [x] The left panel should be resizable the same as facet panel.
 - [ ] The viewer has its own session service. Since it's not valid anymore, we should remove it.
+- [ ] There are a lot of unused functions in the annotation controller. 
