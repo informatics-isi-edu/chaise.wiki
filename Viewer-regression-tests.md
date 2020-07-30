@@ -237,20 +237,22 @@ There should be a control to turn on and off different channels. By default, all
 ### Annotations 
 
 32. The annotation button should be disabled in the following cases:
-  - The user doesn't have the required create ACL and the image doesn't have any annotations (find an image without any annotation and make sure you're not logged in.)
-  - czi
-     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
-  - jpg:
-     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
-     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
+    - The user doesn't have the required create ACL and the image doesn't have any annotations (find an image without any annotation and make sure you're not logged in.)
+    - czi
+       - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
+    - jpg:
+       - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
+
 
 For the following test cases (image with annotations), use the following link: 
-  - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+  - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-WWAP
+  - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-WWAP?waterMark=gudmap.org&meterScaleInPixels=4555361
 
 #### Proper control from term UI (left pane) to images/links
 33. Highlight button: clicking highlight should emphasize the corresponding overlay on the image. Clicking Un-highlight should de-emphasize the corresponding overlay. 
-- Under `all Display = None` situation, when users click the highlight button of an item, the annotation should be shown on the `openseadragon-viewer` and the item should be emphasized and the `eye` icon should not be crossed out
+  - Under `all Display = None` situation, when users click the highlight button of an item, the annotation should be shown on the `openseadragon-viewer` and the item should be emphasized and the `eye` icon should not be crossed out
 
 34. Show/Hide button: toggle to the show mode should show the overlay on the image. Toggle to the hide mode should hide the overlay on the image. 
 - Under `all Display = All` situation, when users click the hide button of an item, the annotation should disappear on the `openseadragon-viewer` and the item should remain emphasized and the `eye` icon should be crossed out
@@ -276,23 +278,65 @@ For the following test cases (image with annotations), use the following link:
 43. changing the thickness control should change the thickness of the overlays in the image 
 44. As the image is zoom-out (less detail), the thickness should automatically get thicker
 
+#### create annotation
+
+45. Clicking on the new button in the annotation panel should open the create form. Users should be able to change annotation thickness in this mode too.
+46. Submitting the form without adding the required fields should show a proper error message.
+47. Users should not be able to choose anatomies that already have an annotation on the image.
+48. The form should be displayed in "draw mode" and users should be able to switch to the other mode.
+49. In "draw mode",
+    - users should be able to draw a contour using free-form line, rectangle, and circle.
+    - changing the color should change the color of all the drawings in this annotation.
+    - users should be able to erase a drawing.
+50. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the newly created annotation in the form.
+
+#### edit annotation
+
+51. Going to a page with svg annotations in the URL should not offer "edit" button. Use the following link to test this:
+    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+52. Users should be able to click on "edit" on any of the annotations. The displayed edit form should be properly populated and users should be able to change annotation thickness in this mode too.
+53. Submitting the form without adding the required fields should show a proper error message.
+54. Users should not be able to choose anatomies that already have an annotation on the image.
+55. The form should be displayed in "draw mode" and users should be able to switch to the other mode.
+56. In "draw mode",
+    - users should be able to draw a contour using free-form line, rectangle, and circle.
+    - changing the color should change the color of all the drawings in this annotation.
+    - users should be able to erase a drawing.
+56. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the updated annotation in the form.
+
+#### delete annotation
+57. Click on the "edit" button of any annotations.
+58. "delete" button should be present at the bottom of the form and clicking on it should remove the annotation from the form.
+
+
 #### SVG limitation handling
-Upload the test SVGs (https://github.com/informatics-isi-edu/openseadragon-viewer/tree/master/test/svg) to your directory to test the below mentioned features. Replace `--location--` in the URLs with the location where you save the files.
 
-45. The svg should be displayed properly even if the style tag contains white spaces: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+59. The svg should be displayed properly even if the style tag contains white spaces: 
+    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-46. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+60. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: 
+    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-47. The application should properly assign an ID to each node while parsing the SVG. The cases include:
-* The node has an ID
-* The node has a name
-* The nodes parent has an ID
-* None of the above
-All these cases are implemented in one file: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+61. The application should properly assign an ID to each node while parsing the SVG. The cases include:
+    - The node has an ID
+    - The node has a name
+    - The nodes parent has an ID
+    - None of the above
 
-48. The application should work for the below mentioned variations of the viewBox of SVG:
-* The SVG has a viewBox with 4 values defining the position and dimension, in which case the SVG is displayed normally
-* The viewBox has less than 4 values, in this case the SVG shouldn't be displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
-* The viewBox attribute is missing, but the file has an height and width, in this case the height and width is used to create a viewbox, and therefore the file is displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/heightWidthNoViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
-* This viewBox is missing and the file does not have a height and width either, then the SVG is not displayed and a console error is displayed: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/--location--/noViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    All these cases are implemented in one file: 
+
+      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+62. The application should work for the below mentioned variations of the viewBox of SVG:
+    - The SVG has a viewBox with 4 values defining the position and dimension, in which case the SVG is displayed normally.
+    - The viewBox has less than 4 values, in this case the SVG shouldn't be displayed:
+      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    - The viewBox attribute is missing, but the file has an height and width, in this case the height and width is used to create a viewbox, and therefore the file is displayed: 
+      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/heightWidthNoViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    - This viewBox is missing and the file does not have a height and width either, then the SVG is not displayed and a console error is displayed: 
+      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/noViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+
+
+
 
