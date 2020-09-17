@@ -133,6 +133,8 @@ update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 35119000 where "RID" =
 ### Screenshots
 The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
 
+When testing for screenshots, if you are using a 2nd screen (i.e. an external monitor) you should test this feature on both your primary screen and the 2nd screen. This is to make sure that screenshot works with screens of different `pixelRatio`
+
 Here are different test cases:
 #### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
 
