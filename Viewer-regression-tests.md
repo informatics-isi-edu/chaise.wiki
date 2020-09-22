@@ -179,7 +179,7 @@ Here are different test cases:
 
 #### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
-20. czi:
+20. dzi:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
@@ -223,14 +223,14 @@ Here are different test cases:
 ## Channels 
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
-29. czi : 
+29. dzi: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
     - showing only `DAPI` channel, only blue is shown
     - showing only `Alexa Fluor 555` channel, only red is shown
     - showing both channels, a mixture of red and blue is shown
 
-30. jpg :
+30. jpg:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
     - showing only `DAPI` channel, only blue is shown
