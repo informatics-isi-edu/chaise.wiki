@@ -54,7 +54,7 @@ Thumbnail is a miniature of the image and it appears usually in the upper right 
 
 6. jpg: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org&meterScaleInPixels=3624000
 
 ## Scale bar
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom levels. If there is no scale information, the app should show no scale on the image.
@@ -66,7 +66,7 @@ Here are the use cases of default and scale information from different sources:
 #### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
 7. dzi: 
-   - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org
 
     Before testing, check that the following files don't have the `meterScaleInPixels=` line:
     ```
@@ -115,7 +115,7 @@ Here are the use cases of default and scale information from different sources:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
 
-12. jpg: 
+12. jpg (the scale bar will show `20 µm`): 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
@@ -191,7 +191,7 @@ Here are different test cases:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
 25. iiif (annotations must be visible): 
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-WWAP
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-WWAP
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-WWAP?waterMark=gudmap.org&meterScaleInPixels=4555361
 
 26. jpg:
@@ -205,8 +205,8 @@ Here are different test cases:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
 
 28. iiif:
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2H5C?waterMark=rebuildingakidney.org&meterScaleInPixels=3511900
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2H5C?waterMark=rebuildingakidney.org&meterScaleInPixels=3511900
 
 29. jpg:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
@@ -215,16 +215,16 @@ Here are different test cases:
 #### without scale bar: no scale shown
 
 30. dzi: 
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org
 
 31. iiif:
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
 32. jpg:
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GN8?waterMark=rebuildingakidney.org
 
 
 ## Channels 
@@ -238,8 +238,8 @@ There should be a control to turn on and off different channels. By default, all
     - showing both channels, a mixture of red and blue is shown
 
 34. iiif:
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org&meterScaleInPixels=3082824
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47YP?waterMark=gudmap.org&meterScaleInPixels=3082824
     - four channels should be displayed.
 
 35. jpg:
@@ -250,8 +250,8 @@ There should be a control to turn on and off different channels. By default, all
     - showing both channels, a mixture of red and blue is shown
 
 36. When there is no channel information, a default channel should be displayed:
-    - record app: https://dev.rebuildingakidney.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-3RDT
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-3RDT?waterMark=gudmap.org
 
 ## Annotations 
 
@@ -259,12 +259,13 @@ There should be a control to turn on and off different channels. By default, all
     - The user doesn't have the required create ACL and the image doesn't have any annotations (find an image without any annotation and make sure you're not logged in.)
 
 For the following test cases (image with annotations), use the following links: 
-    - dzi
-       - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
-    - jpg:
-       - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
-       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
+  
+  - dzi
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
+  - jpg:
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
   - iiif:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
@@ -313,7 +314,7 @@ For the following test cases (image with annotations), use the following links:
 #### Edit annotation
 
 56. Going to a page with svg annotations in the URL should not offer "edit" button. Use the following link to test this:
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
 57. Users should be able to click on "edit" on any of the annotations. The displayed edit form should be properly populated and users should be able to change annotation thickness in this mode too.
 58. Submitting the form without adding the required fields should show a proper error message.
@@ -333,10 +334,10 @@ For the following test cases (image with annotations), use the following links:
 #### SVG limitation handling
 
 65. The svg should be displayed properly even if the style tag contains white spaces: 
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
 66. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: 
-    - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
 67. The application should properly assign an ID to each node while parsing the SVG. The cases include:
     - The node has an ID
@@ -346,16 +347,16 @@ For the following test cases (image with annotations), use the following links:
 
     All these cases are implemented in one file: 
 
-      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+      - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
 68. The application should work for the below mentioned variations of the viewBox of SVG:
     - The SVG has a viewBox with 4 values defining the position and dimension, in which case the SVG is displayed normally.
     - The viewBox has less than 4 values, in this case the SVG shouldn't be displayed:
-      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+      - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
     - The viewBox attribute is missing, but the file has an height and width, in this case the height and width is used to create a viewbox, and therefore the file is displayed: 
-      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/heightWidthNoViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+      - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/heightWidthNoViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
     - This viewBox is missing and the file does not have a height and width either, then the SVG is not displayed and a console error is displayed: 
-      - viewer app: https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/noViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+      - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/noViewbox.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
 
 
