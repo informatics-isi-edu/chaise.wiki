@@ -2,8 +2,6 @@ In this document, we will summarize all the assumptions that the code is making.
 
 The openseadragon-orientated version of this doc can be found [here](https://github.com/informatics-isi-edu/openseadragon-viewer/wiki/Viewer-assumptions-and-refactoring-changes)
 
-> This is written based on `annotation-drawing` in chaise (and `draw-annotation` in openseadragon-viewer.)
-
 ## Assumptions
 
 #### Image
