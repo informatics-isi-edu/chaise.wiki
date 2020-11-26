@@ -65,7 +65,7 @@ Here are the use cases of default and scale information from different sources:
 
 #### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
-7. dzi: 
+7. dzi: (**THIS TEST NEEDS TO BE UPDATED** since the scale value exists in the database)
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org
 
     Before testing, check that the following files don't have the `meterScaleInPixels=` line:
@@ -99,6 +99,8 @@ Here are the use cases of default and scale information from different sources:
 #### With the PixelPerMeters as a URL parameter. 
 
 10. dzi: (no scale metadata in xml) (the scale bar will show `50 µm`)
+    (**THIS TEST NEEDS TO BE UPDATED** since the scale value exists in the database so the query param value should be different)
+
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-47ZM
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org&meterScaleInPixels=70238000
 
@@ -178,6 +180,9 @@ Here are different test cases:
 
 #### without attribution: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
 
+(**THIS TEST NEEDS TO BE UPDATED** since the attribution value exists in the database)
+
+
 21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
 
 22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?meterScaleInPixels=4554686
@@ -213,6 +218,8 @@ Here are different test cases:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
 
 #### without scale bar: no scale shown
+
+(**THIS TEST NEEDS TO BE UPDATED** since the scale value exists in the database)
 
 30. dzi: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
