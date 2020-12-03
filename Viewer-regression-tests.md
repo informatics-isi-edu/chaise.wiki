@@ -66,7 +66,7 @@ Here are the use cases of default and scale information from different sources:
 #### no scale information from xml metadata file or URL parameter (no scale bar shown) : 
 
 7. dzi: (**THIS TEST NEEDS TO BE UPDATED** since the scale value exists in the database)
-   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-47ZM?waterMark=gudmap.org
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-6F6J
 
     Before testing, check that the following files don't have the `meterScaleInPixels=` line:
     ```
@@ -180,14 +180,11 @@ Here are different test cases:
 
 #### without attribution: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
 
-(**THIS TEST NEEDS TO BE UPDATED** since the attribution value exists in the database)
+21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=null
 
+22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?meterScaleInPixels=4554686&waterMark=null
 
-21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
-
-22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?meterScaleInPixels=4554686
-
-23. jpg: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?meterScaleInPixels=4158000
+23. jpg: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?meterScaleInPixels=4158000&waterMark=null
 
 #### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
