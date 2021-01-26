@@ -364,4 +364,45 @@ For the following test cases (image with annotations), use the following links:
 
 
 
+## Multi-z support
+
+69. Z-plane list should not be visible for images with single z-index:
+  - https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P
+
+For the following test cases (multi-z image), use the following link:
+  - viewer app:  https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
+
+70. Opening a viewer app for a multi-z image,
+  - the z-index of main image must be visible (81).
+  - number of available z-plane images must be visible (164).
+  - only annotations of the image with z-index=81 must be visible.
+  - should display as many images as it can fit based on the browser width.
+  - proper thumbnail and z-index values must be visible for each image.
+  - The previous button must be disabled and clicking on it should not change anything.
+
+### Changing main image
+
+71. After Clicking on any z-plane in the z-plane list,
+  - The selected z-plane thumbnail should be highlighted.
+  - The displayed main image and z-index should change.
+  - Annotations should be updated.
+  - Channel settings should remain the same.
+   - To test this, modify the channel settings, and then click on another image. Settings should remain the same.
+
+### Z-plane list pagination
+
+72. Users should be able to click on next button to see the next page of images.
+
+73. Users should be able to click on previous button to see the previous page of images.
+
+74. When the number of z planes retrieved from the server are less than the page size, all the z planes, in this case, should be left aligned in the z-plane container (Next button in this case must be disabled.) In all other cases (i.e. the number of z planes retrieved from the server are equal to the page size) they should be center aligned.
+
+75. If the window size is increased, viewer app must fetch more z-planes and display them (images should be displayed with proper space between each other and from the other controls.)
+  - current z plane = 1-10, current page size = 10;
+  - new page size = 15 (page size increased), new fetched z planes = 11-15, => z planes shown = 1-15
+
+76. If the window size decreases, the z-plane container should adjust without sending any request.
+  - current z-plane = 1-10, current page size = 10;
+  - new page size = 5 (page size decreased), => z planes shown = 1-5
+
 
