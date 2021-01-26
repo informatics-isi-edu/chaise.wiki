@@ -28,8 +28,8 @@ The app should support zoom in and out according to the button clicks and mouse 
 (c) Zoom In/ Zoom out should happen on the respective toolbar buttons.
 
 1. dzi
-   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 2. iiif
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
@@ -43,8 +43,8 @@ The app should support zoom in and out according to the button clicks and mouse 
 Thumbnail is a miniature of the image and it appears usually in the upper right corner.
 
 4. dzi:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 5. iiif
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
@@ -123,8 +123,8 @@ Here are the use cases of default and scale information from different sources:
 #### With PixelPerMeters metadata from the xml file generated from dzi processing (dzi only)
 
 13. dzi: (the scale bar will show `2 mm`)
-   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 #### With both PixelPerMeters as a URL parameter and metadata from xml (dzi only). 
 
@@ -151,8 +151,8 @@ Here are different test cases:
 #### with attribution---in the middle of the image: The screenshot is fully displayed and the attribution should be at the lower left corner. 
 
 15. dzi:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 16. iiif:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
@@ -165,8 +165,8 @@ Here are different test cases:
 #### with attribution---zoom all out and move the image to occupy the upper right quarter of the canvas: the position of the attribution should be with the image (toward the center area). 
 
 18. dzi:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 19. iiif:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
@@ -178,7 +178,7 @@ Here are different test cases:
 
 #### without attribution: no text shown on the lower left corner. This case can not be tested from the `record` page as the attribution is provided by the `Consortium` column which has the constraint `not null`.
 
-21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=null
+21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=null
 
 22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?meterScaleInPixels=4554686&waterMark=null
 
@@ -187,8 +187,8 @@ Here are different test cases:
 #### with scale bar---in the middle of the image: The screenshot is fully displayed and the scale should be at the lower right corner.
 
 24. dzi:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 25. iiif (annotations must be visible): 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-WWAP
@@ -201,8 +201,8 @@ Here are different test cases:
 #### with scale bar---zoom all out and move the image to occupy the upper left quarter of the canvas: the position of the scale should be with the image (toward the center area). 
 
 27. dzi:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 28. iiif:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2H5C
@@ -233,8 +233,8 @@ Here are different test cases:
 There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
 
 33. dzi: 
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0?waterMark=gudmap.org
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
     - showing only `DAPI` channel, only blue is shown
     - showing only `Alexa Fluor 555` channel, only red is shown
     - showing both channels, a mixture of red and blue is shown
@@ -263,8 +263,8 @@ There should be a control to turn on and off different channels. By default, all
 For the following test cases (image with annotations), use the following links: 
   
   - dzi
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GM0
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GM0
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P
   - jpg:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
