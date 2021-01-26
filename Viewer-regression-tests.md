@@ -368,7 +368,7 @@ For the following test cases (image with annotations), use the following links:
   - https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P
 
 For the following test cases (multi-z image), use the following link:
-  - viewer app:  https://dev.rebuildingakidney.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
+  - viewer app:  https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
 
 70. Opening a viewer app for a multi-z image,
   - the z-index of main image must be visible (81).
