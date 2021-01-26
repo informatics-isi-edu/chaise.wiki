@@ -1,5 +1,3 @@
-[Parent page](https://dev.gudmap.org/chaise/recordset/#2/Common:Gene@sort(RID)) for all types of images.
-
 # Prerequisites
 Before testing the viewer, you might need to setup on the `rbk-dev` server the tests environment.
 
