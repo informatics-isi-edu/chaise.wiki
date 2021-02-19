@@ -376,7 +376,8 @@ For the following test cases (multi-z image), use the following link:
   - only annotations of the image with z-index=81 must be visible.
   - should display as many images as it can fit based on the browser width.
   - proper thumbnail and z-index values must be visible for each image.
-  - The previous button must be disabled and clicking on it should not change anything.
+  - The thumbnail related to z-index 81 must be selected.
+  - Previous and next buttons must be available.
 
 ### Changing main image
 
@@ -403,4 +404,23 @@ For the following test cases (multi-z image), use the following link:
   - current z-plane = 1-10, current page size = 10;
   - new page size = 5 (page size decreased), => z planes shown = 1-5
 
+### Jump to Z-index
+
+77. Users should not be able to write anything other than 0-9 values in the search box.
+
+78. Users should be able to select a z-index value and the list should be updated based on that.
+  - Enter "12" in the input.
+  - The input and button must become disabled. And the spinner should show up.
+  - When the spinner disappears the list must be updated with the thumbnails before and after z-index 12 and z-index 12 should be selected.
+  - Main image should be updated to z-index=12
+
+> The search should start after clicking enter, pressing the button, or waiting few seconds. Make sure to test all these different ways.
+
+79. Searching for a z-index that doesn't have enough values before or after should still highlight the correct z-index.
+
+80. Upon searching for an out of range z-index, an error should show up.
+  - Enter "400" (or any other values bigger than 164)
+  - The input and button must become disabled. And the spinner should show up.
+  - When the spinner disappears an error must show up.
+  - Clicking on ok should dismiss the error and show the end of the list where the z-index=163 is selected.
 
