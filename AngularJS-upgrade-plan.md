@@ -42,6 +42,13 @@ What we're looking for,
 
 ## Alternatives
 
+Useful links:
+  - https://rubygarage.org/blog/best-javascript-frameworks-for-front-end
+  - https://www.simform.com/ember-vs-angular/
+  - https://vuejs.org/v2/guide/comparison.html
+  - https://www.simform.com/why-use-react/
+  - https://www.sitepoint.com/react-vs-angular/
+
 
 ### Angular
 
@@ -58,7 +65,7 @@ What we're looking for,
   - https://dev.to/psamim/steps-for-upgrading-angularjs-to-angular-9-5508
 
 
-#### React
+### React
 
 - On it's own React is just the view. Requires extra frameworks to fully replace AngularJS (Redux, etc)
 - The logic and template are are added in a JSX file.
@@ -68,6 +75,7 @@ What we're looking for,
 - Latest release (17): Nov 2020 the major release before it was on Sep 2017
 - Migration examples:
   - https://dev.to/kaplona/angularjs-to-react-migration-184g
+  - https://react-bootstrap.github.io/
 
 
 ### VueJS
@@ -83,6 +91,10 @@ What we're looking for,
   - https://exmachina.ch/tech/migrating-angular-to-vue/
   - https://labs.thisdot.co/blog/why-you-should-consider-migrating-from-angularjs-to-vue
 
+
+### Ember
+
+- 
 
 
 We should find more information, but based on what I gathered so far, upgrading to Angular is the path of least resistance.  There is a ton of documentation on how to upgrade. The official angular document has one too: https://angular.io/guide/upgrade
