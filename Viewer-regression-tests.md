@@ -424,3 +424,26 @@ For the following test cases (multi-z image), use the following link:
   - When the spinner disappears an error must show up.
   - Clicking on ok should dismiss the error and show the end of the list where the z-index=163 is selected.
 
+
+### Update Default Z
+
+81. The update button should only be visible after login.
+
+82. Clicking on the button should update the default z index, and after update the button should become disabled.
+
+83. When the current index is same as the default index, the update default button should be disabled.
+
+
+### Z plane Slider
+
+84. Sliding the thumb of the slider should show a tooltip above the thumb indicating the z index represented by that position.
+
+85. Sliding and dropping the thumb to a new position should update the z plane list to show a new set of z indexes, centered around the slider value, and update the main image.
+
+86. There numbers of the left and right side of the slider, representing the min and max range of the z indexes available, and hence the range of the slider.
+
+87. Clicking on the previous and next button on either side of the slider, should change the z index to a previous and next value respectively, change the focus in the z plane list and change the image shown in the OSD.
+
+88. If we are at the first index of the z plane list, clicking the previous button should change the content of the z plane list centered around the previous z index. Similarly, if we are at the last element of the list and we click the next button, the content of the z plane list should change, to be centered around the next value.
+
+89. If we are the min (no values before it) or max (no values are it) z index, the previous and next button should be disabled.
