@@ -7,7 +7,7 @@
   - [globusid](https://globus.org). You can use whatever email for account creation.
 * Once you have github and globusid accounts, send them to Hongsuda to be added to the group. 
 * Generate a SSH key and add it to the ssh-agent [(check here)](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-  - Send your **public key** to Hongsuda to be added to the server
+  - Send your **public key** to us to be added to the server
   - Access the server : ```ssh <hostname>```
 * To be able to ssh to our servers, you need to be in the ISI network. So while working remotely you have to be connected to ISI VPN. The instructions should've been provided to you by action. If that's not the case please let us know.
 * [action.isi.edu](http://action.isi.edu) (requires ISI network or VPN) contains all information about HW/SW/Network infrastructure provided at ISI. Only available within the ISI network.
@@ -28,12 +28,14 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 
 # Codebases
 - [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front end code exists (and this wiki page).
-- [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between `Chaise` and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
-- [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in `Chaise` and `ermrestJS` to create catalogs/schemas and to populate their associated data.
+- [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between Chaise and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
+- [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in Chaise and ERMrestJS to create catalogs/schemas and to populate their associated data.
+- [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is a 2D image viewer that is used by the viewer app. You can find more information about viewer app [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md).
+- [Deriva webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are small web applications that use Chaise code but are not general to all the deployments.
 
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
-Includes Angular related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
+Includes AngularJS related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
 
 ## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md)
 
