@@ -37,11 +37,11 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 - [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in Chaise and ERMrestJS to create catalogs/schemas and to populate their associated data.
 - [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is a 2D image viewer that is used by the viewer app. You can find more information about viewer app [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md).
 - [Deriva webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are small web applications that use Chaise code but are not general to all the deployments.
-  - boolean-search: Allows users to construct structured filter and navigate to recordset app.
-  - heatmap: Display a heatmap (specific to RBK deployment.)
-  - lineplot Display a line plot for the given columns (specific to RBK deployment.)
-  - plot: A general plot drawing app that can work on different tables and deployments.
-  - treeview: Display the parent-child relationship between vocabularies in a tree-like view for RBK deployment.
+  - boolean-search: Allows users to construct structured filter and navigate to recordset app ([example](https://www.rebuildingakidney.org/deriva-webapps/boolean-search/)).
+  - heatmap: Display a heatmap ([example](https://www.rebuildingakidney.org/chaise/record/#2/Common:Gene/RID=Q-3MA6))
+  - lineplot: Display a line plot for the given columns (specific to RBK deployment.)
+  - plot: A general plot drawing app that can work on different tables and deployments ([example](https://www.rebuildingakidney.org/deriva-webapps/plot/?config=rbk-release-all)).
+  - treeview: Display the parent-child relationship between vocabularies in a tree-like view ([example](https://www.rebuildingakidney.org/deriva-webapps/treeview/)).
 
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
