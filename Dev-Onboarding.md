@@ -39,7 +39,7 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 - [Deriva webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are small web applications that use Chaise code but are not general to all the deployments.
   - boolean-search: Allows users to construct structured filter and navigate to recordset app.
   - heatmap: Display a heatmap (specific to RBK deployment.)
-  - lineplot Display a line plot of given columns (specific to RBK deployment.)
+  - lineplot Display a line plot for the given columns (specific to RBK deployment.)
   - plot: A general plot drawing app that can work on different tables and deployments.
   - treeview: Display the parent-child relationship between vocabularies in a tree-like view for RBK deployment.
 
