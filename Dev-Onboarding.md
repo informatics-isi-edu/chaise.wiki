@@ -28,10 +28,20 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 
 # Codebases
 - [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front end code exists (and this wiki page).
+  - record: Shows all the information for an entity.
+  - recordset: Shows a set of entities that can be faceted.
+  - recordedit: Gives the ability to add(or update) single or multiple entities.
+  - viewer:High resolution pyramidal, tiled image visualization tool with pan and zoom capability.
+
 - [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between Chaise and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
 - [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in Chaise and ERMrestJS to create catalogs/schemas and to populate their associated data.
 - [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is a 2D image viewer that is used by the viewer app. You can find more information about viewer app [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md).
 - [Deriva webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are small web applications that use Chaise code but are not general to all the deployments.
+  - [boolean-search](https://github.com/informatics-isi-edu/deriva-webapps/tree/master/boolean-search): Allows users to construct structured filter and navigate to recordset app.
+  - [heatmap](https://github.com/informatics-isi-edu/deriva-webapps/tree/master/heatmap/): Display a heatmap based on the given `heatmap-config.js` (specific to RBK depolyment.)
+  - [lineplot](https://github.com/informatics-isi-edu/deriva-webapps/tree/master/lineplot/): Display a line plot of given column in the `lineplot-config.js` (specific to RBK depolyment.)
+  - [plot](/plot/): A general plot drawing app that can work on different tables and depolyments based on the given `plot-config.js` file.
+  - [treeview](https://github.com/informatics-isi-edu/deriva-webapps/tree/master/treview/): Display the parent-child relationship between vocabularies in a tree-like view for RBK deployment.
 
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
