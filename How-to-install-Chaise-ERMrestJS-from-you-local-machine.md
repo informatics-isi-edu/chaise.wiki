@@ -116,16 +116,17 @@ While working on different features, you might have to work with different deplo
 You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md). 
 
 1. To run test cases in ERMrestJS and Chaise, you need [ermrestdatautils](https://github.com/informatics-isi-edu/ermrestdatautils). This component is used for creating test data. So clone it:
-   ```
-   git clone git@github.com:informatics-isi-edu/ErmrestDataUtils.git
-   ```
+
+     ```
+     git clone git@github.com:informatics-isi-edu/ErmrestDataUtils.git
+     ```
 
 2. Make sure node dependencies in `ermrestdatautils` are installed
 
-  ```
-  cd ErmrestDataUtils
-  npm install
-  ```
+    ```
+    cd ErmrestDataUtils
+    npm install
+    ```
 
 3. You can only run test cases on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
 
@@ -148,18 +149,19 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
 5. Make sure all the environment variables are correct.
 
 6. Make sure all the node dependencies are installed in Chaise and ERMrestJS. During installation we're only installing "production" dependencies, so 
-  ```sh
-  cd chaise
-  npm install
-  cd ../ermrestjs
-  npm install
-  ```
+
+    ```sh
+    cd chaise
+    npm install
+    cd ../ermrestjs
+    npm install
+    ```
 
 7. Run test cases 
-  ```
-  cd ermrestjs
-  make test
-  cd chaise
-  make test
-  ```
+    ```
+    cd ermrestjs
+    make test
+    cd chaise
+    make test
+    ```
 
