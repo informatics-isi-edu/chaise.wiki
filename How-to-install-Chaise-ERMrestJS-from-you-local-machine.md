@@ -34,7 +34,6 @@ While working on different features, you might have to work with different deplo
     ```sh
     git clone git@github.com:informatics-isi-edu/ermrestjs.git
     git clone git@github.com:informatics-isi-edu/chaise.git
-    git clone git@github.com:informatics-isi-edu/ermrestdatautils.git
     ```
 
 5. Make sure the environment variables are properly set. The following is how I'm setting them up:
@@ -110,4 +109,57 @@ While working on different features, you might have to work with different deplo
   ```
 
 6. Access the app by navigating to `https://dev.rebuildingakidney.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
+
+
+## Running ERMrestJS and Chaise tests
+
+You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md). 
+
+1. To run test cases in ERMrestJS and Chaise, you need [ermrestdatautils](https://github.com/informatics-isi-edu/ermrestdatautils). This component is used for creating test data. So clone it:
+   ```
+   git clone git@github.com:informatics-isi-edu/ErmrestDataUtils.git
+   ```
+
+2. Make sure node dependencies in `ermrestdatautils` are installed
+
+  ```
+  cd ErmrestDataUtils
+  npm install
+  ```
+
+3. You can only run test cases on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
+
+4. There are a few other environment variables that you need to define for test cases. This is how I'm defining them:
+
+    ```sh
+    ISI_SERVER=dev.isrd.isi.edu
+    ISI_USERNAME=ashafaei
+    CHAISE_FOLDER=chaise
+  
+    export REMOTE_CHAISE_DIR_PATH=ashafaei@${ISI_SERVER}:public_html/${CHAISE_FOLDER}
+    export CHAISE_BASE_URL=https://${ISI_SERVER}/~{ISI_USERNAME}/${CHAISE_FOLDER}
+    export ERMREST_URL=https://${ISI_SERVER}/ermrest
+    export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
+    export RESTRICTED_AUTH_COOKIE='webauthn=YOUR_SECOND_COOKIE;'
+    ```
+    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your main user account in isrd-dev. Navigate to [a chaise page in isrd-dev](https://dev.isrd.isi.edu/chaise/recordset/#1/isa:dataset), make sure you're logged in and grab your cookie value.
+    - `RESTRICTED_AUTH_COOKIE` is the cookie of a secondary user. Navigate to a chaise page, login with a secondary account (you can do this in an incognito window), and grab its cookie.
+
+5. Make sure all the environment variables are correct.
+
+6. Make sure all the node dependencies are installed in Chaise and ERMrestJS. During installation we're only installing "production" dependencies, so 
+  ```sh
+  cd chaise
+  npm install
+  cd ../ermrestjs
+  npm install
+  ```
+
+7. Run test cases 
+  ```
+  cd ermrestjs
+  make test
+  cd chaise
+  make test
+  ```
 
