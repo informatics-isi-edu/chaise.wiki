@@ -164,4 +164,5 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     cd chaise
     make test
     ```
+    (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you made sure it can run the tests. It's lengthy and you just want to make sure that you can actually run it, not that every test case is passing.)
 
