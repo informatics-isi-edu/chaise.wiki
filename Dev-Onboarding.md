@@ -43,6 +43,11 @@ You can find the complete list of our publications [on ISRD website](http://isrd
   - plot: A general plot drawing app that can work on different tables and deployments ([example](https://www.rebuildingakidney.org/deriva-webapps/plot/?config=rbk-release-all)).
   - treeview: Display the parent-child relationship between vocabularies in a tree-like view ([example](https://www.rebuildingakidney.org/deriva-webapps/treeview/)).
 
+
+## Installation
+
+In [this doc](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine) we added easier instructions on how to install ERMrestJS, Chaise, and deriva-webapps. As well as how you can run test cases. 
+
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
 Includes AngularJS related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
