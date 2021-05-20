@@ -137,7 +137,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     ISI_USERNAME=ashafaei
     CHAISE_FOLDER=chaise
   
-    export REMOTE_CHAISE_DIR_PATH=ashafaei@${ISI_SERVER}:public_html/${CHAISE_FOLDER}
+    export REMOTE_CHAISE_DIR_PATH=${ISI_USERNAME}@${ISI_SERVER}:public_html/${CHAISE_FOLDER}
     export CHAISE_BASE_URL=https://${ISI_SERVER}/~{ISI_USERNAME}/${CHAISE_FOLDER}
     export ERMREST_URL=https://${ISI_SERVER}/ermrest
     export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
