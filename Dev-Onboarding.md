@@ -16,9 +16,10 @@
 
 Read the following papers to get a high-level understanding of the overall systems.
 
+* Model-Adaptive User Interfaces For Collaborative Scientific Data Management. Tangmunarunkit, H.; Shafaeibejestan, A.; Chudy, J.; Czajkowski, K.; Schuler, R.; and Kesselman, C. In Copenhagen, Denmark, March 2020. [pdf](http://isrd.isi.edu/downloads/Chaise_EDBT2020.pdf)
 * Model-Adaptive Interface Generation for Data-Driven Discovery (in submission). Tangmunarunkit, H.; Shafaeibejestan, A.; Chudy, J.; Czajkowski, K.; Schuler, R.; and Kesselman, C. In Sophia Antipolis, France, June 2020. [pdf](http://isrd.isi.edu/downloads/Model_Adaptive__EICS.pdf)
-* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](http://isrd.isi.edu/downloads/ssdbm-2018.pdf)
 * Experiences with DERIVA: An Asset Management Platform for Accelerating eScience. Bugacov, A; Czajkowski, K; Kesselman, C; Kumar, A; Schuler, R.; and Tangmunarunkit, H. In Proceedings of the 13th IEEE International Conference on eScience, Auckland, NZ, 2017. [pdf](http://isrd.isi.edu/downloads/deriva-experiences.pdf)
+* ERMrest: A web service for collaborative data management. Czajkowski, K; Kesselman, C; Schuler, R.; and Tangmunarunkit, H. In Proceedings of SSDBM 2018. [pdf](http://isrd.isi.edu/downloads/ssdbm-2018.pdf)
 
 You can find the complete list of our publications [on ISRD website](http://isrd.isi.edu/publications/).
 
