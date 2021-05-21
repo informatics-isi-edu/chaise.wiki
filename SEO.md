@@ -33,7 +33,9 @@ or, actually, if we're already doing 301s, that will take care of it too.
 
 ### Making Datasets Discoverable
 
-Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
+Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. It is a search engine over metadata. 
+
+The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
 
 
 ### Links to refer
