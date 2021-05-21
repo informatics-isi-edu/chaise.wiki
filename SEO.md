@@ -44,3 +44,23 @@ The following links talk about how to expose datasets and required structure tha
 - Examples to make it discoverable : https://developers.google.com/search/docs/data-types/dataset
 - DataCite : How do i expose my dataset to google dataset search : https://support.datacite.org/docs/how-do-i-expose-my-datasets-to-google-dataset-search
 - Informative webinar on Google Dataset - https://blog.datacite.org/google-dataset-search-webinar/
+
+### Findings of Google Dataset investigation - 
+
+•	Benefit of incorporating JSON-LD ourselves is that its more legible and anybody can read and crawl the metadata as it is embedded in HTML, we can easily see metadata generated for the page using the dev tools and no calls to external services like DataCite is needed (no external dependency) Example -
+https://www.statista.com/statistics/819288/worldwide-chocolate-consumption-by-country/
+ 
+![image](https://user-images.githubusercontent.com/78573171/119191295-48a7ff80-ba33-11eb-8305-a04f32391327.png)
+
+
+•	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
+
+
+•	The way to test used to be the structured data testing tool but it’s now on the way to deprecation (so not recommended) - https://search.google.com/structured-data/testing-tool/u/0/?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset
+
+The new alternative is the rich results tool. – 
+https://developers.google.com/search/docs/guides/prototype
+https://search.google.com/test/rich-results
+
+Example result - https://search.google.com/test/rich-results?id=e2vghHBltBW3iGCZjYsqXw
+
