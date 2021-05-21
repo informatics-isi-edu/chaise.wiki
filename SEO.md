@@ -41,3 +41,4 @@ Google Dataset Search relies on exposed crawlable structured data via schema.org
 - Google Dataset - Data in tabular format directly shown in Google search results : https://blog.google/outreach-initiatives/google-news-initiative/making-it-easier-discover-data-search/
 - Examples to make it discoverable : https://developers.google.com/search/docs/data-types/dataset
 - DataCite : How do i expose my dataset to google dataset search : https://support.datacite.org/docs/how-do-i-expose-my-datasets-to-google-dataset-search
+- Informative webinar on Google Dataset - https://blog.datacite.org/google-dataset-search-webinar/
