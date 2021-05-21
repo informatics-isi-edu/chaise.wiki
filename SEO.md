@@ -68,6 +68,12 @@ Report - https://analyticsindiamag.com/google-dataset-search-analysis-report/
 Paper - https://research.google/pubs/pub49385/
 
 
+• **Which properties to include in the metadata?**
+
+Required properties - name, description https://developers.google.com/search/docs/data-types/dataset#dataset
+
+Stats of which popular properties are generally included in the metadata (from Google’s paper above)
+![image](https://user-images.githubusercontent.com/78573171/119207167-37bab680-ba52-11eb-8a5d-04fe0f56d56d.png)
 
 
 •	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
