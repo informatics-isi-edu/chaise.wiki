@@ -33,7 +33,11 @@ or, actually, if we're already doing 301s, that will take care of it too.
 
 ### Making Datasets Discoverable
 
-Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. It is a search engine over metadata. 
+**What work on Google Dataset Search?**
+
+Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. It is a search engine over metadata. Working on making our pages crawlable by Google Dataset will not necessarily improve results in Google Search as they are not entirely related. Its mostly intended to simplify the research process for users. Results can be filtered based on the type of dataset required, such as tables, images or text, or on whether the dataset is free to use. 
+
+https://www.mikegingerich.com/blog/how-google-dataset-search-can-benefit-your-marketing-plan/
 
 The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
 
@@ -53,15 +57,9 @@ https://www.statista.com/statistics/819288/worldwide-chocolate-consumption-by-co
 ![image](https://user-images.githubusercontent.com/78573171/119191295-48a7ff80-ba33-11eb-8305-a04f32391327.png)
 
 
-•	The alternative way suggested here is to use **Datacite** - https://github.com/informatics-isi-edu/chaise/issues/1801 We would not be able to see the JSON-LD from our pages itself like above in that case.
+•	The alternative way suggested here is to use **Datacite** - https://github.com/informatics-isi-edu/chaise/issues/1801 
 
-One of the benefits would be that we would have DOIs for the datasets. As per the report in the link below – “DOIs allow for easy citation, which in turn help in improved availability. However, Google pointed out that only about 11% of the datasets in the corpus have DOIs. Of these, about 2.3M datasets come from two sites mainly-datacite.org and figshare.com.
-
-
-Digital Object Identifiers or **DOIs**, as discussed above, are critical for long-term tracking and useability. Not only do these identifiers allow for much easier citation of datasets and version tracking, but they are also dereferenceable: if a dataset moves, the identifier can point to a different location.”
-
-
-Also as per the report below, portals like Kaggle and Figshare show up in results more often – “Pick popular portals to publish than personal ones if the publisher is not consistent. For instance, sites like Kaggle will show up in results more than a one time published portal. The report stated that data repositories, such as Figshare, Zenodo, DataDryad, Kaggle Datasets and many others, are an excellent way to ensure dataset persistence. Many of these repositories have agreements with libraries to preserve data in perpetuity.” 
+As per the report below, portals like Kaggle and Figshare show up in results more often – “Pick popular portals to publish than personal ones if the publisher is not consistent. For instance, sites like Kaggle will show up in results more than a one time published portal. The report stated that data repositories, such as Figshare, Zenodo, DataDryad, Kaggle Datasets and many others, are an excellent way to ensure dataset persistence. Many of these repositories have agreements with libraries to preserve data in perpetuity.” 
 
 Report - https://analyticsindiamag.com/google-dataset-search-analysis-report/
 
