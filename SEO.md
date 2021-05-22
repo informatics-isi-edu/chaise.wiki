@@ -33,9 +33,9 @@ or, actually, if we're already doing 301s, that will take care of it too.
 
 ### Making Datasets Discoverable
 
-**What work on Google Dataset Search?**
+**Why work on Google Dataset Search?**
 
-Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. It is a search engine over metadata. Working on making our pages crawlable by Google Dataset will not necessarily improve results in Google Search as they are not entirely related. Its mostly intended to simplify the research process for users. Results can be filtered based on the type of dataset required, such as tables, images or text, or on whether the dataset is free to use. 
+Google Dataset Search relies on exposed crawlable structured data via schema.org markup, using the schema.org `dataset` class. It is a search engine over metadata. Working on making our pages crawlable by Google Dataset will not necessarily improve results in Google Search as they are not entirely related. It's mostly intended to simplify the research process for users. Results can be filtered based on the type of dataset required, such as tables, images or text, or on whether the dataset is free to use. 
 
 https://www.mikegingerich.com/blog/how-google-dataset-search-can-benefit-your-marketing-plan/
 
@@ -49,6 +49,12 @@ The following links talk about how to expose datasets and required structure tha
 - DataCite : How do i expose my dataset to google dataset search : https://support.datacite.org/docs/how-do-i-expose-my-datasets-to-google-dataset-search
 - Informative webinar on Google Dataset - https://blog.datacite.org/google-dataset-search-webinar/
 
+### Current visibility - 
+Our pages that are already registered with Datacite and show up in DataCite Search example - https://search.datacite.org/works?query=Prostate+epithelial-specific+expression+of+activated+PI3K ALSO show up in Google Dataset search - https://datasetsearch.research.google.com/search?query=Prostate%20epithelial-specific%20expression%20of%20activated%20PI3K&docid=L2cvMTFqOWJfdGNzNg%3D%3D
+
+It shows up under the name and banner of DataCite, though the DOI link routes to GUDMAP.
+
+
 ### Findings of Google Dataset investigation - 
 
 •	Benefit of incorporating JSON-LD ourselves is that its more legible and anybody can read and crawl the metadata as it is embedded in HTML, we can easily see metadata generated for the page using the dev tools and no calls to external services like DataCite is needed (no external dependency) Example -
@@ -56,6 +62,7 @@ https://www.statista.com/statistics/819288/worldwide-chocolate-consumption-by-co
  
 ![image](https://user-images.githubusercontent.com/78573171/119191295-48a7ff80-ba33-11eb-8305-a04f32391327.png)
 
+Our pages would show up in the result as opposed to Datacite showing up in the result as would be the case here - 
 
 •	The alternative way suggested here is to use **Datacite** - https://github.com/informatics-isi-edu/chaise/issues/1801 
 
@@ -73,6 +80,7 @@ Required properties - name, description https://developers.google.com/search/doc
 Stats of which popular properties are generally included in the metadata (from Google’s paper above)
 ![image](https://user-images.githubusercontent.com/78573171/119207167-37bab680-ba52-11eb-8a5d-04fe0f56d56d.png)
 
+List and detailed description of all properties - https://schema.org/Dataset
 
 •	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
 
