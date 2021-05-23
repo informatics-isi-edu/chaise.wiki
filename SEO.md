@@ -84,6 +84,7 @@ List and detailed description of all properties - https://schema.org/Dataset
 
 •	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
 
+https://developers.google.com/search/docs/advanced/sitemaps/overview
 
 
 •	The way to test used to be the structured data testing tool but it’s now on the way to deprecation (so not recommended) - https://search.google.com/structured-data/testing-tool/u/0/?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset
