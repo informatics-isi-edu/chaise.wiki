@@ -74,8 +74,7 @@ Report - https://analyticsindiamag.com/google-dataset-search-analysis-report/
 
 Paper - https://research.google/pubs/pub49385/
 
-
-• **Which properties to include in the metadata?**
+# Which properties to include in the metadata?
 
 Required properties - name, description https://developers.google.com/search/docs/data-types/dataset#dataset
 
@@ -88,8 +87,9 @@ List and detailed description of all properties - https://schema.org/Dataset
 
 https://developers.google.com/search/docs/advanced/sitemaps/overview
 
+# How to test?
 
-•	The way to test used to be the structured data testing tool but it’s now on the way to deprecation (so not recommended) - https://search.google.com/structured-data/testing-tool/u/0/?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset
+The way to test used to be the structured data testing tool but it’s now on the way to deprecation (so not recommended) - https://search.google.com/structured-data/testing-tool/u/0/?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset
 
 The new alternative is the rich results tool. – 
 https://developers.google.com/search/docs/guides/prototype
