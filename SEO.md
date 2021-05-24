@@ -54,6 +54,7 @@ Our pages that are already registered with Datacite and show up in DataCite Sear
 
 It shows up under the name and banner of DataCite, though the DOI link routes to GUDMAP.
 
+Google's rich results test shows the valid dataset from Datacite and highlights missing fields - https://search.google.com/test/rich-results?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset&id=u5nHSzxhLFCnjuJsGuHV5w
 
 ### Findings of Google Dataset investigation - 
 
