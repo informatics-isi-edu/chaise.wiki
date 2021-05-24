@@ -48,6 +48,7 @@ The following links talk about how to expose datasets and required structure tha
 - Examples to make it discoverable : https://developers.google.com/search/docs/data-types/dataset
 - DataCite : How do i expose my dataset to google dataset search : https://support.datacite.org/docs/how-do-i-expose-my-datasets-to-google-dataset-search
 - Informative webinar on Google Dataset - https://blog.datacite.org/google-dataset-search-webinar/
+- Steps to follow - https://developers.google.com/search/docs/data-types/dataset#add-structured-data
 
 ### Current visibility - 
 Our pages that are already registered with Datacite and show up in DataCite Search example - https://search.datacite.org/works?query=Prostate+epithelial-specific+expression+of+activated+PI3K ALSO show up in Google Dataset search - https://datasetsearch.research.google.com/search?query=Prostate%20epithelial-specific%20expression%20of%20activated%20PI3K&docid=L2cvMTFqOWJfdGNzNg%3D%3D
