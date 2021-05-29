@@ -39,6 +39,8 @@ Google Dataset Search relies on exposed crawlable structured data via schema.org
 
 https://www.mikegingerich.com/blog/how-google-dataset-search-can-benefit-your-marketing-plan/
 
+Unfortunately, the usage stats of Google Dataset are not available so we don't know who and how many people actually use it everyday.
+
 The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
 
 
