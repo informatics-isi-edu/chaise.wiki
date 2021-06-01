@@ -88,7 +88,7 @@ List and detailed description of all properties - https://schema.org/Dataset
 Sample structure -
 
 
-```json
+```javascript
 <script type="application/ld+json">
 {
   "@context": "http://schema.org",
@@ -96,11 +96,11 @@ Sample structure -
   "name": "#A descriptive name of a dataset",
   "description": "#A short summary describing a dataset",
   "spatialCoverage": "#Only include this property if the dataset has a spatial dimension. \
-   For example, a single point where all the measurements were collected, or the coordinates of a bounding box for an area. \
-  It should be Text or Place",
+                      For example, a single point where all the measurements were collected, or the coordinates of a bounding box for an area. \
+                      It should be Text or Place",
   "temporalCoverage": "#The data in the dataset covers a specific time interval e.g. 1950-01-01/2013-12-18 or 2008",
   "identifier": "#Use the identifier property to attach any relevant Digital Object identifiers (DOIs) or Compact Identifiers. \
-  If the dataset has more than one identifier, repeat the identifier property or use an array. ",
+                 If the dataset has more than one identifier, repeat the identifier property or use an array. ",
   "license": "#A license under which the dataset is distributed",
   "isAccessibleForFree": "#Boolean to indicate whether the dataset is accessible for free",
   "sourceOrganization": "#The Organization on whose behalf the creator was working",
@@ -122,8 +122,8 @@ Sample structure -
   "includedInDataCatalog": {
     "@type": "DataCatalog",
     "name": "#Datasets are often published in repositories that contain many other datasets. \
-    The same dataset can be included in more than one such repository. \
-    You can refer to a data catalog that this dataset belongs to by referencing it directly - https://schema.org/DataCatalog"
+             The same dataset can be included in more than one such repository. \
+             You can refer to a data catalog that this dataset belongs to by referencing it directly - https://schema.org/DataCatalog"
   },
   "distribution": {
     "@type": "DataDownload",
