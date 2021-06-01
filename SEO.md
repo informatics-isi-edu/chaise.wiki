@@ -94,7 +94,9 @@ Sample structure -
   "@context": "http://schema.org",
   "@type": "Dataset",
   "name": "#A descriptive name of a dataset",
-  "description": "#A short summary describing a dataset",
+  "description": "#A short summary describing a dataset\
+                  MANDATORY ATTRIBUTES END HERE, REST ARE GOOD TO HAVE",
+
   "spatialCoverage": "#Only include this property if the dataset has a spatial dimension. \
                       For example, a single point where all the measurements were collected, or the coordinates of a bounding box for an area. \
                       It should be Text or Place",
