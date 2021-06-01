@@ -85,6 +85,59 @@ Stats of which popular properties are generally included in the metadata (from G
 
 List and detailed description of all properties - https://schema.org/Dataset
 
+Sample structure -
+
+
+```json
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Dataset",
+  "name": "#A descriptive name of a dataset",
+  "description": "#A short summary describing a dataset",
+  "spatialCoverage": "#Only include this property if the dataset has a spatial dimension. \
+   For example, a single point where all the measurements were collected, or the coordinates of a bounding box for an area. \
+  It should be Text or Place",
+  "temporalCoverage": "#The data in the dataset covers a specific time interval e.g. 1950-01-01/2013-12-18 or 2008",
+  "identifier": "#Use the identifier property to attach any relevant Digital Object identifiers (DOIs) or Compact Identifiers. \
+  If the dataset has more than one identifier, repeat the identifier property or use an array. ",
+  "license": "#A license under which the dataset is distributed",
+  "isAccessibleForFree": "#Boolean to indicate whether the dataset is accessible for free",
+  "sourceOrganization": "#The Organization on whose behalf the creator was working",
+  "dateCreated": "#The date on which the CreativeWork was created or the item was added to a DataFeed",
+  "datePublished": "#Date of first broadcast/publication",
+  "dateModified": "#Date of last update",
+  "provider": "#Publisher of data",
+  "creator": {
+    "@type": "Person",
+    "sameAs": "#To uniquely identify individuals, use ORCID ID as the value",
+    "givenName": "#First name",
+    "familyName": "#Last name",
+    "name": "#Name"
+  },
+  "keywords": "#Keywords summarizing the dataset",
+  "url": "#Location of a page describing the dataset",
+  "sameAs": "The URL of a reference web page that unambiguously indicates the dataset's identity",
+  "variableMeasured": "#The variable that this dataset measures. For example, temperature or pressure",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "#Datasets are often published in repositories that contain many other datasets. \
+    The same dataset can be included in more than one such repository. \
+    You can refer to a data catalog that this dataset belongs to by referencing it directly - https://schema.org/DataCatalog"
+  },
+  "distribution": {
+    "@type": "DataDownload",
+    "contentUrl": "#The link for the download"
+  },
+}
+</script>
+```
+
+
+Example - https://developers.google.com/search/docs/data-types/dataset#example
+
+***
+
 •	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
 
 https://developers.google.com/search/docs/advanced/sitemaps/overview
