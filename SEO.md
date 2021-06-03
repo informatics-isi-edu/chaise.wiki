@@ -111,15 +111,15 @@ Sample structure -
   "datePublished": "#Date of first broadcast/publication",
   "dateModified": "#Date of last update",
 
-  "publisher": : {
+  "publisher": {
      "@type":"Organization",
      "name":"#Name of publisher"
   },
-  "provider": : {
+  "provider": {
      "@type":"Organization",
      "name":"#Name of provider"
   },
-  "funder": : {
+  "funder": {
      "@type":"Organization",
      "name":"#Name of funder"
   },
