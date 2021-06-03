@@ -110,11 +110,20 @@ Sample structure -
   "dateCreated": "#The date on which the CreativeWork was created or the item was added to a DataFeed",
   "datePublished": "#Date of first broadcast/publication",
   "dateModified": "#Date of last update",
-  "provider": "#Publisher of data",
+
   "publisher": : {
      "@type":"Organization",
      "name":"#Name of publisher"
   },
+  "provider": : {
+     "@type":"Organization",
+     "name":"#Name of provider"
+  },
+  "funder": : {
+     "@type":"Organization",
+     "name":"#Name of funder"
+  },
+
   "creator": {
     "@type": "Person",
     "sameAs": "#To uniquely identify individuals, use ORCID ID as the value",
