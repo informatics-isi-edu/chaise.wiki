@@ -110,6 +110,10 @@ Sample structure -
   "datePublished": "#Date of first broadcast/publication",
   "dateModified": "#Date of last update",
   "provider": "#Publisher of data",
+  "publisher": : {
+     "@type":"Organization",
+     "name":"#Name of publisher"
+  },
   "creator": {
     "@type": "Person",
     "sameAs": "#To uniquely identify individuals, use ORCID ID as the value",
