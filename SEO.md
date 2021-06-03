@@ -193,7 +193,7 @@ Below is the json-ld with the potential variable to map from and the value menti
   "isAccessibleForFree": true,
   "includedInDataCatalog": {
     "@type": "DataCatalog",
-    "name": "{{{window.location.hostname}}} - www.rebuildingakidney.org"
+    "url": "{{{window.location.hostname}}} - www.rebuildingakidney.org"
   }
 }
 </script>
