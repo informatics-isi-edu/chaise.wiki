@@ -172,7 +172,7 @@ Below is the json-ld with the potential variable to map from and the value menti
   "description": "{{{Description}}} - A collection of histological sections of the developing human (CS13-week 23) and mouse (E11.5-P2) kidney. ",
   "keywords": "#Important attribute should have value like here https://api.datacite.org/dois/application/ld+json/10.25548/s5re-nvce, value and source pending",
   "url": "{{{window.location}}} - https://www.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C",
-  "datePublished": "{{{Release_Date}}} - 2017-09-07 15:01:21",
+  "datePublished": "{{{Release_Date/RCT}}} - 2017-09-07 15:01:21",
   "dateModified": "{{{RMT}}} - 2017-12-07 15:29:22",
   "variablesMeasured":"??",
 
