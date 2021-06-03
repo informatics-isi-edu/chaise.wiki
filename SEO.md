@@ -93,6 +93,7 @@ Sample structure -
 {
   "@context": "http://schema.org",
   "@type": "Dataset",
+  "@id": "#DOI link",
   "name": "#A descriptive name of a dataset",
   "description": "#A short summary describing a dataset\
                   MANDATORY ATTRIBUTES END HERE, REST ARE GOOD TO HAVE",
