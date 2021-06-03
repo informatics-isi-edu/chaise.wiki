@@ -152,6 +152,53 @@ Sample structure -
 
 Example - https://developers.google.com/search/docs/data-types/dataset#example
 
+# Sample json-ld
+
+URL - https://www.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C
+
+Datacite generated json-ld - https://api.datacite.org/dois/application/ld+json/10.25548/s5re-nvce
+
+Google Dataset search result - https://datasetsearch.research.google.com/search?query=Histology%20of%20Human%20and%20Mouse%20embryonic%20and%20fetal%20kidney&docid=L2cvMTFqOWI3bDIwNQ%3D%3D
+
+Below is the json-ld with the potential variable to map from and the value mentioned
+
+```javascript
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Dataset",
+  "@id": "{{{Persistent_ID}}} - https://doi.org/10.25548/s5re-nvce",
+  "name": "{{{Title}}} - Histology of Human and Mouse embryonic and fetal kidney",
+  "description": "{{{Description}}} - A collection of histological sections of the developing human (CS13-week 23) and mouse (E11.5-P2) kidney. ",
+  "keywords": "#Important attribute should have value like here https://api.datacite.org/dois/application/ld+json/10.25548/s5re-nvce, value and source pending",
+  "url": "{{{window.location}}} - https://www.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C",
+  "datePublished": "{{{Release_Date}}} - 2017-09-07 15:01:21",
+  "dateModified": "{{{RMT}}} - 2017-12-07 15:29:22",
+  "variablesMeasured":"??",
+
+  "publisher": {
+    "@type":"Organization",
+    "name":"{{{keyValues.Consortium}}} - GUDMAP"
+  },
+  "provider": {
+    "@type":"Organization",
+    "name":"{{{keyValues.$fkey_Common_Collection_Data_Provider_fkey.values.Name}}} - University of Southern California"
+  },
+  "creator":{
+    "@type":"Person",
+    "name":"{{{keyValues.$fkey_Common_Collection_Principal_Investigator_fkey.values.Full_Name}}} - Andrew McMahon"
+  },
+
+  "license": "??",
+  "isAccessibleForFree": true,
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "{{{window.location.hostname}}} - www.rebuildingakidney.org"
+  }
+}
+</script>
+```
+
 ***
 
 •	Another way suggested by a Google representative to inform search engines about our pages is using https://www.sitemaps.org to list all our datasets. It’s not a mandatory requirement but allows crawlers to find our datasets more easily.
