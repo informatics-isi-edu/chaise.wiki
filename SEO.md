@@ -152,6 +152,12 @@ Sample structure -
 
 Example - https://developers.google.com/search/docs/data-types/dataset#example
 
+# Json-ld
+
+https://www.w3.org/ns/json-ld
+
+Keywords are denoted with @ (example - @id, @type etc) - https://www.w3.org/TR/json-ld11/#syntax-tokens-and-keywords
+
 # Sample json-ld
 
 URL - https://www.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C
