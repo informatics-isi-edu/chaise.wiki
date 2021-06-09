@@ -221,3 +221,8 @@ https://search.google.com/test/rich-results
 
 Example result - https://search.google.com/test/rich-results?id=e2vghHBltBW3iGCZjYsqXw
 
+# Questions
+
+* Should the url attribute have the DOI(like https://doi.org/10.25548/S5RE-NVCE) OR window.location(current URL like https://dev.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C) OR resolver URL(like https://dev.rebuildingakidney.org/id/Q-3K5C)
+
+* 
