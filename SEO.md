@@ -231,6 +231,10 @@ How to assess the validity of your markup, or the impact it’s having on site p
 
 Google Search Console is a platform that allows you to gain key organic search insights as well as a greater understanding of Google’s indexing process. On the surface, Search Console allows us to optimize the content of our website to increase website traffic, understand the device and location of our users as well as fixing navigation errors and crawling bugs.
 
+It can flag and tell us on a high level and on a low level, all the problems with the newly added metadata for dataset
+
+<img width="898" alt="Screen Shot 2021-06-11 at 12 24 49 PM" src="https://user-images.githubusercontent.com/78573171/121739282-3bb98180-cab0-11eb-86e5-881af8d76ecb.png">
+
 https://search.google.com/search-console/about
 
 https://declan-kay117.medium.com/google-search-console-guide-for-2019-198c8ddc0357
