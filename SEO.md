@@ -223,6 +223,9 @@ Example result - https://search.google.com/test/rich-results?id=e2vghHBltBW3iGCZ
 
 How to assess the validity of your markup, or the impact it’s having on site performance - https://www.schemaapp.com/schema-markup/know-schema-markup-working/
 
+<img width="898" alt="Screen Shot 2021-06-11 at 2 29 00 PM" src="https://user-images.githubusercontent.com/78573171/121750555-7546b880-cac1-11eb-80c7-f0f9939b8358.png">
+
+
 # Questions
 
 * Should the url attribute have the DOI(like https://doi.org/10.25548/S5RE-NVCE) OR window.location(current URL like https://dev.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C) OR resolver URL(like https://dev.rebuildingakidney.org/id/Q-3K5C)
@@ -231,7 +234,9 @@ How to assess the validity of your markup, or the impact it’s having on site p
 
 Google Search Console is a platform that allows you to gain key organic search insights as well as a greater understanding of Google’s indexing process. On the surface, Search Console allows us to optimize the content of our website to increase website traffic, understand the device and location of our users as well as fixing navigation errors and crawling bugs.
 
-It can flag and tell us on a high level and on a low level, all the problems with the newly added metadata for dataset
+It can flag and tell us on a high level and on a low level, all the problems with the newly added metadata for dataset.
+
+Once you’ve resolved any issues in your markup, you can click “Validate fix” to get Google to recrawl and revalidate.
 
 <img width="898" alt="Screen Shot 2021-06-11 at 12 24 49 PM" src="https://user-images.githubusercontent.com/78573171/121739282-3bb98180-cab0-11eb-86e5-881af8d76ecb.png">
 
