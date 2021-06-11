@@ -227,4 +227,12 @@ How to assess the validity of your markup, or the impact it’s having on site p
 
 * Should the url attribute have the DOI(like https://doi.org/10.25548/S5RE-NVCE) OR window.location(current URL like https://dev.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C) OR resolver URL(like https://dev.rebuildingakidney.org/id/Q-3K5C)
 
-* 
+# Google Search Console
+
+Google Search Console is a platform that allows you to gain key organic search insights as well as a greater understanding of Google’s indexing process. On the surface, Search Console allows us to optimize the content of our website to increase website traffic, understand the device and location of our users as well as fixing navigation errors and crawling bugs.
+
+https://search.google.com/search-console/about
+
+https://declan-kay117.medium.com/google-search-console-guide-for-2019-198c8ddc0357
+
+https://www.schemaapp.com/schema-markup/how-to-measure-the-impact-of-structured-data/
