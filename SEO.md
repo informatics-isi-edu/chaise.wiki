@@ -234,9 +234,33 @@ How to assess the validity of your markup, or the impact it’s having on site p
 
 Google Search Console is a platform that allows you to gain key organic search insights as well as a greater understanding of Google’s indexing process. On the surface, Search Console allows us to optimize the content of our website to increase website traffic, understand the device and location of our users as well as fixing navigation errors and crawling bugs.
 
-It can flag and tell us on a high level and on a low level, all the problems with the newly added metadata for dataset.
+It provides the last 16 months of data so we can see year over year growth as well.
 
-Once you’ve resolved any issues in your markup, you can click “Validate fix” to get Google to recrawl and revalidate.
+Search Console offers tools and reports for the following activities:
+
+    * Confirmation that Google can locate and crawl our website.
+
+    * Fixing indexing problems and re-indexing requests for new or updated content.
+
+    * Analyzing Google Search traffic data for your website: how frequently your site shows up in Google Search, as a result 
+      of which search queries is our site shown, how often searchers click through on your website for those queries, and 
+      much more.
+
+    * Receiving notifications when Google comes across indexing, spam, or other black hat concerns on our website.
+
+    * Showing the sites that link to our website.
+
+    * Troubleshooting AMP problems, mobile usability, and other Search features.
+
+    * It can flag and tell us on a high level and on a low level, all the problems with the newly added metadata for dataset. Once we've resolved any issues in the markup, you can click “Validate fix” to get Google to recrawl and revalidate.
+
+    * Google can issue a manual action against a site if one of their human reviewers established that the pages on the site are not compliant with Google’s webmaster quality guidelines. Most of the issues reported can result in lower ranking or omission from search results. If a site is affected by a manual action, Google will notify in the Manual Actions report and the Search Console message center.
+
+    * The mobile usability report lets us know about the problems the website users may face while accessing and using the website via mobile devices.
+
+    * If there are some pages on a website that is wanted to be kept private, you can use Google Search Console. It will notify Google about the links you don’t want to be indexed, the links you want to hide from search results, the links you want to conceal now but index them in the future and the URLs that include thin content.
+
+    * The Crawl stats report tells you how often Google crawls your site, and when they crawl it.
 
 <img width="898" alt="Screen Shot 2021-06-11 at 12 24 49 PM" src="https://user-images.githubusercontent.com/78573171/121739282-3bb98180-cab0-11eb-86e5-881af8d76ecb.png">
 
