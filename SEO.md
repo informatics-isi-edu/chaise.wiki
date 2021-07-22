@@ -269,3 +269,39 @@ https://search.google.com/search-console/about
 https://declan-kay117.medium.com/google-search-console-guide-for-2019-198c8ddc0357
 
 https://www.schemaapp.com/schema-markup/how-to-measure-the-impact-of-structured-data/
+
+# How to prevent site from getting indexed by search engines
+
+This could be used for preventing staging and dev sites from getting indexed and making sure any experiment does not translate into a lasting result. To see if your dev or test site is indexed by Google, do a search for site:dev.yoursite.com in Google Search.
+
+There are various ways to stop indexing as elaborated below:
+
+1. To block using a robots.txt file (Minimal approach)
+    You can edit and test your robots.txt using the robots.txt [Tester](https://support.google.com/webmasters/answer/6062598) tool.
+    The disadvantage of this approach is a possibility of accidentally going live on prod with this robots.txt file which blocks the entire site like [here](https://twitter.com/search?f=tweets&q=%23seohorrorstories%20robots.txt%20disallow&src=typd).
+    ```
+   User-agent: *   
+   Disallow: / 
+    ```
+
+2. Using `noindex` 
+
+    The issue with a tag like that though, is that you have to add it to each and every page.
+    Crawlers that obey robotstxt won't see a noindex directive on a page if said page is disallowed for crawling. I**f the page is blocked by a robots.txt file or the crawler can't access the page, the crawler will never see the noindex directive, and the page can still appear in search results, for example if other pages link to it.**
+
+    `<meta name="robots" content="noindex,nofollow">`
+
+3. [X-Robots-Tag](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#xrobotstag)
+
+    To make the process of adding the meta robots tag to every single page of your site a bit easier, the search engines came up with the X-Robots-Tag HTTP header. This allows you to specify an HTTP header called X-Robots-Tag and set the value as you would the meta robots tags value. The cool thing about this is that you can do it for an entire site. If your site is running on Apache, and mod_headers is enabled (it usually is), you could add the following single line to your .htaccess file:
+
+    `Header set X-Robots-Tag "noindex, nofollow"`
+
+    And this would have the effect that that entire site can be indexed. But would never be shown in the search results.
+
+4. HTTP authentication and/or IP restriction (Advised Approach)
+   
+   robots.txt and `noindex` instructions can always be ignored by crawlers, while HTTP authentication and/or IP restriction definitely keep them out. 
+   
+   Many blogs recommends that staging environments should be protected with an HTTP username and password (HTTP authentication), or the access should be limited to certain IP addresses. Not only will this keep Google from ever seeing the site – it’ll also keep real people (other than those you want, of course) from seeing it, too.
+    
