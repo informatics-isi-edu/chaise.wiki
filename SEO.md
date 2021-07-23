@@ -299,9 +299,9 @@ There are various ways to stop indexing as elaborated below:
 
     And this would have the effect that that entire site can be indexed. But would never be shown in the search results.
 
-4. HTTP authentication and/or IP restriction (Advised Approach)
+4. Adding HTTP authentication and/or IP restriction (Advised Approach)
    
-   robots.txt and `noindex` instructions can always be ignored by crawlers, while HTTP authentication and/or IP restriction definitely keep them out. 
+   robots.txt and `noindex` instructions can always be **ignored** by crawlers, while HTTP authentication and/or IP restriction definitely keep them out. 
    
    Many blogs recommends that staging environments should be protected with an HTTP username and password (HTTP authentication), or the access should be limited to certain IP addresses. Not only will this keep Google from ever seeing the site – it’ll also keep real people (other than those you want, of course) from seeing it, too.
     
