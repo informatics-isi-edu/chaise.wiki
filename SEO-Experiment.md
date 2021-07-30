@@ -6,24 +6,27 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 
 ### What is the significance of `dateModified` attribute in JSON-LD?
 
-In many cases, the date is picked and shown as it is in the search result like [here](https://datasetsearch.research.google.com/search?query=Water%20Quality&docid=L2cvMTFxcGdsbDMwMQ%3D%3D)
+* In many cases, the date is picked and shown as it is in the search result like [here](https://datasetsearch.research.google.com/search?query=Water%20Quality&docid=L2cvMTFxcGdsbDMwMQ%3D%3D) and in other cases, Google derives it on its own by parsing the page.
 
 <img width="1434" alt="image" src="https://user-images.githubusercontent.com/78573171/127573547-ee31c966-f9e1-4d23-9f5e-7126dc3486b6.png">
 
-More details on how the date is derived by Google is [here](https://searchengineland.com/google-explains-how-dates-within-search-results-snippets-work-313742). Best practices to get the correct modified date in the results:
-Best practices. Google then published six best practices you can follow to help Google with these issues.
+* More details on how the date is derived by Google is [here](https://searchengineland.com/google-explains-how-dates-within-search-results-snippets-work-313742). 
 
-(1) Show when a page has been updated
+* Google Dataset Search also has a filter on modified date to help users/researchers work with the most latest datasets, example [here](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFqOWMydGJzYw%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl)
 
-(2) Use the right time zone
+* Best practices to get the correct modified date in the results:
 
-(3) Be consistent in usage
+   (1) Show when a page has been updated
 
-(4) Don’t use future dates or dates related to what a page is about
+   (2) Use the right time zone
 
-(5) Follow Google’s structured data guidelines
+   (3) Be consistent in usage
 
-(6) Troubleshoot by minimizing other dates on the page
+   (4) Don’t use future dates or dates related to what a page is about
+
+   (5) Follow Google’s structured data guidelines
+
+   (6) Troubleshoot by minimizing other dates on the page
 
 ### What is the significance of [`isAccessibleForFree`](https://schema.org/isAccessibleForFree) ?
 
