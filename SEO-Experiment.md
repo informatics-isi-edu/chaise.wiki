@@ -10,9 +10,44 @@ In many cases, the date is picked and shown as it is in the search result like [
 
 <img width="1434" alt="image" src="https://user-images.githubusercontent.com/78573171/127573547-ee31c966-f9e1-4d23-9f5e-7126dc3486b6.png">
 
+More details on how the date is derived by Google is [here](https://searchengineland.com/google-explains-how-dates-within-search-results-snippets-work-313742). Best practices to get the correct modified date in the results:
+Best practices. Google then published six best practices you can follow to help Google with these issues.
+
+(1) Show when a page has been updated
+
+(2) Use the right time zone
+
+(3) Be consistent in usage
+
+(4) Don’t use future dates or dates related to what a page is about
+
+(5) Follow Google’s structured data guidelines
+
+(6) Troubleshoot by minimizing other dates on the page
+
+### What is the significance of [`isAccessibleForFree`](https://schema.org/isAccessibleForFree) ?
+
+Google has a filter called [free](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFuMzY4c3EyaA%3D%3D&filters=WyJbXCJpc19hY2Nlc3NpYmxlX2Zvcl9mcmVlXCIsW11dIl0%3D&property=aXNfYWNjZXNzaWJsZV9mb3JfZnJlZQ%3D%3D), it allows users/researchers to limit themselves to freely available data. The datasets with `isAccessibleForFree` set to true exclusively show up in the results.
+
+
 ### Can we have multiple values for the JSON-LD attributes?
 
-### 
+### How does Google Dataset Search work under the hood (in short)?
+
+![image](https://user-images.githubusercontent.com/78573171/127593314-87a3a7e8-9ac5-4e8e-a956-eeecbfefd22b.png)
+
+Relevant article is [here](https://ai.googleblog.com/2018/09/building-google-dataset-search-and.html)
+
+### Is Markdown or HTML supported in description?
+Yes, example is [this](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFqbl9mcjZ0eg%3D%3D)
+
+In case of HTML, it is safe to stick to limited tags like <a> and <p>
+
+## Pending items:
+
+1. The `name` attribute of JSON-LD has the table name hard-coded in it as of now, eventually it should come from templating by adding display name as a field there.
+
+
 
 
 
