@@ -6,6 +6,10 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 
 ### What is the significance of `dateModified` attribute in JSON-LD?
 
+* It is not a required attribute and many top ranking data repositories do not add it at all like [here](https://datasetsearch.research.google.com/search?query=protein%20in%20food&docid=L2cvMTFuZmJoZ3AxcA%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl)
+
+* In some cases, the page did not add any date modified in the JSON-LD like [here](https://datasetsearch.research.google.com/search?query=protein%20in%20food&docid=L2cvMTFwYzA5Nl93Mg%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl) but Google parsed the page and set it on its own.
+
 * In many cases, the date is picked and shown as it is in the search result like [here](https://datasetsearch.research.google.com/search?query=Water%20Quality&docid=L2cvMTFxcGdsbDMwMQ%3D%3D) and in other cases, Google derives it on its own by parsing the page.
 
 <img width="1434" alt="image" src="https://user-images.githubusercontent.com/78573171/127573547-ee31c966-f9e1-4d23-9f5e-7126dc3486b6.png">
@@ -14,7 +18,7 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 
 * Google Dataset Search also has a filter on modified date to help users/researchers work with the most latest datasets, example [here](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFqOWMydGJzYw%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl)
 
-* Best practices to get the correct modified date in the results:
+* [Best practices](https://developers.google.com/search/docs/advanced/appearance/publication-dates#guidelines) to get the correct modified date in the results:
 
    (1) Show when a page has been updated
 
@@ -26,7 +30,7 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 
    (5) Follow Google’s structured data guidelines
 
-   (6) Troubleshoot by minimizing other dates on the page
+   (6) Troubleshoot by minimizing other dates on the page as Google will pay attention to the modified date if its the only date/time on the page
 
 ### What is the significance of [`isAccessibleForFree`](https://schema.org/isAccessibleForFree) ?
 
