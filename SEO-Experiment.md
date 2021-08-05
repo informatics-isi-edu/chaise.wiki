@@ -6,6 +6,8 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 
 ### What is the significance of `dateModified` attribute in JSON-LD?
 
+* It does not influence the indexing process as mentioned [here](https://support.google.com/webmasters/thread/120079104/what-s-the-role-of-datemodified-in-structured-data-and-how-does-it-affect-the-indexing?hl=en) and it is safe to use RMT for our intents and purposes.
+
 * It is not a required attribute and many top ranking data repositories do not add it at all like [here](https://datasetsearch.research.google.com/search?query=protein%20in%20food&docid=L2cvMTFuZmJoZ3AxcA%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl)
 
 * In some cases, the page did not add any date modified in the JSON-LD like [here](https://datasetsearch.research.google.com/search?query=protein%20in%20food&docid=L2cvMTFwYzA5Nl93Mg%3D%3D&filters=bm9uZQ%3D%3D&property=dXBkYXRlZF9kYXRl) but Google parsed the page and set it on its own.
