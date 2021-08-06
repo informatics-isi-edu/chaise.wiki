@@ -39,7 +39,16 @@ Sample case is [here](https://datasetsearch.research.google.com/search?query=Wat
 Google has a filter called [free](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFuMzY4c3EyaA%3D%3D&filters=WyJbXCJpc19hY2Nlc3NpYmxlX2Zvcl9mcmVlXCIsW11dIl0%3D&property=aXNfYWNjZXNzaWJsZV9mb3JfZnJlZQ%3D%3D), it allows users/researchers to limit themselves to freely available data. The datasets with `isAccessibleForFree` set to true exclusively show up in the results.
 
 
-### Can we have multiple values for the JSON-LD attributes?
+### Can we have multiple values for the schema.org attributes?
+
+Yes, we can supply multiple values for all of the attributes. 
+
+### How can we check the validness of a generated JSON-LD?
+
+There are various tools available to check this -
+1. [Google Rich Results test](https://search.google.com/test/rich-results)
+2. [Google Structured Data testing](https://search.google.com/structured-data/testing-tool) - marked as deprecated and replaced by 1)
+3. [Schema.org validator](https://validator.schema.org/) - Only validates from a schema.org perspective, not taking Google's rules into consideration
 
 ### How does Google Dataset Search work under the hood (in short)?
 
@@ -50,11 +59,12 @@ Relevant article is [here](https://ai.googleblog.com/2018/09/building-google-dat
 ### Is Markdown or HTML supported in description?
 Yes, example is [this](https://datasetsearch.research.google.com/search?query=cyclone&docid=L2cvMTFqbl9mcjZ0eg%3D%3D)
 
-In case of HTML, it is safe to stick to limited tags like <a> and <p>
+In case of HTML, it is safe to stick to limited tags like anchor and paragraph
 
 ## Pending items:
 
 1. The `name` attribute of JSON-LD has the table name hard-coded in it as of now, eventually it should come from templating by adding display name as a field there.
+2. The `provider` attribute should get its value from PI after support for wait-for is added.
 
 
 
