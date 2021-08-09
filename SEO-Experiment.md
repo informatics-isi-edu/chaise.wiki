@@ -41,7 +41,8 @@ Google has a filter called [free](https://datasetsearch.research.google.com/sear
 
 ### Can we have multiple values for the schema.org attributes?
 
-Yes, we can supply multiple values for all of the attributes. 
+Yes, we can supply multiple values for all of the attributes. There are only one way for this -
+Supply array of values instead of a single value. For example, for `keywords` you can add it as here https://search.google.com/test/rich-results?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset&id=e_Dxqr5DfkbJnzeL6Da26Q
 
 ### How can we check the validness of a generated JSON-LD?
 
@@ -64,7 +65,7 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
 ## Pending items:
 
 1. The `name` attribute of JSON-LD has the table name hard-coded in it as of now, eventually it should come from templating by adding display name as a field there.
-2. The `provider` attribute should get its value from PI after support for wait-for is added.
+2. The `publisher` attribute should get its value from PI after support for wait-for is added.
 
 
 
