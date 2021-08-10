@@ -66,6 +66,15 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
 
 1. The `name` attribute of JSON-LD has the table name hard-coded in it as of now, eventually it should come from templating by adding display name as a field there.
 2. The `publisher` attribute should get its value from PI after support for wait-for is added.
+3. `keywords` attribute inside Protocol
+                "keywords": [
+                    "Protocol",
+                    "kidney",
+                    "genitourinary",
+                    "{{{Title}}}",
+                    "{{{Keywords}}}", // eventually replace with psuedo-column from Protocol.Keyword
+                    "{{{Subjects}}}"  // eventually replace with Protocol.Subject
+                ],
 
 
 
