@@ -1,16 +1,24 @@
-### Todos
+## Table of Contents
+
+- [Todos (old)](#todos-old)
+- [Canonical Tags](#canonical-tags)
+    - [References](#references)
+- [Making Datasets Discoverable](#making-datasets-discoverable)
+- [Current visibility of datasets](#current-visibility-of-datasets)
+- [Which properties to include in the metadata?](#which-properties-to-include-in-the-metadata)
+- [Json-ld](#json-ld)
+- [Testing of added structured data](#testing-of-added-structured-data)
+- [Google Search Console](#google-search-console)
+- [How to prevent site from getting indexed by search engines?](#how-to-prevent-site-from-getting-indexed-by-search-engines)
+- [Important links](#important-links)
+
+# Todos (old)
 - Add canonical tags
 - Check google dataset
 - Make the site mobile friendly when possible: https://support.google.com/webmasters/answer/9063469#touch_elements_too_close
 - Check the list of javascript guidelines [here](https://developers.google.com/search/docs/guides/fix-search-javascript) (are we doing "shadow DOM" and "light DOM"?) - Laura
 
-### Structured Data
-This supports Google Dataset Search but may also help Google understand our pages in general; from https://developers.google.com/search/docs/guides/intro-structured-data:
-> Google uses structured data that it finds on the web to understand the content of the page, as well as to gather information about the web and the world in general.
-
-I've (Laura) created a [github issue](https://github.com/informatics-isi-edu/chaise/issues/1801) about adding an annotation to add structured data to our record pages; there are some open questions, so I'd appreciate people reading and commenting on it. This will also enable Google Dataset Search for those pages.
-
-#### Canonical Tags
+# Canonical Tags
 This is what Google says about when to use canonical URLs:
 - To specify which URL that you want people to see in search results. You might prefer people reach your green dresses product page via https://www.example.com/dresses/green/greendress.html rather than https://example.com/dresses/cocktail?gclid=ABCD.
 - To consolidate link signals for similar or duplicate pages. It helps search engines to be able to consolidate the information they have for the individual URLs (such as links to them) into a single, preferred URL. This means that links from other sites to http://example.com/dresses/cocktail?gclid=ABCD get consolidated with links to https://www.example.com/dresses/green/greendress.html.
@@ -31,7 +39,15 @@ or, actually, if we're already doing 301s, that will take care of it too.
 - "Make suer Google can index Javascript": https://developers.google.com/search/docs/guides/fix-search-javascript
 - https://developers.google.com/search/docs/guides/dynamic-rendering
 
-### Making Datasets Discoverable
+
+
+# Making Datasets Discoverable
+
+**Structured Data**
+This supports Google Dataset Search but may also help Google understand our pages in general; from https://developers.google.com/search/docs/guides/intro-structured-data:
+> Google uses structured data that it finds on the web to understand the content of the page, as well as to gather information about the web and the world in general.
+
+I've (Laura) created a [github issue](https://github.com/informatics-isi-edu/chaise/issues/1801) about adding an annotation to add structured data to our record pages; there are some open questions, so I'd appreciate people reading and commenting on it. This will also enable Google Dataset Search for those pages.
 
 **Why work on Google Dataset Search?**
 
@@ -44,7 +60,7 @@ Unfortunately, the usage stats of Google Dataset are not available so we don't k
 The following links talk about how to expose datasets and required structure that the web crawler requires the webpages/datasets to be described as :
 
 
-### Links to refer
+**Links to refer**
 - Google Dataset - Making it easier to discover : https://www.blog.google/products/search/making-it-easier-discover-datasets/
 - Google Dataset - Data in tabular format directly shown in Google search results : https://blog.google/outreach-initiatives/google-news-initiative/making-it-easier-discover-data-search/
 - Examples to make it discoverable : https://developers.google.com/search/docs/data-types/dataset
@@ -52,23 +68,22 @@ The following links talk about how to expose datasets and required structure tha
 - Informative webinar on Google Dataset - https://blog.datacite.org/google-dataset-search-webinar/
 - Steps to follow - https://developers.google.com/search/docs/data-types/dataset#add-structured-data
 
-### Current visibility - 
-Our pages that are already registered with Datacite and show up in DataCite Search example - https://search.datacite.org/works?query=Prostate+epithelial-specific+expression+of+activated+PI3K ALSO show up in Google Dataset search - https://datasetsearch.research.google.com/search?query=Prostate%20epithelial-specific%20expression%20of%20activated%20PI3K&docid=L2cvMTFqOWJfdGNzNg%3D%3D
+# Current visibility of datasets 
+* Our pages that are already registered with Datacite and show up in DataCite Search example - https://search.datacite.org/works?query=Prostate+epithelial-specific+expression+of+activated+PI3K ALSO show up in Google Dataset search - https://datasetsearch.research.google.com/search?query=Prostate%20epithelial-specific%20expression%20of%20activated%20PI3K&docid=L2cvMTFqOWJfdGNzNg%3D%3D
 
 It shows up under the name and banner of DataCite, though the DOI link routes to GUDMAP.
 
-Google's rich results test shows the valid dataset from Datacite and highlights missing fields - https://search.google.com/test/rich-results?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset&id=u5nHSzxhLFCnjuJsGuHV5w
+* Google's rich results test shows the valid dataset from Datacite and highlights missing fields - https://search.google.com/test/rich-results?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset&id=u5nHSzxhLFCnjuJsGuHV5w
 
-### Findings of Google Dataset investigation - 
 
-•	Benefit of incorporating JSON-LD ourselves is that its more legible and anybody can read and crawl the metadata as it is embedded in HTML, we can easily see metadata generated for the page using the dev tools and no calls to external services like DataCite is needed (no external dependency) Example -
+* Benefit of incorporating JSON-LD ourselves is that its more legible and anybody can read and crawl the metadata as it is embedded in HTML, we can easily see metadata generated for the page using the dev tools and no calls to external services like DataCite is needed (no external dependency) Example -
 https://www.statista.com/statistics/819288/worldwide-chocolate-consumption-by-country/
  
 ![image](https://user-images.githubusercontent.com/78573171/119191295-48a7ff80-ba33-11eb-8305-a04f32391327.png)
 
 Our pages would show up in the result as opposed to Datacite showing up in the result as would be the case here - 
 
-•	The alternative way suggested here is to use **Datacite** - https://github.com/informatics-isi-edu/chaise/issues/1801 
+* The alternative way suggested here is to use **Datacite** - https://github.com/informatics-isi-edu/chaise/issues/1801 
 
 As per the report below, portals like Kaggle and Figshare show up in results more often – “Pick popular portals to publish than personal ones if the publisher is not consistent. For instance, sites like Kaggle will show up in results more than a one time published portal. The report stated that data repositories, such as Figshare, Zenodo, DataDryad, Kaggle Datasets and many others, are an excellent way to ensure dataset persistence. Many of these repositories have agreements with libraries to preserve data in perpetuity.” 
 
@@ -158,7 +173,7 @@ https://www.w3.org/ns/json-ld
 
 Keywords are denoted with @ (example - @id, @type etc) - https://www.w3.org/TR/json-ld11/#syntax-tokens-and-keywords
 
-# Sample json-ld
+**Sample json-ld**
 
 URL - https://www.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C
 
@@ -211,7 +226,7 @@ Below is the json-ld with the potential variable to map from and the value menti
 
 https://developers.google.com/search/docs/advanced/sitemaps/overview
 
-# How to test?
+# Testing of added structured data
 
 The way to test used to be the structured data testing tool but it’s now on the way to deprecation (so not recommended) - https://search.google.com/structured-data/testing-tool/u/0/?utm_campaign=devsite&utm_medium=jsonld&utm_source=dataset
 
@@ -225,10 +240,6 @@ How to assess the validity of your markup, or the impact it’s having on site p
 
 <img width="898" alt="Screen Shot 2021-06-11 at 2 29 00 PM" src="https://user-images.githubusercontent.com/78573171/121750555-7546b880-cac1-11eb-80c7-f0f9939b8358.png">
 
-
-# Questions
-
-* Should the url attribute have the DOI(like https://doi.org/10.25548/S5RE-NVCE) OR window.location(current URL like https://dev.rebuildingakidney.org/chaise/record/#2/Common:Collection/RID=Q-3K5C) OR resolver URL(like https://dev.rebuildingakidney.org/id/Q-3K5C)
 
 # Google Search Console
 
@@ -270,7 +281,7 @@ https://declan-kay117.medium.com/google-search-console-guide-for-2019-198c8ddc03
 
 https://www.schemaapp.com/schema-markup/how-to-measure-the-impact-of-structured-data/
 
-# How to prevent site from getting indexed by search engines
+# How to prevent site from getting indexed by search engines?
 
 This could be used for preventing staging and dev sites from getting indexed and making sure any experiment does not translate into a lasting result. To see if your dev or test site is indexed by Google, do a search for site:dev.yoursite.com in Google Search.
 
@@ -304,4 +315,23 @@ There are various ways to stop indexing as elaborated below:
    robots.txt and `noindex` instructions can always be **ignored** by crawlers, while HTTP authentication and/or IP restriction definitely keep them out. 
    
    Many blogs recommends that staging environments should be protected with an HTTP username and password (HTTP authentication), or the access should be limited to certain IP addresses. Not only will this keep Google from ever seeing the site – it’ll also keep real people (other than those you want, of course) from seeing it, too.
+   
+
+# Important links 
+
+https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=726388709
+
+https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/annotation.md#tag-2021-google-dataset
+
+https://www.schema.org/Dataset
+
+https://github.com/informatics-isi-edu/ermrestjs/blob/master/js/utils/json_ld_schema.js
+
+https://search.google.com/test/rich-results
+
+https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/google-dataset.md
+
+https://github.com/informatics-isi-edu/rbk-project/issues/740
+
+https://github.com/informatics-isi-edu/chaise/issues/1801
     
