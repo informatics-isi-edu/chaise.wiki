@@ -144,6 +144,7 @@ The app should allow taking a screenshot of the existing zoom and pan. Once enga
   - The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
   - The image file should contain the scale information (if applicable)
   - The image file should contain the visible annotations with correct positioning (if applicable)
+  - The image file should contain the channel names with correct colors (only in multi-channel images and if it's not hidden by user)
 
 When testing for screenshots, if you are using a 2nd screen (i.e. an external monitor) you should test this feature on both your primary screen and the 2nd screen. This is to make sure that the screenshot works with screens of different `pixelRatio`.
 
@@ -230,7 +231,11 @@ Here are different test cases:
 
 
 ## Channels 
-There should be a control to turn on and off different channels. By default, all channels are turned on (e.g. displaying the average pixel value). Users should be able to toggle on and off different channels. The contrast, gamma and brightness of the channel should update when changed.
+- There should be a control to turn on and off different channels. 
+- By default, all channels are turned on (e.g. displaying the average pixel value). 
+- Users should be able to toggle on and off different channels. 
+- The contrast, gamma and intensity range of the channel should update when changed.
+- In multi-channel views the channel names should be visible by default and user should be able to toggle them.
 
 33. dzi: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
