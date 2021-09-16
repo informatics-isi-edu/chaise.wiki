@@ -32,6 +32,7 @@ or, actually, if we're already doing 301s, that will take care of it too.
 
 ### References
 - canonical tags: https://support.google.com/webmasters/answer/139066?hl=en
+- SEO Mythbusting video: https://www.youtube.com/watch?v=gEWkYTPSEjs
 - https://searchengineland.com/guide/seo
 - https://searchenginewatch.com/2019/04/02/using-google-dataset-search-seo/
 - survey: https://moz.com/search-ranking-factors/methodology
