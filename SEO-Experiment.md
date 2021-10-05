@@ -1,5 +1,14 @@
 Rough findings and thoughts (brain dump) as we add JSON-LD to Chaise pages with the intention of showing up in results of [Google Dataset Search](https://datasetsearch.research.google.com/) and [Google Search](https://www.google.com/).
 
+# Table of Contents
+- [Adding JSON-LD to Chaise](#adding-json-ld-to-chaise)
+- [Experiment progress](#experiment-progress)
+- [Experiment findings](#experiment-findings)
+
+
+
+# Adding JSON-LD to Chaise
+
 ### Why do some Google Dataset search results have multiple URLs?
 
 Sample case is [here](https://datasetsearch.research.google.com/search?query=Water%20Quality&docid=L2cvMTFxcGdsbDMwMQ%3D%3D), we can see 3 URLs for the search result. This is because Google identified them as duplicates of the same dataset, all 3 pages have JSON-LD but a part of their JSON-LD references the other 2 pages like for example the first page mentions the other pages inside the `distribution` tag of JSON-LD and that most likely helps Google identify them as duplicates. Google has of course a lot of more sophisticated techniques apart from this to cluster them.
@@ -75,6 +84,23 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
                     "{{{Keywords}}}", // eventually replace with psuedo-column from Protocol.Keyword
                     "{{{Subjects}}}"  // eventually replace with Protocol.Subject
                 ],
+
+
+# Experiment progress
+
+In the following we summarized the order of events:
+
+- `09/17/21` we officially started the migration by including all the URLs in the chaise-sitemap.xml
+- `09/27/21` Google reported that the new sitemap was read in their search console.
+- `10/04/21` we noticed that the list of Collection RIDs that we used for SSR were wrong, and all the RIDs were actually in both Chaise and Dataset group as well. So we decided to generate the correct list, update the sitemap, and remove the wrong collections from production.
+  
+  At this time Google has actually crawled static site of some of the following RIDs: 16-QQG2, 16-QP8M, 16-QQG2, 16-WK64, 16-WHS4. And searching their titles in Google shows both static and non-static versions. Given that we already removed the static versions, we decided to wait and see whether will remove these from result or not.
+
+
+# Experiment findings
+
+- A bunch of URLs in chaise are reported as duplicate even though they are referring to different RIDs. We might want to see whether adding canonical helps in this case or not. The canonical tag should point to the browser's location to ensure uniqueness.
+- Google is using smartphone bot as the default crawler. Would that hurt us?
 
 
 
