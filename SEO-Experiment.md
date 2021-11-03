@@ -85,6 +85,19 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
                     "{{{Subjects}}}"  // eventually replace with Protocol.Subject
                 ],
 
+# Google Search Console API
+
+There are two types of analytics that we can do,
+
+- Figure out how the users are using the site. For this, we can use Google's ["search analytics" APIs](https://developers.google.com/webmaster-tools/search-console-api-original/v3/how-tos/search_analytics) or [Google Data Studio](https://datastudio.google.com/u/0/navigation/reporting). THIS REQUIRES MORE EXPLORATION
+
+- Find basic information about the sitemap and URLs on the website:
+  https://developers.google.com/webmaster-tools/search-console-api-original/v3/quickstart/quickstart-python
+  https://developers.google.com/webmaster-tools/search-console-api-original/v3/libraries#python
+
+The first one could be useful but it requires more though about the type of analysis that we want to do, and the second one is not really useful. I couldn't find any APIs that allow us to get the index coverage report, and [based on some other sources](https://www.jcchouinard.com/index-coverage-report/) that I saw it doesn't offer this at all.
+
+
 
 # Experiment progress
 
@@ -92,7 +105,7 @@ In the following we summarized the order of events:
 
 - `08/06/21` the "chaise" group of URLs were added in the chaise-sitemap.xml.
 - `09/17/21` we officially started the migration by including all the URLs in the chaise-sitemap.xml.
-- `09/27/21` Google reported that the new sitemap was read in their search console.
+- `09/25/21` Google reported that the new sitemap was read in their search console.
 - `10/04/21` we noticed that the list of Collection RIDs that we used for SSR were wrong, and all the RIDs were actually in both Chaise and Dataset group as well. So we decided to generate the correct list, update the sitemap, and remove the wrong collections from production.
   
   At this time Google has actually crawled static site of some of the following RIDs: 16-QQG2, 16-QP8M, 16-QQG2, 16-WK64, 16-WHS4. And searching their titles in Google shows both static and non-static versions. Given that we already removed the static versions, we decided to wait and see whether will remove these from result or not.
@@ -122,7 +135,7 @@ In the following we summarized the order of events:
 # Experiment findings
 
 - A bunch of URLs in chaise are reported as duplicate even though they are referring to different RIDs. We might want to see whether adding canonical helps in this case or not. The canonical tag should point to the browser's location to ensure uniqueness.
-- Google is using smartphone bot as the default crawler. Would that hurt us?
+- Google is using smartphone bot as the default crawler. Would that hurt us? 
 
 
 
