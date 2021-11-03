@@ -90,12 +90,34 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
 
 In the following we summarized the order of events:
 
-- `09/17/21` we officially started the migration by including all the URLs in the chaise-sitemap.xml
+- `08/06/21` the "chaise" group of URLs were added in the chaise-sitemap.xml.
+- `09/17/21` we officially started the migration by including all the URLs in the chaise-sitemap.xml.
 - `09/27/21` Google reported that the new sitemap was read in their search console.
 - `10/04/21` we noticed that the list of Collection RIDs that we used for SSR were wrong, and all the RIDs were actually in both Chaise and Dataset group as well. So we decided to generate the correct list, update the sitemap, and remove the wrong collections from production.
   
   At this time Google has actually crawled static site of some of the following RIDs: 16-QQG2, 16-QP8M, 16-QQG2, 16-WK64, 16-WHS4. And searching their titles in Google shows both static and non-static versions. Given that we already removed the static versions, we decided to wait and see whether will remove these from result or not.
+  
+  The results so far:
+   - Of 3138 entries in the sitemap
+     - 1304 records are successfully indexed
+     - 163 records are marked as duplicates
+     - 190 crawled but not indexed
+     - 1481 are not crawled
 
+- `11/02/21` we started to look into the google search console report and the following were the current status:
+  - Of 3138 entries in the sitemap,
+    - 771 records (25%) are successfully indexed 
+      - 751 SSR, 9 Dataset, 11 Chaise
+      <!-- - DATA TYPE BREAKDOWN (group by type and category) -->
+    - 541 records (17% of total - 40% of indexed) are marked as duplicates
+      - 1 record is in "dataset" group: 
+        - [Collection:16-WM8C](https://gudmap.org/id/16-WM8C)
+        - canonical version: [Collection:Q-3K5E](https://gudmap.org/id/Q-3K5E)
+        - both the duplicate and canonical are crawled on 09/27/2021
+      - The rest are in Chaise group.
+        <!-- - DATA TYPE BREAKDOWN -->
+    - 321 records (10%) crawled but not indexed. 
+    - 1514 records (48%) are not crawled.
 
 # Experiment findings
 
