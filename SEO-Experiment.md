@@ -113,7 +113,7 @@ In the following we summarized the order of events:
 
 - `11/02/21` we started to look into the google search console report and captured the numbers in the spreadsheet.
 
-- `11/04/21` added more info to the spreadsheet and since values has changed ever since.
+- `11/04/21` moved all the raw data and analysis to the original google sheet page that can be access with [this](https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140) link.
 
 
 # Experiment findings
