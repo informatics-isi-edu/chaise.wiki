@@ -111,7 +111,7 @@ In the following we summarized the order of events:
   At this time Google has actually crawled static site of some of the following RIDs: 16-QQG2, 16-QP8M, 16-QQG2, 16-WK64, 16-WHS4. And searching their titles in Google shows both static and non-static versions. Given that we already removed the static versions, we decided to wait and see whether will remove these from result or not.
   
 
-- `11/02/21` we started to look into the google search console report and captured the numbers in the spreadsheet.
+- `11/02/21` we started to look into the google search console report and captured the indexed and duplicate URLs. We also looked into ways that we can automate this by writing scripts, but Google doesn't offer APIs for its index coverage report.
 
 - `11/04/21` moved all the raw data and analysis to the original google sheet page that can be access with [this](https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140) link.
 
