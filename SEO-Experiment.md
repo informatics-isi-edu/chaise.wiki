@@ -120,6 +120,12 @@ In the following we summarized the order of events:
 
 - A bunch of URLs in chaise are reported as duplicate even though they are referring to different RIDs. We might want to see whether adding canonical helps in this case or not. The canonical tag should point to the browser's location to ensure uniqueness.
 - Google is using smartphone bot as the default crawler. Would that hurt us? 
+- In Chaise the title of the page can have three different values:
+  - `Record | RBK/GUDMAP resources` as soon as the HTML is fetched.
+  - `<table-name>: pending... | RBK/GUDMAP resources` after we fetched the catalog/schema and waiting for the data to load.
+  - `<table-name>: <row-name> | RBK/GUDMAP resources` after the data has been loaded.
+ 
+  So depending on when Google has actually captured the page, the title could be any of these values and we can actually see this in the results. Is there any way that we can fix this? Maybe only do this one time? or find best practices?
 
 
 
