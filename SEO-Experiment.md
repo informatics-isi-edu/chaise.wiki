@@ -95,7 +95,7 @@ There are two types of analytics that we can do,
   https://developers.google.com/webmaster-tools/search-console-api-original/v3/quickstart/quickstart-python
   https://developers.google.com/webmaster-tools/search-console-api-original/v3/libraries#python
 
-The first one could be useful but it requires more though about the type of analysis that we want to do, and the second one is not really useful. I couldn't find any APIs that allow us to get the index coverage report, and based on multiple sources that I saw (for example [this website](https://www.jcchouinard.com/index-coverage-report/) and [this support page](https://support.google.com/webmasters/thread/102768597/google-search-analytics-api-not-giving-indexed-urls-before-gsc-property-got-added?hl=en) it doesn't offer this at all.
+The first one could be useful but it requires more though about the type of analysis that we want to do, and the second one is not really useful. I couldn't find any APIs that allow us to get the index coverage report, and based on multiple sources that I saw (for example [this website](https://www.jcchouinard.com/index-coverage-report/) and [this support page](https://support.google.com/webmasters/thread/102768597/google-search-analytics-api-not-giving-indexed-urls-before-gsc-property-got-added?hl=en)) it doesn't offer this at all.
 
 
 
