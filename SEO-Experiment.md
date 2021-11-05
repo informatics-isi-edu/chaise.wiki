@@ -119,13 +119,18 @@ In the following we summarized the order of events:
 # Experiment findings
 
 - A bunch of URLs in chaise are reported as duplicate even though they are referring to different RIDs. We might want to see whether adding canonical helps in this case or not. The canonical tag should point to the browser's location to ensure uniqueness.
-- Google is using smartphone bot as the default crawler. Would that hurt us? 
+  - The canonical tag in statice sites are working. For example the following are ignored in favor of `https://gudmap.org` that is defined in the canonical tag:
+    - https://www.gudmap.org/index.html
+    - https://www.gudmap.org/?utm_source=mandiner&utm_medium=link&utm_campaign=mandiner_202108
+- Google is using smartphone bot as the default crawler. Would that hurt us?
+  - It seems like we don't have a choice in this matter. Google has switched to mobile-first crawler a while back, but it doesn't really mean that the desktop sites won't be crawled. Based on my understanding, Google will first try the mobilebot and then will us the desktopbot. So we should try to make our sites mobile-friendly for better/faster indexing.
 - In Chaise the title of the page can have three different values:
   - `Record | RBK/GUDMAP resources` as soon as the HTML is fetched.
   - `<table-name>: pending... | RBK/GUDMAP resources` after we fetched the catalog/schema and waiting for the data to load.
   - `<table-name>: <row-name> | RBK/GUDMAP resources` after the data has been loaded.
  
   So depending on when Google has actually captured the page, the title could be any of these values and we can actually see this in the results. Is there any way that we can fix this? Maybe only do this one time? or find best practices?
+
 
 
 
