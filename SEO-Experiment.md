@@ -114,6 +114,10 @@ In the following we summarized the order of events:
 - `11/02/21` we started to look into the google search console report and captured the indexed and duplicate URLs. We also looked into ways that we can automate this by writing scripts, but Google doesn't offer APIs for its index coverage report.
 
 - `11/04/21` moved all the raw data and analysis to the original google sheet page that can be access with [this](https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140) link.
+  - It seems like as time goes by the number of indexed URLs are not necessarily increased. In this case we can see that 14 records that were marked as either indexed or marked, are now marked as not crawled/not indexed.
+  - Even though some of the Dataset URLs are indexed, Google is not reporting any of the datasets in search console. Although inspecting them, or even searching in the dataset page works properly:
+   - https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2
+   - https://search.google.com/u/0/search-console/inspect?resource_id=https%3A%2F%2Fwww.gudmap.org%2F&id=5C4g6y_GPiaMEUWiEO7dVA
 
 
 # Experiment findings
@@ -130,6 +134,19 @@ In the following we summarized the order of events:
   - `<table-name>: <row-name> | RBK/GUDMAP resources` after the data has been loaded.
  
   So depending on when Google has actually captured the page, the title could be any of these values and we can actually see this in the results. Is there any way that we can fix this? Maybe only do this one time? or find best practices?
+
+- It seems like Google crawler has [a concept of soft 404](https://support.google.com/webmasters/answer/7440203#soft_404) where even though the response has a 200 status code, it will treat it as 404. This is useful since it's ignoring urls like `https://gudmap.org/chaise/recordset`, but it can have downside. For example we saw that it's treating hatrac XML files as soft 404.
+
+- [Looking at Google dataset results](https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2Nw%3D%3D), it seems like it cannot properly handle our URLs. You can see that the "scholarly articles cite this dataset" link is just pointing to record app without any modifiers.
+
+
+
+# Future experiment (course of actions)
+
+- Related to treeview,
+  - We should add canonical tag.
+  - When the app is working in a query parameter mode, we should add `noindex` meta tag.
+- We should make sure we're generating separate sitemaps for the categories/tables that we have. This makes the analysis a lot easier.
 
 
 
