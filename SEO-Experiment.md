@@ -115,7 +115,7 @@ In the following we summarized the order of events:
 
 - `11/04/21` moved all the raw data and analysis to the original google sheet page that can be access with [this](https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140) link.
   - It seems like as time goes by the number of indexed URLs are not necessarily increased. In this case we can see that 14 records that were marked as either indexed or marked, are now marked as not crawled/not indexed.
-  - Even though some of the Dataset URLs are indexed, Google is not reporting any of the datasets in search console. Although inspecting them, or even searching in the dataset page works properly:
+  - Even though some of the Dataset URLs are indexed, Google is not reporting any of the datasets in search console. On the other hand inspecting them, or even searching in the dataset page works properly and shows that Google has seen the dataset:
    - https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2
    - https://search.google.com/u/0/search-console/inspect?resource_id=https%3A%2F%2Fwww.gudmap.org%2F&id=5C4g6y_GPiaMEUWiEO7dVA
 
@@ -144,8 +144,8 @@ In the following we summarized the order of events:
 # Future experiment (course of actions)
 
 - Related to treeview,
-  - We should add canonical tag.
-  - When the app is working in a query parameter mode, we should add `noindex` meta tag.
+  - We should add canonical tag (treeview can be invoked with query parameter and by adding a canonical tag we're ensuring that `https://www.gudmap.org/deriva-webapps/treeview` is the canonical version and all the other URLs should just be marked as duplicate).
+  - When the app is working in a query parameter mode, we should add `noindex` meta tag. By doing this, we might be able to reduce the URLs that Google crawler sees and therefore increase its performance.
 - We should make sure we're generating separate sitemaps for the categories/tables that we have. This makes the analysis a lot easier.
 
 
