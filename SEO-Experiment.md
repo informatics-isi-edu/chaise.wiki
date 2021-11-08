@@ -147,6 +147,7 @@ In the following we summarized the order of events:
   - We should add canonical tag (treeview can be invoked with query parameter and by adding a canonical tag we're ensuring that `https://www.gudmap.org/deriva-webapps/treeview` is the canonical version and all the other URLs should just be marked as duplicate).
   - When the app is working in a query parameter mode, we should add `noindex` meta tag. By doing this, we might be able to reduce the URLs that Google crawler sees and therefore increase its performance.
 - We should make sure we're generating separate sitemaps for the categories/tables that we have. This makes the analysis a lot easier.
+- Given that Google allocates a limited budget to crawl/index our sites, we should not include SSR URLs anymore. The current experiment shows that Google prefers SSR (because it loads faster), to the point that more than 90 percent of initially indexed pages are SSR. This causes Google to deprioritize the other categories which in turn doesn't allow us to see their results.
 
 
 
