@@ -122,6 +122,10 @@ In the following we summarized the order of events:
 
 # Experiment findings
 
+- The main SEO Experiment Google sheet: https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140
+
+- Raw data exported from search console: https://docs.google.com/spreadsheets/d/1qjj0vfgmk74IjlmwsPuzM3XZmC-MEKBNvBKmIoudiNY/edit
+
 - A bunch of URLs in chaise are reported as duplicate even though they are referring to different RIDs. We might want to see whether adding canonical helps in this case or not. The canonical tag should point to the browser's location to ensure uniqueness.
   - The canonical tag in statice sites are working. For example the following are ignored in favor of `https://gudmap.org` that is defined in the canonical tag:
     - https://www.gudmap.org/index.html
