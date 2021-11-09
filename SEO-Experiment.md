@@ -118,7 +118,7 @@ In the following we summarized the order of events:
   - Even though some of the Dataset URLs are indexed, Google is not reporting any of the datasets in search console. On the other hand inspecting them, or even searching in the dataset page works properly and shows that Google has seen the dataset:
     - https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2
     - https://search.google.com/u/0/search-console/inspect?resource_id=https%3A%2F%2Fwww.gudmap.org%2F&id=5C4g6y_GPiaMEUWiEO7dVA
-
+  - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
 # Experiment findings
 
