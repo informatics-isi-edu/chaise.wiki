@@ -117,8 +117,13 @@ In the following we summarized the order of events:
 - `11/04/21` moved all the raw data and analysis to the original google sheet page that can be access with [this](https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140) link.
   - It seems like as time goes by the number of indexed URLs are not necessarily increased. In this case we can see that 14 records that were marked as either indexed or marked, are now marked as not crawled/not indexed.
   - Even though some of the Dataset URLs are indexed, Google is not reporting any of the datasets in search console. On the other hand inspecting them, or even searching in the dataset page works properly and shows that Google has seen the dataset:
-    - https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2
-    - https://search.google.com/u/0/search-console/inspect?resource_id=https%3A%2F%2Fwww.gudmap.org%2F&id=5C4g6y_GPiaMEUWiEO7dVA
+    - example of inspecting a URL: https://search.google.com/u/0/search-console/inspect?resource_id=https%3A%2F%2Fwww.gudmap.org%2F&id=5C4g6y_GPiaMEUWiEO7dVA
+    - The following are records that show up [in the dataset result](https://datasetsearch.research.google.com/search?query=site%3Agudmap.org&docid=L2cvMTFwNW55djl2Nw%3D%3D):
+      - Collection: 16-QKNG, 16-26EY, 16-WHS4, 16-E1WG
+      - Study: 16-DW7R
+    But Goole is reporting the following as indexed as well:
+      - Collection: 17-3ZTY
+      - Study: Q-3K5E
   - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
 # Experiment findings
