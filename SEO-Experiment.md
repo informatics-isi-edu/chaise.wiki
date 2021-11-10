@@ -4,7 +4,8 @@ Rough findings and thoughts (brain dump) as we add JSON-LD to Chaise pages with 
 - [Adding JSON-LD to Chaise](#adding-json-ld-to-chaise)
 - [Experiment progress](#experiment-progress)
 - [Experiment findings](#experiment-findings)
-
+- [Experiment findings](#experiment-findings)
+- [Future experiment (course of actions)](#future-experiment-course-of-actions)
 
 
 # Adding JSON-LD to Chaise
@@ -104,7 +105,7 @@ The first one could be useful but it requires more though about the type of anal
 In the following we summarized the order of events:
 
 - `08/06/21` the "chaise" group of URLs were added in the chaise-sitemap.xml.
-- `09/17/21` we officially started the migration by including all the URLs in the chaise-sitemap.xml.
+- `09/17/21` we officially started the experiment by including all the URLs in the chaise-sitemap.xml.
 - `09/25/21` Google reported that the new sitemap was read in their search console.
 - `10/04/21` we noticed that the list of Collection RIDs that we used for SSR were wrong, and all the RIDs were actually in both Chaise and Dataset group as well. So we decided to generate the correct list, update the sitemap, and remove the wrong collections from production.
   
