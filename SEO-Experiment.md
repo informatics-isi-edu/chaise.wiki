@@ -125,7 +125,8 @@ In the following we summarized the order of events:
       But Goole is reporting the following as indexed as well:
         - Collection: 17-3ZTY, Q-3K5E
         - Study: 16-DMRG, W-RAHW
-      Manually trying the urls in [the Google's rich results test](https://search.google.com/test/rich-results/result) shows that sometimes Google is just seeing the not fully rendered Angular app and that might be the reason why it has failed to see the dataset tag.
+
+      Manually testing the urls in [the Google's rich results test](https://search.google.com/test/rich-results/result) shows that sometimes Google is just seeing the not fully rendered Angular app and that might be the reason why it has failed to see the dataset tag.
   - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
 # Experiment findings
