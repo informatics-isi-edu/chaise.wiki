@@ -121,9 +121,10 @@ In the following we summarized the order of events:
     - The following are records that show up [in the dataset result](https://datasetsearch.research.google.com/search?query=site%3Agudmap.org&docid=L2cvMTFwNW55djl2Nw%3D%3D):
       - Collection: 16-QKNG, 16-26EY, 16-WHS4, 16-E1WG
       - Study: 16-DW7R
-    But Goole is reporting the following as indexed as well:
-      - Collection: 17-3ZTY
-      - Study: Q-3K5E
+
+      But Goole is reporting the following as indexed as well:
+        - Collection: 17-3ZTY
+        - Study: Q-3K5E
   - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
 # Experiment findings
