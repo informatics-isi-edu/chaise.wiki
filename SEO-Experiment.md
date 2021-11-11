@@ -127,6 +127,8 @@ In the following we summarized the order of events:
         - Study: 16-DMRG, W-RAHW
 
       Manually testing the urls in [the Google's rich results test](https://search.google.com/test/rich-results/result) shows that sometimes Google is just seeing the not fully rendered Angular app and that might be the reason why it has failed to see the dataset tag.
+        - sometimes it can see the page correctly: https://search.google.com/test/rich-results/result?id=pBU3c6dbvrCnSoRB84DP3Q
+        - sometimes it can't: https://search.google.com/test/rich-results/result?id=1Ie9clX1bOKKosc_vka4tw&url=https%3A%2F%2Fwww.gudmap.org%2Fchaise%2Frecord%2F%3F2%2FCommon%3ACollection%2FRID%3DQ-3K5E
   - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
 # Experiment findings
@@ -153,7 +155,6 @@ In the following we summarized the order of events:
 - [Looking at Google dataset results](https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2Nw%3D%3D), it seems like it cannot properly handle our URLs. You can see that the "scholarly articles cite this dataset" link is just pointing to record app without any modifiers.
 
 
-
 # Future experiment (course of actions)
 
 - Related to treeview,
@@ -161,10 +162,6 @@ In the following we summarized the order of events:
   - When the app is working in a query parameter mode, we should add `noindex` meta tag. By doing this, we might be able to reduce the URLs that Google crawler sees and therefore increase its performance.
 - We should make sure we're generating separate sitemaps for the categories/tables that we have. This makes the analysis a lot easier.
 - Given that Google allocates a limited budget to crawl/index our sites, we should not include SSR URLs anymore. The current experiment shows that Google prefers SSR (because it loads faster), to the point that more than 90 percent of initially indexed pages are SSR. This causes Google to deprioritize the other categories which in turn doesn't allow us to see their results.
-
-
-
-
-
-
- 
+- FIND MORE INFO ABOUT BUDGET THING....
+- ADD NOINDEX FOR PAGES THAT WE DONT WANT TO BE INDEXED
+- hatrac files should not be indexed -> .bed but how? also folder
