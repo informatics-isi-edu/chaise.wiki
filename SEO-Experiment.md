@@ -131,6 +131,8 @@ In the following we summarized the order of events:
         - sometimes it can't: https://search.google.com/test/rich-results/result?id=1Ie9clX1bOKKosc_vka4tw&url=https%3A%2F%2Fwww.gudmap.org%2Fchaise%2Frecord%2F%3F2%2FCommon%3ACollection%2FRID%3DQ-3K5E
   - I cannot explain this but there's a chaise page in the successfully indexed list that is not in sitemap: https://www.gudmap.org/chaise/record/?2/RNASeq:Experiment/RID=W-RB2W
 
+- `11/16/21` captured the data. I realized that the number of successful/duplicate is just going lower and lower. For example [this Specimen](https://www.gudmap.org/static/chaise/record/2/Gene_Expression:Specimen/RID=N-GYRR) used to be indexed but it's not anymore. So I captured the data to have more data points to compare.
+
 # Experiment findings
 
 - The main SEO Experiment Google sheet: https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140
