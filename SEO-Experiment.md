@@ -133,6 +133,8 @@ In the following we summarized the order of events:
 
 - `11/16/21` captured the data. I realized that the number of successful/duplicate is just going lower and lower. For example [this Specimen](https://www.gudmap.org/static/chaise/record/2/Gene_Expression:Specimen/RID=N-GYRR) used to be indexed but it's not anymore. So I captured the data to have more data points to compare.
 
+- `11/29/21` noticed a big drop in the number of indexed URLs and decided to capture the URLs. We might want to start the next experiment soon.
+
 # Experiment findings
 
 - The main SEO Experiment Google sheet: https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140
@@ -155,7 +157,6 @@ In the following we summarized the order of events:
 - It seems like Google crawler has [a concept of soft 404](https://support.google.com/webmasters/answer/7440203#soft_404) where even though the response has a 200 status code, it will treat it as 404. This is useful since it's ignoring urls like `https://gudmap.org/chaise/recordset`, but it can have downside. For example we saw that it's treating hatrac XML files as soft 404.
 
 - [Looking at Google dataset results](https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2Nw%3D%3D), it seems like it cannot properly handle our URLs. You can see that the "scholarly articles cite this dataset" link is just pointing to record app without any modifiers.
-
 
 # Future experiment (course of actions)
 
