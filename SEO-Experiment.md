@@ -133,7 +133,13 @@ In the following we summarized the order of events:
 
 - `11/16/21` captured the data. I realized that the number of successful/duplicate is just going lower and lower. For example [this Specimen](https://www.gudmap.org/static/chaise/record/2/Gene_Expression:Specimen/RID=N-GYRR) used to be indexed but it's not anymore. So I captured the data to have more data points to compare.
 
-- `11/29/21` noticed a big drop in the number of indexed URLs and decided to capture the URLs. We might want to start the next experiment soon.
+- `11/29/21` noticed a big drop in the number of indexed URLs and decided to capture the URLs.
+
+- `12/11/21` Google reported 3 static sites as ["soft 404"](https://support.google.com/webmasters/answer/7440203#submitted_soft_404) which means even though the response was 200 and a proper HTML response was returned, given its content Google treats it as a 404. Google is doing the same for pages that are throwing errors (for example [this url](https://gudmap.org/chaise/recordset) where it will complain about the missing table name) which is desirable. After asking Google to reevaluate the pages, it dropped one page from this list. But it's still reporting the following as soft 404:
+  - [Specimen N-GM36 static](https://www.gudmap.org/static/chaise/record/2/Gene_Expression:Specimen/RID=N-GM36)
+  - [Specimen N-GJAA static](https://www.gudmap.org/static/chaise/record/2/Gene_Expression:Specimen/RID=N-GJAA)
+
+- `01/04/22` the number of duplicates have significantly reduced (506 to 130), while the number of successfully indexed increased (215 to 318). Looking at the data it seems like most of the newly reported indexed are pages that used to be indexed and also in SSR category.  
 
 # Experiment findings
 
