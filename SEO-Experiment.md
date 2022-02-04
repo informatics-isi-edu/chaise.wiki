@@ -1,14 +1,15 @@
 Rough findings and thoughts (brain dump) as we add JSON-LD to Chaise pages with the intention of showing up in results of [Google Dataset Search](https://datasetsearch.research.google.com/) and [Google Search](https://www.google.com/).
 
-# Table of Contents
+## Table of Contents
 - [Adding JSON-LD to Chaise](#adding-json-ld-to-chaise)
 - [Experiment progress](#experiment-progress)
-- [Experiment findings](#experiment-findings)
 - [Experiment findings](#experiment-findings)
 - [Future experiment (course of actions)](#future-experiment-course-of-actions)
 
 
-# Adding JSON-LD to Chaise
+## Adding JSON-LD to Chaise
+
+While we were adding JSON-LD to our pages, we faced some questions and issues. In the following you can find all the useful information related to that.
 
 ### Why do some Google Dataset search results have multiple URLs?
 
@@ -72,7 +73,7 @@ Yes, example is [this](https://datasetsearch.research.google.com/search?query=cy
 
 In case of HTML, it is safe to stick to limited tags like anchor and paragraph
 
-## Pending items:
+### Pending items:
 
 1. The `name` attribute of JSON-LD has the table name hard-coded in it as of now, eventually it should come from templating by adding display name as a field there.
 2. The `publisher` attribute should get its value from PI after support for wait-for is added.
@@ -86,7 +87,7 @@ In case of HTML, it is safe to stick to limited tags like anchor and paragraph
                     "{{{Subjects}}}"  // eventually replace with Protocol.Subject
                 ],
 
-# Google Search Console API
+### Google Search Console API
 
 There are two types of analytics that we can do,
 
@@ -100,7 +101,7 @@ The first one could be useful but it requires more though about the type of anal
 
 
 
-# Experiment progress
+## Experiment progress
 
 In the following we summarized the order of events:
 
@@ -141,7 +142,10 @@ In the following we summarized the order of events:
 
 - `01/04/22` the number of duplicates have significantly reduced (506 to 130), while the number of successfully indexed increased (215 to 318). Looking at the data it seems like most of the newly reported indexed are pages that used to be indexed and also in SSR category.  
 
-# Experiment findings
+
+- `02/02/22` captured the final set of results to conclude the experiment
+
+## Experiment findings
 
 - The main SEO Experiment Google sheet: https://docs.google.com/spreadsheets/d/10lE-MXfgnCEfuyLrNkSVwlZTE7dtubo_jYFVjlXjTjc/edit#gid=958916140
 
@@ -164,13 +168,48 @@ In the following we summarized the order of events:
 
 - [Looking at Google dataset results](https://datasetsearch.research.google.com/search?query=RNA-SEQ%20analysis%20of%20the%20adult%20mouse%20urothelium&docid=L2cvMTFwNW55djl2Nw%3D%3D), it seems like it cannot properly handle our URLs. You can see that the "scholarly articles cite this dataset" link is just pointing to record app without any modifiers.
 
-# Future experiment (course of actions)
+## Future experiment (course of actions)
 
-- Related to treeview,
+In this section, we summarize the plan of action for the future experiment.
+
+### Overall
+
+- Separate sitemap for different categories to make the analysis simpler.
+- Don't pollute the sitemap with a lot of datasets. The more datasets, the longer it take for google to crawl/index them.
+- Limit the number of rows and make sure they are equal if our goal is to compare different type of datasets. If we have a lot datasets for a type the indexing budget will most probably be spend on those and nothing else.
+- We should be able to have a good idea of how google did in about 2-3 months and after that it will just reindex. Although this is very subjective and depends on the number of urls in the page.
+
+
+### Chaise-config
+- Since resolver is redirecting to a different page, Google ignores them while indexing. So we should not include any resolver link in the navbar.
+- Add `"includeCanonicalTag": true`.
+- chaise-config should not add `pcid` to links (not directly related to SEO)
+
+### Chaise
+
+- As was described in the previous section, we might be able to improve the way we're showing `title` in multiple steps.
+- The existing implementation of canonical tag uses the host that the URL is based on. So if it's GUDMAP, it will be GUDMAP, and if it's RBK, it will be RBK. This might not be desirable and we should think more about this.
+
+
+### Deriva webapps
+
+Deriva-webapps showed up a lot in the reports. Mainly because Google is seeing each instance of deriva-webapps with different query parameters as a completely different location. This can potentially harm our search metrics because of the limited crawl/index budget. Therefore we should add canonical tags to deriva-webapps and make sure Google is ignoring query parameters that don't change the state of the app. The canonical tag logic would most probably be different for each app:
+
+#### Treeview
   - We should add canonical tag (treeview can be invoked with query parameter and by adding a canonical tag we're ensuring that `https://www.gudmap.org/deriva-webapps/treeview` is the canonical version and all the other URLs should just be marked as duplicate).
   - When the app is working in a query parameter mode, we should add `noindex` meta tag. By doing this, we might be able to reduce the URLs that Google crawler sees and therefore increase its performance.
-- We should make sure we're generating separate sitemaps for the categories/tables that we have. This makes the analysis a lot easier.
-- We need to find more information about Google's crawl/index budget, so we can plan around it. 
-  - We should not include SSR URLs anymore. The current experiment shows that Google prefers SSR (because it loads faster), to the point that more than 90 percent of initially indexed pages are SSR. This causes Google to deprioritize the other categories which in turn doesn't allow us to see their results.
-  - We should add noindex to any other page that we don't want to be indexed. This could be hatrac or derva-webapps URLs. We should investigate whether there's a way that we can selectively ask hatrac to add the `noindex` meta tag, or there's any other way that Chaise can do that. For example PDF hatrac files makes sense to be indexed, but a `.bed` file should not be indexed.
+
+#### Plot
+
+MORE INFO @josh
+
+#### Other apps
+  - Add canonical tag (to ignore the `pcid` and other unnecessary query params)
+
+### Other
+- Make sure the url paths that we don't want to be indexed are listed as noindex in `robots.txt`.
+  - We should investigate whether there's a way that we can selectively ask hatrac to add the `noindex` meta tag, or there's any other way that Chaise can do that. For example PDF hatrac files makes sense to be indexed, but a `.bed` file should not be indexed. 
+
+- A lot of the URLs listed in the duplicate were based on folder aliases that we have in GUDMAP/RBK (or at least they point to the same location). For example `docs` vs. `gudmap-docs`.
+
 - Using the "performance report" in Google search console we can get the list of best performing user queries. Given that, before starting the next experiment we should take a look at that list and see if there are any anatomy or page that is in there an we should therefore include the chaise page related to those in sitemap so they show up in result as well.
