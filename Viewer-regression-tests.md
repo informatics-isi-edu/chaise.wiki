@@ -31,8 +31,8 @@ The app should support zoom in and out according to the button clicks and mouse 
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=14-482P
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 2. iiif
-   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686
 3. jpg
    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?waterMark=rebuildingakidney.org&meterScaleInPixels=4158000
@@ -47,8 +47,8 @@ Thumbnail is a miniature of the image and it appears usually in the upper right 
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 5. iiif
-   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+   - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+   - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686
 
 6. jpg: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GN8
@@ -111,9 +111,9 @@ Here are the use cases of default and scale information from different sources:
     update "Gene_Expression"."Image" set "Pixels_Per_Meter" = 70238000 where "RID" = '14-47ZM';
     ```
 
-11. iiif: (the scale bar will show `500 µm`)
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+11. iiif: (the scale bar will show `200 µm`)
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4555361
 
 12. jpg (the scale bar will show `20 µm`): 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
@@ -156,8 +156,8 @@ Here are different test cases:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 16. iiif:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686
 
 17. jpg: 
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
@@ -170,8 +170,8 @@ Here are different test cases:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=gudmap.org
 
 19. iiif:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686
 
 20. jpg:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
@@ -181,7 +181,7 @@ Here are different test cases:
 
 21. dzi: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=14-482P?waterMark=null
 
-22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?meterScaleInPixels=4554686&waterMark=null
+22. iiif: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?meterScaleInPixels=4554686&waterMark=null
 
 23. jpg: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG?meterScaleInPixels=4158000&waterMark=null
 
@@ -274,8 +274,8 @@ For the following test cases (image with annotations), use the following links:
     - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GYG
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GYG
   - iiif:
-    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=18-642P
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P?waterMark=gudmap.org&meterScaleInPixels=4554686
+    - record app: https://dev.gudmap.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686
 
 #### Proper control from term UI (left pane) to images/links
 
@@ -370,7 +370,7 @@ For the following test cases (image with annotations), use the following links:
 ## Multi-z support
 
 69. Z-plane list should not be visible for images with single z-index:
-  - https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=18-642P
+  - https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP
 
 For the following test cases (multi-z image), use the following link:
   - viewer app:  https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
