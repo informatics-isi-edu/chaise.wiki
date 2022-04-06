@@ -61,8 +61,7 @@ A sitemap tells Google which pages and files you think are important to your sit
 
 - After submitting your sitemap (or updating it), you should have a good idea of how Google did in about 2-3 months, and after that, it will just reindex. However, this is very subjective and depends on the number of URLs on the page.
 
-###
-
+<!--
 
 ## Suggested changes in chaise and deriva webapps
 
@@ -87,3 +86,4 @@ When the app is working in a query parameter mode, we could add a `noindex` meta
 
 #### Other apps
 Add the canonical tag to ignore the `pcid` and other unnecessary query params.
+-->
