@@ -8,7 +8,7 @@ This document will summarize the findings of our first round of SEO experiments 
 - We should [set up the Google search console](#google-search-console) for all deployments.
 
 
-- We couldn't find any evidence of Google finding Chaise pages by crawling static sites. Therefore we need to define [sitemap](#sitemap) and list the records we want Google to crawl.
+- We couldn't find any evidence of Google finding Chaise pages by crawling static sites. Therefore we need to define [sitemap](#sitemap) and list the records we want Google to crawl. After adding the sitemap, Google could properly crawl Chaise pages. It's worth mentioning that Google usually prefers the pages that load faster and will crawl those pages more frequently than others. That's why most of the crawled pages in our experiment were in the server-side rendered (SSR) list. 
 
 - Google allocates [a limited budget](#google-crawl-budget) to each project. Therefore,
   - Don't overload your sitemap and only include the records of interest.
