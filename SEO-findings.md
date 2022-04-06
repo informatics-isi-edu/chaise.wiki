@@ -1,6 +1,6 @@
 # SEO findings
 
-This document will summarize the findings of our first round of SEO experiments that we did in GUDMAP. You can find the full results and report [here](https://github.com/informatics-isi-edu/chaise/wiki/SEO-Experiment).
+This document will summarize the findings of our first round of SEO experiments that we did in GUDMAP. You can find the full results, report, and plans for the next experiment [here](https://github.com/informatics-isi-edu/chaise/wiki/SEO-Experiment).
 
 ## What we learned
 
