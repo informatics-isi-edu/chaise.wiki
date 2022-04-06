@@ -199,9 +199,11 @@ Deriva-webapps showed up a lot in the reports. Mainly because Google is seeing e
   - We should add canonical tag (treeview can be invoked with query parameter and by adding a canonical tag we're ensuring that `https://www.gudmap.org/deriva-webapps/treeview` is the canonical version and all the other URLs should just be marked as duplicate).
   - When the app is working in a query parameter mode, we should add `noindex` meta tag. By doing this, we might be able to reduce the URLs that Google crawler sees and therefore increase its performance.
 
+<!--
 #### Plot
 
 MORE INFO @josh
+-->
 
 #### Other apps
   - Add canonical tag (to ignore the `pcid` and other unnecessary query params)
