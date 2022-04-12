@@ -173,12 +173,3 @@ Disable the submit button when no changes have been made.
 
 # General refactoring
 
-### consolidate index.html
-(formerly https://github.com/informatics-isi-edu/chaise/issues/266)
-
-Reduce the number of duplications across *.index.html files by consolidating into a single index.html that handles the variances between each app in the makefile.
-
-### reduce the number of assets
-(formerly https://github.com/informatics-isi-edu/chaise/issues/1361)
-
-limit the number of CSS and JS assets that are downloaded by the application
