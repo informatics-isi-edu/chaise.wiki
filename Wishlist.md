@@ -1,6 +1,21 @@
 
 ## General
 
+## Log hover events for dynamic tooltips
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1876)
+
+Data modelers can define comments on tables and columns within those tables to be displayed as tooltips in chaise. Given this, we want to be able to track how often we have users that hover over: 
+ - columns with comments (recordset, record, and recordedit)
+ - Facets with comments
+ - table name with comments (record and recordedit)
+
+The cases detailed above are the dynamic tooltips that can be set by data modelers. Other static tooltips are less necessary to track (and would create double logging based on user click actions on the content with static tooltips).
+
+## Formal support for card views in visible-columns
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1489)
+
 ### Collect usage events to support user analytics
 (formerly https://github.com/informatics-isi-edu/chaise/issues/6)
 
@@ -30,6 +45,33 @@ We discussed about adding a developer guide to ermrestjs that talks about how yo
 ## recordset app
 
 
+### Show number of null values in facets
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1852)
+
+It would be nice to see the count for the number of records where that facet value is null as well (I know there are other ways to get that count, but it would be nice to see it along with the individual value counts).
+
+
+### Copy button on table row actions
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1076)
+
+To avoid many clicks and interstitial changes that disorient the user, it would be good to be able to launch the copy operation directly from the action bar on the related entity or recordset row. This is where the user is likely to be reviewing the overall set and realizing they need to add a variation of an existing record.
+
+### More/less ellipses needs configurable threshold
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/821)
+
+The threshold for when to truncate row content should be configurable since there is no sensible default for arbitrary content models which may include images and other content.
+
+## Combine Range Filters
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/642)
+
+### Hide facets in annotation
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/751)
+
 ### update display annotation to include `show_empty`
 Similar to `show_null` support but for `''` (empty string). Will remove the heuristics discussion for show_null from handling empty string too. Allows data modelers to customize both separately
 
@@ -56,7 +98,17 @@ When a facet is opened with 2 options, the height is fixed. When faceting criter
 ### have a distinct style for pre-selected filters
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1504)
 
+
+
 ## record app
+
+
+### Copy versioned data
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1735)
+
+The copy button should be available for a user to copy versioned data to the recordedit form. Once on the recordedit page, the user should be looking at the "live" catalog.
+
 
 ### annotation to hide "add link"
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1229)
@@ -64,6 +116,24 @@ When a facet is opened with 2 options, the height is fixed. When faceting criter
 modify an existing annotation or create a new one to hide the add link above related tables
 
 ## recordedit app
+
+### Add cancel button 
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/670 or https://github.com/informatics-isi-edu/chaise/issues/1109)
+
+Allow users to go back to the "previous" page.
+
+### Copy group of records
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1076)
+
+Allow multiple forms to be copied instead of just one.
+
+### multi-entry create: move the add-n button to all records
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/871)
+
+Allow users to copy any of the forms instead of just the last one.
 
 ### Show column comments in the form
 (formerly https://github.com/informatics-isi-edu/chaise/issues/380)
