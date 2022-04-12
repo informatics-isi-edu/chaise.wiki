@@ -1,17 +1,7 @@
 
-# general
-## common error handling
+## General
 
-## markdown support
-* casual-effects
-  * https://casual-effects.com/markdeep/
-  * https://casual-effects.com/markdeep/features.md.html
-* marked - A markdown parser and compiler. Built for speed.
-  * https://github.com/chjj/marked
-  * the editor that uses it called simplemde
-  * http://showdownjs.github.io/demo/
-
-## Collect usage events to support user analytics
+### Collect usage events to support user analytics
 (formerly https://github.com/informatics-isi-edu/chaise/issues/6)
 
 Integrate a third party usage analytics service (e.g., Google Analytics). We should be collecting key user events, such as: faceting behavior, browsing behavior, what data is being viewed, what attributes are being used in searches, when the user has to "enable" more facets because the default list wasn't enough, how long they spend on certain views, etc. etc. etc.
@@ -26,12 +16,12 @@ Some additional constraints:
 2. Account details (e.g., the Google Analytics account where events are sent to) should come from a configuration, it should not be hardcoded to one operators GA account.
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
-### Interval check to verify session is still alive
+## Interval check to verify session is still alive
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1444)
 
 We discussed adding a polling function that will check the users session to see if it has changed. This can lead to a number of other feature improvements if we decide to add a session alive check in the background that talks with the server.
 
-# recordset app
+## recordset app
 
 
 ### update display annotation to include `show_empty`
@@ -60,14 +50,14 @@ When a facet is opened with 2 options, the height is fixed. When faceting criter
 ### have a distinct style for pre-selected filters
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1504)
 
-# record app
+## record app
 
 ### annotation to hide "add link"
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1229)
 
 modify an existing annotation or create a new one to hide the add link above related tables
 
-# recordedit app
+## recordedit app
 
 ### Show column comments in the form
 (formerly https://github.com/informatics-isi-edu/chaise/issues/380)
@@ -84,5 +74,5 @@ Add a preview of the submission data when the user clicks submit. Alternatively 
 
 Disable the submit button when no changes have been made.
 
-# General refactoring
+## General refactoring
 
