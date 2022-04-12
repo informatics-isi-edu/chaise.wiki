@@ -12,6 +12,11 @@ Data modelers can define comments on tables and columns within those tables to b
 
 The cases detailed above are the dynamic tooltips that can be set by data modelers. Other static tooltips are less necessary to track (and would create double logging based on user click actions on the content with static tooltips).
 
+## Add tooltip attribute to markdown
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/813)
+
+Allow data-modelers to define tooltips that look the same as chaise tooltips.
+
 ## Formal support for card views in visible-columns
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1489)
@@ -64,9 +69,9 @@ To avoid many clicks and interstitial changes that disorient the user, it would 
 
 The threshold for when to truncate row content should be configurable since there is no sensible default for arbitrary content models which may include images and other content.
 
-## Combine Range Filters
+## Better handling of mixture of facet filters
 
-(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/642)
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/642 https://github.com/informatics-isi-edu/ermrestjs/issues/681)
 
 ### Hide facets in annotation
 
