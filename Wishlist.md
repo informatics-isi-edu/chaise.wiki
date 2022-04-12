@@ -16,10 +16,16 @@ Some additional constraints:
 2. Account details (e.g., the Google Analytics account where events are sent to) should come from a configuration, it should not be hardcoded to one operators GA account.
 3. Operators/Administrators should be able to disable user event collection entirely for their own deployments.
 
-## Interval check to verify session is still alive
+### Interval check to verify session is still alive
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1444)
 
 We discussed adding a polling function that will check the users session to see if it has changed. This can lead to a number of other feature improvements if we decide to add a session alive check in the background that talks with the server.
+
+### Add ermrestjs developer guide
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/31)
+
+We discussed about adding a developer guide to ermrestjs that talks about how you can use the APIs to get the model information and data.
 
 ## recordset app
 
