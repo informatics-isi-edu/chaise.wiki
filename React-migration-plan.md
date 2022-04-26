@@ -1,16 +1,16 @@
 # Chaige migration plan
 
 
-### Deriva web apps
+## Deriva web apps
 
 - [ ] Extract the common config logic (getting the catalog, session, etc)
 - [ ] Publish chaise so it can be used in other apps
 - [ ] Create a skeleton of how to use the published chaise and document
 
 
-### Chaise apps
+## Chaise apps
 
-#### General
+### General
 
 - [x] config service
   - [x] catalog and static config
@@ -31,7 +31,7 @@
   - [ ] add i icon for elements with tooltip
   - [ ] ellipsis logic for text that is partially displayed
 
-#### Navbar
+### Navbar
 
 - [ ] HTML structure
   - [ ] proper scroll behavior
@@ -47,7 +47,7 @@
 - [x] go to rid
 - [x] profile modal
 
-#### RecordSet
+### RecordSet
 
 - [ ] HTML structure
   - [x] layout
@@ -113,7 +113,7 @@
   - [ ] check presence
 - [ ] test cases
 
-#### Record
+### Record
 
 - [ ] Skeleton of the app
 - [ ] HTML structure
@@ -156,7 +156,7 @@
     - handle errors, confirm delete
 - [ ] test cases
 
-#### RecordEdit
+### RecordEdit
 
 - [ ] Skeleton of the app
 - [ ] HTML structure
@@ -188,6 +188,6 @@
   - [ ] set all
 - [ ] multi-edit/create resultset
 
-#### Viewer
+### Viewer
 
 - ???
