@@ -20,7 +20,7 @@
   - [x] fetch session
   - [x] login
   - [x] logout
-  - [ ] login2 popup for termsAndConditionsConfig
+  - [ ] login2 popup for `termsAndConditionsConfig`
   - [ ] 401 handling
   - [ ] alert for session expired
   - [ ] validate session before mutation
@@ -39,7 +39,7 @@
   - [ ] styles/spacing
 - [ ] bundle that can be used by static sites
   - [ ] test in static sites and document how it can be achieved
-  - [ ] Come up with a plan about the clashing custom.css rules (new navbar vs old one)
+  - [ ] Come up with a plan about the clashing `custom.css` rules (new navbar vs old one)
   - [ ] minimal dependency set
 - [x] menu
 - [x] login menu
@@ -84,7 +84,7 @@
   - [x] column headers
     - [x] sort
   - [x] main content
-  - [ ] ellipsis (maxRecordsetRowHeight support)
+  - [ ] ellipsis (`maxRecordsetRowHeight` support)
   - [ ] edit
   - [ ] delete
   - [x] pagination
