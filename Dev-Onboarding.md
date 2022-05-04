@@ -47,7 +47,7 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 
 ## Installation
 
-In [this doc](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine) we added easier instructions on how to install ERMrestJS, Chaise, and deriva-webapps. As well as how you can run test cases. 
+In [this doc](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine) we added easier instructions on how to install ERMrestJS, Chaise, openseadragon-viewer, and deriva-webapps. As well as how you can run test cases. 
 
 ## [Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md)
 
