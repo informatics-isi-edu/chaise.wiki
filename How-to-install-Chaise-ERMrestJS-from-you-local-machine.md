@@ -1,34 +1,41 @@
-In this document we're assuming that all the accounts listed in [Dev onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding) are created and working.
+In this document, we're assuming that all the accounts listed in [Dev onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding) are created and working.
+
+## Table of contents
+- [Deployments](#deployments)
+- [Installing Chaise and ERMrestJS](#installing-chaise-and-ermrestjs)
+- [Installing openseadragon-viewer](#installing-openseadragon-viewer)
+- [Installing deriva-webapps](#installing-deriva-webapps)
+- [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
 
 ## Deployments
 
-To install Deriva, you can technically clone all the server and client components on your local machine and then direct Apache (or any other HTTP servers) to serve them for you. But that would require a lot of configurations. To make things simpler, we're always going to install client stack on a deployment that already has all the server components that we need. Each deployment typically has the following three different virtual machines:
+To install Deriva, you can technically clone all the server and client components on your local machine and then direct Apache (or any other HTTP servers) to serve them for you. But that would require a lot of configurations. To simplify things, we're always going to install the client stack on a deployment that already has all the server components we need. Each deployment typically has the following three different virtual machines:
 
-- **dev**: Used solely for testing purposes. The data on this machine is usually a clone of real data on the deployment, but can be modified for test purposes. All the software on dev servers are updated hourly (in same cases daily) based on the `master` branch.
-- **production**: The actual production machine where the real data is stored and users interact with. You should not (and most probably cannot) modify data on production servers. Unless specifically asked, you will never work directly on production.
-- **staging**: This machine is used for a transition from dev to production. Before deploying all the updated software to production, staging will get updated and manually tested. The same as production, unless specifically asked, you will never work directly on this types of machines.
+- **dev**: Used solely for testing purposes. The data on this machine is usually a clone of real data on the deployment but can be modified for test purposes. All the software on dev servers is updated hourly (in some cases daily) based on the `master` branch.
+- **production**: The actual production machine where the real data is stored. You should not (and most probably cannot) modify data on production servers. Unless specifically asked, you will never work directly on production.
+- **staging**: This machine is used to transition from dev to production. Before deploying all the updated software to production, staging will get updated and manually tested. The same as production, you will never work directly on these types of machines unless specifically asked.
 
 
 While working on different features, you might have to work with different deployments. In the following, we will explain some of the more common ones:
 
-1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes so it only has the dev machine. You should have admin access to the database. Which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
+1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
 
-2. rbk-dev (https://dev.rebuildingakidney.org/): The dev server of rebuildingakidney (RBK.) Some deriva webapps are designed based on the data hosted in this deployment. You don't have all the admin access in this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to.
+2. rbk-dev (https://dev.rebuildingakidney.org/): The dev server of rebuildingakidney (RBK.) You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment.
 
-3. facebase-dev (https://dev.facebase.org/): The dev server of facebase (fb.) You most probably won't directly use this deployment. We usually use this deployment to double check features.
+3. facebase-dev (https://dev.facebase.org/): The dev server of facebase (fb.) You most probably won't directly use this deployment. We usually use this deployment to double-check features.
 
 
 ## Installing Chaise and ERMrestJS
 
 [Chaise](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/installation.md) and [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/installation.md) have installation instructions. But to just make it easier, we will explain how you can install them step by step:
 
-0. Make sure [Node.js](https://nodejs.org/en/) is installed on your machine. I recommend installing it with [nvm](https://github.com/nvm-sh/nvm) which allows you to switch between different versions easily.
+0. Ensure [Node.js](https://nodejs.org/en/) is installed on your machine. I recommend installing it with [nvm](https://github.com/nvm-sh/nvm), allowing you to switch between different versions easily.
 
-1. Make sure your VPN is connected. To be able to talk to servers you need to be in the ISI network.
+1. Make sure your VPN is connected. To talk to servers, you need to be in the ISI network.
 
-2. Make sure your public key is attached to your local ssh profile, and it's the same key that you shared with us. 
+2. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
 
-3. Try connecting to server with ssh. When you do `ssh dev.isrd.isi.edu` it will implicitly use your current username that you have in your local machine. If your local username is not the same as the one on server, you need to explicitly specify it so `ssh USERNAME@dev.isrd.isi.edu`
+3. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
 
 4. Clone the repositories:
     ```sh
@@ -42,34 +49,34 @@ While working on different features, you might have to work with different deplo
    ISI_USERNAME=ashafaei
    CHAISE_FOLDER=chaise
    ERMRESTJS_FOLDER=ermrestjs
-   
+
    export WEB_URL_ROOT=/~${ISI_USERNAME}/
    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}:public_html/
    export ERMRESTJS_REL_PATH=${ERMRESTJS_FOLDER}/
    export CHAISE_REL_PATH=${CHAISE_FOLDER}/
    ```
-   I'm not entirely sure how you can do this in windows but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In unix systems, you need to add those loines (using your own username) to you to the shell environment that you’re using for your terminal. You can achieve this by simply copying the lines to your terminal and pressing enter. But as soon as you close your current terminal these values will be wiped out. To make sure this is applied to all of your terminal profiles you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
+   I'm not entirely sure how you can do this in windows, but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In Unix systems, you need to add those lines (using your own username) to you to the shell environment that you’re using for your terminal. You can simply copy the lines to your terminal and press enter. But as soon as you close your current terminal, these values will be wiped out. To make sure this is applied to all of your terminal profiles, you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
 
 6. Use `echo` command to make sure these variables are correct, so
-   
+
    ```sh
    echo $WEB_URL_ROOT
    echo $WEB_INSTALL_ROOT
    echo $ERMRESTJS_REL_PATH
    echo $CHAISE_REL_PATH
    ```
-  This should print the values that you defined and not `/var/www/html` paths.
+  This should print the defined values and not `/var/www/html` paths.
 
 7. Install Chaise and ERMrsetJS:
-   
+
    ```
    cd chaise
    make install
    cd ../ermrestjs
    make install
    ```
-   If your `make install` was successful, you should not see any errors and in the end you should get a message like the following:
-   
+   If your `make install` was successful, you should not see any errors, and in the end, you should get a message like the following:
+
    ```
    sent 35468 bytes  received 9374 bytes  29894.67 bytes/sec
    total size is 62815006  speedup is 1400.81.
@@ -79,41 +86,75 @@ While working on different features, you might have to work with different deplo
 8. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
    - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
 
-9. If you can see Chaise properly, that means the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to depoly them to the server and see the changes. Feel free to try this out.
+9. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to deploy them to the server and see the changes. Feel free to try this out.
+
+## Installing openseadragon-viewer
+
+[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently only rebuildingakidney and facebase have the required models to support the viewer app. For development purposes let's just ffocus on `dev.rebuildingakidney.org` server:
+
+1. Make sure you can ssh to `dev.rebuildingakidney.org`.
+
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.rebuildingakidney.org`.
+
+3. Clone the repository:
+   ```sh
+   git clone git@github.com:informatics-isi-edu/openseadragon-viewer.git
+   ```
+4. Make sure the environment variables are properly set. We're using the same convention that we have in ermrsetjs/chaise here. The following is how I'm setting them up:
+    ```sh
+    OSD_VIEWER_FOLDER=openseadragon-viewer
+
+    export WEB_INSTALL_ROOT={ISI_USERNAME}@${SERVER}
+    export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
+    ```
+
+5. viewer app won't work out of the box and requires configuration. You can find more information about this file in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md). The RBK specific config file is already defined under `/var/www/` location, so let's just copy it in your user directory:
+
+    ```sh
+    ssh dev.rebuildingakidney.org
+    cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/viewer/viewer-config.js
+    ```
+6. Now that the installation is done, you need to find an image that you can test it with. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
 ## Installing deriva-webapps
 
-[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment, or based on a specific configuration. So for installing these apps, we're going to use `dev.rebuildingakidney.org` server:
+[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.rebuildingakidney.org` server:
 
 1. Make sure you can ssh to `dev.rebuildingakidney.org`.
 
 2. Follow the previous steps to install Chaise and ERMrestJS on `dev.rebuildingakidney.org`.
 
 2. Clone the repository:
-   ```
+   ```sh
    git clone git@github.com:informatics-isi-edu/deriva-webapps.git
    ```
 
-3.  Make sure the environment variables are properly set. The following is how I'm setting them up:
-  
-  ```
-  export WEBAPPSDIR={ISI_USERNAME}@${SERVER}:public_html/deriva-webapps
-  ```
+3. Make sure the environment variables are properly set. We're using the same convention that we have in ermrsetjs/chaise here. The following is how I'm setting them up:
+
+    ```sh
+    WEBAPPS_FOLDER=openseadragon-viewer
+
+    export WEB_INSTALL_ROOT={ISI_USERNAME}@${SERVER}
+    export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
+    ```
 
 4. Run `make install`
 
 5. deriva-webapps won't work out of the box and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
-  ```
-  ssh dev.rebuildingakidney.org
-  cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
-  ```
+    ```sh
+    ssh dev.rebuildingakidney.org
+    cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
+    ```
+
+    Note:
+     - To simplify this process you can also do `make install-w-config` in the step 4. By doing so, the config files in your local directory will also be copied to the server.
 
 6. Access the app by navigating to `https://dev.rebuildingakidney.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
 
 
 ## Running ERMrestJS and Chaise tests
 
-You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md). 
+You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md).
 
 1. To run test cases in ERMrestJS and Chaise, you need [ermrestdatautils](https://github.com/informatics-isi-edu/ermrestdatautils). This component is used for creating test data. So clone it:
 
@@ -136,7 +177,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     ISI_SERVER=dev.isrd.isi.edu
     ISI_USERNAME=ashafaei
     CHAISE_FOLDER=chaise
-  
+
     export REMOTE_CHAISE_DIR_PATH=${ISI_USERNAME}@${ISI_SERVER}:public_html/${CHAISE_FOLDER}
     export CHAISE_BASE_URL=https://${ISI_SERVER}/~{ISI_USERNAME}/${CHAISE_FOLDER}
     export ERMREST_URL=https://${ISI_SERVER}/ermrest
@@ -148,21 +189,21 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
 
 5. Make sure all the environment variables are correct.
 
-6. Make sure all the node dependencies are installed in Chaise and ERMrestJS. During installation we're only installing "production" dependencies, so 
+6. Make sure all the node dependencies are installed in Chaise and ERMrestJS. During installation, we're only installing "production" dependencies, so
 
     ```sh
     cd chaise
-    npm install
+    make deps-test
     cd ../ermrestjs
     npm install
     ```
 
-7. Run test cases 
+7. Run test cases
     ```
     cd ermrestjs
     make test
     cd chaise
     make test
     ```
-    (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you made sure it can run the tests. It's lengthy and you just want to make sure that you can actually run it, not that every test case is passing.)
+    (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you make sure it can run the tests. It's lengthy, and you just want to ensure that you can run it, not that every test case is passing.)
 
