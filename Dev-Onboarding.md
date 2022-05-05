@@ -53,6 +53,10 @@ In [this doc](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-
 
 Includes AngularJS related guidelines including when to use `$scope` vs. `controllerAs` and Error handling guidelines with promise chains and asynchronous calls. This also includes general principles that we follow during development.
 
+## [React Dev Guide](https://github.com/informatics-isi-edu/chaise/blob/react/docs/dev-docs/react-dev-guide.md)
+
+Includes React related guidelines for code styles, installation, app structure, and common functionality. This includes general principles that we follow during development.
+
 ## [Unit Test Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md)
 
 This wiki page details how the unit test suite works for testing the web service layer. Similarly to the E2E test suite, this suite runs on Travis-CI automatically when code is merged into master.
