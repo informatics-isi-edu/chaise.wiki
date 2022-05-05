@@ -36,7 +36,7 @@ You can find the complete list of our publications [on ISRD website](http://isrd
 
 - [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs) is the repository where the web service layer exists. This communicates between Chaise and [ERMrest](https://github.com/informatics-isi-edu/ermrest) which is the database API layer.
 - [ErmrestDataUtils](https://github.com/informatics-isi-edu/ErmrestDataUtils) is the repository where the data ingest code exists. This is used by the test suites in Chaise and ERMrestJS to create catalogs/schemas and to populate their associated data.
-- [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is a 2D image viewer that is used by the viewer app. You can find more information about viewer app [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md).
+- [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is a 2D image viewer that is used by the viewer app. You can find more information about viewer app [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md), and the developer guide for openseadragon-viewer can be found [here](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/docs/dev-docs/dev-guide.md).
 - [Deriva webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are small web applications that use Chaise code but are not general to all the deployments.
   - boolean-search: Allows users to construct structured filter and navigate to recordset app ([example](https://www.rebuildingakidney.org/deriva-webapps/boolean-search/)).
   - heatmap: Display a heatmap ([example](https://www.rebuildingakidney.org/chaise/record/#2/Common:Gene/RID=Q-3MA6))
