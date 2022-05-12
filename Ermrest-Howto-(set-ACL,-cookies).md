@@ -163,3 +163,5 @@ chmod u=rwx,go=rx /home/<username>/.ssh
 chmod u=rw,go=r /home/<username>/.ssh/authorized_keys
 restorecon -rv /home/<username>/public_html
 ```
+
+> NOTE: After trying the above, I realized that not creating the public_html and letting students to create it themselves is easier. The above instructions doesn't work properly for public_html permissions.
