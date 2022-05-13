@@ -92,6 +92,12 @@ While working on different features, you might have to work with different deplo
 
 9. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to deploy them to the server and see the changes. Feel free to try this out.
 
+10. You might notice that some elements (faceting for example) is hidden in your user directory, or the navbar looks different. This is because of `chaise-config.js`. You can find more information about this file in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your own user directory:
+   ```sh
+   ssh USERNAME@dev.isrd.isi.edu
+   cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
+   ```
+
 ## Installing openseadragon-viewer
 
 [openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently only rebuildingakidney and facebase have the required models to support the viewer app. For development purposes let's just ffocus on `dev.rebuildingakidney.org` server:
