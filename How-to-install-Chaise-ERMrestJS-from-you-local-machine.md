@@ -116,7 +116,7 @@ While working on different features, you might have to work with different deplo
 
     ```sh
     ssh dev.rebuildingakidney.org
-    cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/viewer/viewer-config.js
+    cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/viewer/viewer-config.js
     ```
 6. Now that the installation is done, you need to find an image that you can test it with. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
