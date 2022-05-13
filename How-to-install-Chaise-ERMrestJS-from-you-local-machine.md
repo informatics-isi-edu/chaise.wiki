@@ -36,8 +36,12 @@ While working on different features, you might have to work with different deplo
 2. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
 
 3. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
+    - If it's asking for password this means that it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly setup you account.
+    - If you're getting any other error, please let us know.
 
-4. Clone the repositories:
+4. After making sure you can `ssh`, log out of the server. As we mentioned before, we're going to install from local machine. 
+
+4. In your local machine, clone the repositories:
     ```sh
     git clone git@github.com:informatics-isi-edu/ermrestjs.git
     git clone git@github.com:informatics-isi-edu/chaise.git
@@ -65,7 +69,7 @@ While working on different features, you might have to work with different deplo
    echo $ERMRESTJS_REL_PATH
    echo $CHAISE_REL_PATH
    ```
-  This should print the defined values and not `/var/www/html` paths.
+    This should print the defined values and not `/var/www/html` paths.
 
 7. Install Chaise and ERMrsetJS:
 
