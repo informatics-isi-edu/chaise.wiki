@@ -1,4 +1,4 @@
-In this document, we're assuming that all the accounts listed in [Dev onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding) are created and working.
+This document assumes that all the accounts listed in [Dev onboarding](https://github.com/informatics-isi-edu/chaise/wiki/Dev-Onboarding) are created and working.
 
 ## Table of contents
 - [Deployments](#deployments)
@@ -11,9 +11,9 @@ In this document, we're assuming that all the accounts listed in [Dev onboarding
 
 To install Deriva, you can technically clone all the server and client components on your local machine and then direct Apache (or any other HTTP servers) to serve them for you. But that would require a lot of configurations. To simplify things, we're always going to install the client stack on a deployment that already has all the server components we need. Each deployment typically has the following three different virtual machines:
 
-- **dev**: Used solely for testing purposes. The data on this machine is usually a clone of real data on the deployment but can be modified for test purposes. All the software on dev servers is updated hourly (in some cases daily) based on the `master` branch.
-- **production**: The actual production machine where the real data is stored. You should not (and most probably cannot) modify data on production servers. Unless specifically asked, you will never work directly on production.
-- **staging**: This machine is used to transition from dev to production. Before deploying all the updated software to production, staging will get updated and manually tested. The same as production, you will never work directly on these types of machines unless specifically asked.
+- **dev**: Used solely for testing purposes. The data on this machine is usually a clone of production-level data on the deployment but can be modified for test purposes. All the software on dev servers is updated hourly (in some cases daily) based on the `master` branch.
+- **production**: The actual production machine where the production-level data is stored. You should not (and most probably cannot) modify data on production servers. Unless specifically asked, you will never work directly on production.
+- **staging**: This machine is used to transition from dev to production. Before deploying all the updated software to production, staging will get updated and manually tested. The same as production, you will never work directly on these machines unless specifically asked.
 
 
 While working on different features, you might have to work with different deployments. In the following, we will explain some of the more common ones:
@@ -36,10 +36,10 @@ While working on different features, you might have to work with different deplo
 2. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
 
 3. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
-    - If it's asking for password this means that it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly setup you account.
-    - If you're getting any other error, please let us know.
+    - If it's asking for a password, it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly set up your account.
+    - If you're getting any errors, please let us know.
 
-4. After making sure you can `ssh`, log out of the server. As we mentioned before, we're going to install from local machine. 
+4. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine. 
 
 4. In your local machine, clone the repositories:
     ```sh
@@ -53,13 +53,15 @@ While working on different features, you might have to work with different deplo
    ISI_USERNAME=ashafaei
    CHAISE_FOLDER=chaise
    ERMRESTJS_FOLDER=ermrestjs
+   OSD_VIEWER_FOLDER=openseadragon-viewer
 
    export WEB_URL_ROOT=/~${ISI_USERNAME}/
    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}:public_html/
    export ERMRESTJS_REL_PATH=${ERMRESTJS_FOLDER}/
    export CHAISE_REL_PATH=${CHAISE_FOLDER}/
+   export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
    ```
-   I'm not entirely sure how you can do this in windows, but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In Unix systems, you need to add those lines (using your own username) to you to the shell environment that you’re using for your terminal. You can simply copy the lines to your terminal and press enter. But as soon as you close your current terminal, these values will be wiped out. To make sure this is applied to all of your terminal profiles, you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
+   I'm not entirely sure how you can do this in windows, but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In Unix systems, you need to add those lines (using your own username) to the shell environment you’re using for your terminal. You can copy the lines to your terminal and press enter. But as soon as you close your current terminal, these values will be wiped out. To make sure this is applied to all of your terminal profiles, you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
 
 6. Use `echo` command to make sure these variables are correct, so
 
@@ -68,6 +70,7 @@ While working on different features, you might have to work with different deplo
    echo $WEB_INSTALL_ROOT
    echo $ERMRESTJS_REL_PATH
    echo $CHAISE_REL_PATH
+   echo $OSD_VIEWER_REL_PATH
    ```
     This should print the defined values and not `/var/www/html` paths.
 
@@ -92,7 +95,7 @@ While working on different features, you might have to work with different deplo
 
 9. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to deploy them to the server and see the changes. Feel free to try this out.
 
-10. You might notice that some elements (faceting for example) is hidden in your user directory, or the navbar looks different. This is because of `chaise-config.js`. You can find more information about this file in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your own user directory:
+10. You might have noticed that some elements (faceting, for example) are hidden in your user directory, or the navbar looks different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
    ```sh
    ssh USERNAME@dev.isrd.isi.edu
    cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
@@ -100,7 +103,7 @@ While working on different features, you might have to work with different deplo
 
 ## Installing openseadragon-viewer
 
-[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently only rebuildingakidney and facebase have the required models to support the viewer app. For development purposes let's just ffocus on `dev.rebuildingakidney.org` server:
+[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently, only rebuildingakidney and facebase have the required models to support the viewer app. For development purposes, let's just focus on `dev.rebuildingakidney.org` server:
 
 1. Make sure you can ssh to `dev.rebuildingakidney.org`.
 
@@ -110,7 +113,7 @@ While working on different features, you might have to work with different deplo
    ```sh
    git clone git@github.com:informatics-isi-edu/openseadragon-viewer.git
    ```
-4. Make sure the environment variables are properly set. We're using the same convention that we have in ermrsetjs/chaise here. The following is how I'm setting them up:
+4. Make sure the environment variables are properly set. We're using the same convention in ermrsetjs/chaise here. The following is how I'm setting them up (These variables are already defined as part of Chaise installation. So if you're using `bashrc` you don't need to define them again):
     ```sh
     OSD_VIEWER_FOLDER=openseadragon-viewer
 
@@ -118,13 +121,13 @@ While working on different features, you might have to work with different deplo
     export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
     ```
 
-5. viewer app won't work out of the box and requires configuration. You can find more information about this file in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md). The RBK specific config file is already defined under `/var/www/` location, so let's just copy it in your user directory:
+5. viewer app won't work out of the box and requires configuration. The RBK-specific config file is already defined under `/var/www/` location, so let's copy it into your user directory. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md):
 
     ```sh
     ssh dev.rebuildingakidney.org
     cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/viewer/viewer-config.js
     ```
-6. Now that the installation is done, you need to find an image that you can test it with. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
+6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
 ## Installing deriva-webapps
 
@@ -139,7 +142,7 @@ While working on different features, you might have to work with different deplo
    git clone git@github.com:informatics-isi-edu/deriva-webapps.git
    ```
 
-3. Make sure the environment variables are properly set. We're using the same convention that we have in ermrsetjs/chaise here. The following is how I'm setting them up:
+3. Make sure the environment variables are properly set. We're using the same convention in ermrestjs/chaise here. The following is how I'm setting them up:
 
     ```sh
     WEBAPPS_FOLDER=openseadragon-viewer
@@ -150,14 +153,14 @@ While working on different features, you might have to work with different deplo
 
 4. Run `make install`
 
-5. deriva-webapps won't work out of the box and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
+5. deriva-webapps won't work out of the box, and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
     ```sh
     ssh dev.rebuildingakidney.org
     cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
     ```
 
     Note:
-     - To simplify this process you can also do `make install-w-config` in the step 4. By doing so, the config files in your local directory will also be copied to the server.
+     - To simplify this process, you can also do `make install-w-config` in step 4. By doing so, the config files in your local directory will also be copied to the server.
 
 6. Access the app by navigating to `https://dev.rebuildingakidney.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
 
@@ -181,7 +184,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
 
 3. You can only run test cases on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
 
-4. There are a few other environment variables that you need to define for test cases. This is how I'm defining them:
+4. You need to define a few other environment variables for test cases. This is how I'm defining them:
 
     ```sh
     ISI_SERVER=dev.isrd.isi.edu
@@ -194,8 +197,8 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
     export RESTRICTED_AUTH_COOKIE='webauthn=YOUR_SECOND_COOKIE;'
     ```
-    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your main user account in isrd-dev. Navigate to [a chaise page in isrd-dev](https://dev.isrd.isi.edu/chaise/recordset/#1/isa:dataset), make sure you're logged in and grab your cookie value.
-    - `RESTRICTED_AUTH_COOKIE` is the cookie of a secondary user. Navigate to a chaise page, login with a secondary account (you can do this in an incognito window), and grab its cookie.
+    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your primary user account in isrd-dev. Navigate to [a chaise page in isrd-dev](https://dev.isrd.isi.edu/chaise/recordset/#1/isa:dataset), make sure you're logged in, and grab your cookie value.
+    - `RESTRICTED_AUTH_COOKIE` is the cookie of a secondary user. Please navigate to a chaise page, log in with a secondary account (you can do this in an incognito window), and grab its cookie.
 
 5. Make sure all the environment variables are correct.
 
