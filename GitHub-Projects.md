@@ -8,3 +8,5 @@ Automating projects using GitHub Actions:
 
 A blog post about automating the addition of issues to projects:
 [Blog](https://www.cloudwithchris.com/blog/automate-adding-gh-issues-projects-beta/)
+
+Found a GitHub app for the same, but issues persist in the execution: [App](https://github.com/srggrs/assign-one-project-github-action)
