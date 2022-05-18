@@ -1,9 +1,14 @@
 This wiki page includes all the useful information that we found regarding the GitHub Projects (beta).
 
-Official GitHub Documentation on using GraphQL API to update projects:
+Findings:
+1. asdf
+asdlf
+
+
+1. Official GitHub Documentation on using GraphQL API to update projects:
 [Updating Projects using GraphQL API](https://docs.github.com/en/issues/trying-out-the-new-projects-experience/using-the-api-to-manage-projects#updating-projects)
 
-Automating projects using GitHub Actions:
+1. Automating projects using GitHub Actions:
 [Automation using GitHub actions](https://docs.github.com/en/issues/trying-out-the-new-projects-experience/automating-projects#github-actions-workflows)
 
 A blog post about automating the addition of issues to projects:
