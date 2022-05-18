@@ -5,3 +5,6 @@ Official GitHub Documentation on using GraphQL API to update projects:
 
 Automating projects using GitHub Actions:
 [Automation using GitHub actions](https://docs.github.com/en/issues/trying-out-the-new-projects-experience/automating-projects#github-actions-workflows)
+
+A blog post about automating the addition of issues to projects:
+[Blog](https://www.cloudwithchris.com/blog/automate-adding-gh-issues-projects-beta/)
