@@ -122,7 +122,7 @@ Given this, the following is how I recommend installing Chaise in this branch:
     ```sh
     make npm-install-all-modules
     ```
-3. (optional) Properly define `NODE_ENV` depending on whether you want to test in dev mode or production:
+3. (optional) Properly define `NODE_ENV` depending on whether you want to install in dev mode or production:
 
     ```sh
     export NODE_ENV="production"
