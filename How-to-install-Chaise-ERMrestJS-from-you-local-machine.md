@@ -21,7 +21,7 @@ While working on different features, you might have to work with different deplo
 
 1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
 
-2. rbk-dev (https://dev.rebuildingakidney.org/): The dev server of rebuildingakidney (RBK.) You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment.
+2. rbk-dev/gudmap-dev (https://dev.rebuildingakidney.org/ or https://dev.gudmap.org/): The dev server of rebuildingakidney (RBK.) You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment. gudmap.org and rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
 
 3. facebase-dev (https://dev.facebase.org/): The dev server of facebase (fb.) You most probably won't directly use this deployment. We usually use this deployment to double-check features.
 
