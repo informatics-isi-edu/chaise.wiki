@@ -122,17 +122,19 @@ Given this, the following is how I recommend installing Chaise in this branch:
     ```sh
     make npm-install-all-modules
     ```
-3. (optional) Properly define `NODE_ENV` depending on whether you want to install in dev mode or production:
+3. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
 
     ```sh
     export NODE_ENV="production"
     ```
-    - Use production mode by default. Use dev mode only when you want to debug.
-    - If you don't define this environment variable, Chaise will use production mode by default.
+    - Use "production" mode by default. Use "development" mode only when you want to debug.
+    - If this environment variable is not defined, Chaise will use "production" mode by default.
 4. Install Chaise without changing the dependencies (the same env variables that are used in `master` are needed here as well):
     ```
     make install-wo-deps
     ```
+    - You can choose a different Chaise folder if you want to install both `master` and `react` branches in your user directory. For instance, I use `chaise` folder for master, `chaise-prod` for production, and `chaise-dev` for development. This way I can test all three side by side whenever I need to.
+
 5. Test Chaise the same way, and you can use `chaise- config` the same way as `master`.
 
 6. After making any change to the `react` branch, make sure to call `make lint` before merging your code.
