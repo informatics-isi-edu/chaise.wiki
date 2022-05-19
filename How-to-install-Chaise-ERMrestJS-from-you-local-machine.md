@@ -76,7 +76,7 @@ While working on different features, you might have to work with different deplo
 
 7. Install Chaise and ERMrsetJS:
 
-   ```
+   ```sh
    cd chaise
    make install
    cd ../ermrestjs
@@ -96,10 +96,46 @@ While working on different features, you might have to work with different deplo
 9. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to deploy them to the server and see the changes. Feel free to try this out.
 
 10. You might have noticed that some elements (faceting, for example) are hidden in your user directory, or the navbar looks different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
-   ```sh
-   ssh USERNAME@dev.isrd.isi.edu
-   cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
-   ```
+     ```sh
+     ssh USERNAME@dev.isrd.isi.edu
+     cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
+     ```
+
+## Installing Chaise `react` branch
+
+Since we're gradually migrating, some applications are still using AngularJS. That's why the installation must take care of the two bundling methods. 
+  - AngularJS apps are bundled manually based on the listed dependencies in the `Makefile`, and proper `index.html` files are created in the app folders. In the end, we're copying all the folders to the production.
+  - React bundles are handled using Webpack. Webpack will generate all the necessary files under `dist`, and we're only copying those folders to the production.
+
+Other than how the build process is done, we treat the dependencies differently in the `react` branch. In `master`, the `devDependencies` are only needed while running test cases, but in `react`, some other `devDependencies` are added, which are helpful while working on Chaise. We explained this in-depth in [here](https://github.com/informatics-isi-edu/chaise/blob/react/docs/dev-docs/dev-guide.md#building-and-installation). 
+
+Given this, the following is how I recommend installing Chaise in this branch:
+
+0. The following are assuming you could properly install `master` branch of Chaise (you are connected to VPN, you have proper access, Chaise is cloned, etc.). 
+
+1. Switch to `react branch`:
+    ```sh
+    git checkout react
+    ```
+2. Directly install all the dependencies:
+    ```sh
+    make npm-install-all-modules
+    ```
+3. (optional) Properly define `NODE_ENV` depending on whether you want to test in dev mode or production:
+
+    ```sh
+    export NODE_ENV="production"
+    ```
+    - Use production mode by default. Use dev mode only when you want to debug.
+    - If you don't define this environment variable, Chaise will use production mode by default.
+4. Install Chaise without changing the dependencies (the same env variables that are used in `master` are needed here as well):
+    ```
+    make install-wo-deps
+    ```
+5. Test Chaise the same way, and you can use `chaise- config` the same way as `master`.
+
+6. After making any change to the `react` branch, make sure to call `make lint` before merging your code.
+
 
 ## Installing openseadragon-viewer
 
