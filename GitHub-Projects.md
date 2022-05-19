@@ -22,3 +22,9 @@ This wiki page includes all the useful information that we found regarding the G
 Found a latest changelog update posted by GitHub in last month for the bulk addition of issues to a project board and adding new issues to the repository through an already open issue for the same use case as us: [Changelog Post](https://github.blog/changelog/2022-04-07-the-new-github-issues-april-7th-update/)
 
 GitHub action workflow: [Add to project action](https://github.com/actions/add-to-project)
+
+I tried the above solution in the following test organization and repository I created: 
+
+[Repository](https://github.com/Test-Org-Nikhil/TestRepo)
+[Project Board](https://github.com/orgs/Test-Org-Nikhil/projects/1)
+[Issues](https://github.com/Test-Org-Nikhil/TestRepo/issues)
