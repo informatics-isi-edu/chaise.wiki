@@ -26,5 +26,9 @@ GitHub action workflow: [Add to project action](https://github.com/actions/add-t
 I tried the above solution in the following test organization and repository I created: 
 
 [Repository](https://github.com/Test-Org-Nikhil/TestRepo)
+
+
 [Project Board](https://github.com/orgs/Test-Org-Nikhil/projects/1)
+
+
 [Issues](https://github.com/Test-Org-Nikhil/TestRepo/issues)
