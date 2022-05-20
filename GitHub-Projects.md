@@ -1,5 +1,6 @@
 This wiki page includes all the useful information that we found regarding the GitHub Projects (beta).
 
+
 **Findings:**
 
 1. Official GitHub Documentation on using GraphQL API to update projects:
@@ -19,7 +20,7 @@ This wiki page includes all the useful information that we found regarding the G
 **Final Resolution:**
 
 
-Found a latest changelog update posted by GitHub in last month for the bulk addition of issues to a project board and adding new issues to the repository through an already open issue for the same use case as us: [Changelog Post](https://github.blog/changelog/2022-04-07-the-new-github-issues-april-7th-update/)
+Found the latest changelog update posted by GitHub last month for the bulk addition of issues to a project board and adding new issues to the repository through an already open issue for the same use case as us: [Changelog Post](https://github.blog/changelog/2022-04-07-the-new-github-issues-april-7th-update/)
 
 GitHub action workflow: [Add to project action](https://github.com/actions/add-to-project)
 
@@ -32,6 +33,7 @@ I tried the above solution in the following test organization and repository I c
 
 
 [Issues](https://github.com/Test-Org-Nikhil/TestRepo/issues)
+
 
 
 **GitHub Projects Roadmap for issues:**
