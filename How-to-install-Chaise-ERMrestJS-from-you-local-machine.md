@@ -156,7 +156,7 @@ Given this, the following is how I recommend installing Chaise in this branch:
     ```sh
     OSD_VIEWER_FOLDER=openseadragon-viewer
 
-    export WEB_INSTALL_ROOT={ISI_USERNAME}@${SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
     export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
     ```
 
@@ -186,7 +186,7 @@ Given this, the following is how I recommend installing Chaise in this branch:
     ```sh
     WEBAPPS_FOLDER=openseadragon-viewer
 
-    export WEB_INSTALL_ROOT={ISI_USERNAME}@${SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
     export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
     ```
 
@@ -231,7 +231,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     CHAISE_FOLDER=chaise
 
     export REMOTE_CHAISE_DIR_PATH=${ISI_USERNAME}@${ISI_SERVER}:public_html/${CHAISE_FOLDER}
-    export CHAISE_BASE_URL=https://${ISI_SERVER}/~{ISI_USERNAME}/${CHAISE_FOLDER}
+    export CHAISE_BASE_URL=https://${ISI_SERVER}/~${ISI_USERNAME}/${CHAISE_FOLDER}
     export ERMREST_URL=https://${ISI_SERVER}/ermrest
     export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
     export RESTRICTED_AUTH_COOKIE='webauthn=YOUR_SECOND_COOKIE;'
