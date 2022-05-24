@@ -2,7 +2,6 @@
 * Make sure to have access to the following accounts: 
   - ISI email address
   - GitHub: You can use USC/ISI/personal email to create a GitHub account. 
-  - [ZenHub](http://zenhub.com): Create an account and connect it to your Github account.
   - Slack: This is an ISI-wide service. It probably needs your ISI account.
   - [globusid](https://globus.org). You can use whatever email for account creation.
 * Once you have GitHub and Globus ID accounts, send them to Hongsuda to be added to the group. 
