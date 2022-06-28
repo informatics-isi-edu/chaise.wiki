@@ -32,6 +32,8 @@ In this case, it would be
 npx protractor test/e2e/specs/all-features/navbar/protractor.conf.js
 ```
 
+You can also use a similar method to initiate a inspector where you can add break points in the code. For more info please refer to [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md#debugging).
+
 ### Evaluation and what to do with failures
 
 Test cases that were evaluated already (mainly the recordset tests `test/specs/*/recordset/*.spec.js`) will have test cases commented out with a `TODO` proceeding them explaining what feature the test case relies on or what bug is present in the code causing the test case to fail. While working through test cases, part of evaluating why a test case is failing is to make sure that the feature the test is verifying is implemented. If the feature is not implemented, the test case should be commented out with a `TODO` written in a comment before explaining what feature/bug is preventing it from passing.
