@@ -2,11 +2,37 @@ This document will focus on the process of making sure the existing e2e test cas
 
 In practice, we should be able to use Protractor to test any website, regardless of whether it's using AngularJS. That's why our current goal is to ensure the existing test specs are properly working without needing to change the underlying test framework.
 
+## Useful links
+
+Here you can find all the test-related documents that we have:
+[End to End testing](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md): The main document that explains how you can run or debug test cases. You can find a simplified version of this document [here](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine#running-ermrestjs-and-chaise-tests).
+[Writing End to End Test cases](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test-writing.md): This document will go over all the things that you should know while writing test cases. While we're not adding new test cases as part of the migration, we should ensure we're following the guidelines.
+[Test FAQ](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/test-faq.md): Goes over the issue/questions that were recurring. 
+
 ## Recommended process
+In this section, we will go over how you can run individual specs and how you should go about fixing the tests.
 
-Before trying to run any of the tests, make sure you read about setting up the testing environment. Please see the [e2e test setup](e2e-test.md) for more information.
+### Setup
+Before running test cases, follow the installation guide on properly deploying the chaise and installing the test dependencies. The following is how I recommend going about this (assuming all the required env variables are properly defined):
 
-To test an individual spec, go to makefile, _...please fill in_ 
+Install the test dependencies first by calling `make deps-test`. Other than installing the node modules, this command will also update the Chrome web driver we're using for testing. If the web driver installation fails, run `make update-webdriver`, which will only attempt updating the Chrome web driver.
+Install chaise by doing `make dist-wo-deps && make deploy`. It's essential that you don't install dependencies again. Running `make dist` will install dependencies for production mode and remove all the test-related dependencies. So avoid calling it.
+
+### Running test cases
+While we have specific `make` targets to run test cases, you need more granular control over the running specs during migration. To do so, we recommend directly calling the protractor with the specific config file.
+
+For example, assume you're tasked with ensuring [navbar's `base-config.spec.js`](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/all-features/navbar/base-config.spec.js) can run in React branch. You should first find the closest `protractor.config.js` file to it. Using the `specs` property, these config files will specify which spec files should be called. In the navbar example, the config is not customizing the `specs` property; therefore, all the `*.spec.js` files under this directory will be called. But [in this example](https://github.com/informatics-isi-edu/chaise/blob/master/test/e2e/specs/delete-prohibited/recordset/ind-facet.conf.js), you can see how the `specs` is defined to specify which specs should run.
+
+Internally our `make` targets use these config files and run them against the installed `protractor`. For our current purpose, we're going to do the same by running the following:
+```
+npx protractor <config-file-location>
+```
+In this case, it would be
+```
+npx protractor test/e2e/specs/all-features/navbar/protractor.conf.js
+```
+
+### Evaluation and what to do with failures
 
 Test cases that were evaluated already (mainly the recordset tests `test/specs/*/recordset/*.spec.js`) will have test cases commented out with a `TODO` proceeding them explaining what feature the test case relies on or what bug is present in the code causing the test case to fail. While working through test cases, part of evaluating why a test case is failing is to make sure that the feature the test is verifying is implemented. If the feature is not implemented, the test case should be commented out with a `TODO` written in a comment before explaining what feature/bug is preventing it from passing.
 
