@@ -5,9 +5,9 @@ In practice, we should be able to use Protractor to test any website, regardless
 ## Useful links
 
 Here you can find all the test-related documents that we have:
-[End to End testing](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md): The main document that explains how you can run or debug test cases. You can find a simplified version of this document [here](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine#running-ermrestjs-and-chaise-tests).
-[Writing End to End Test cases](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test-writing.md): This document will go over all the things that you should know while writing test cases. While we're not adding new test cases as part of the migration, we should ensure we're following the guidelines.
-[Test FAQ](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/test-faq.md): Goes over the issue/questions that were recurring. 
+- [End to End testing](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md): The main document that explains how you can run or debug test cases. You can find a simplified version of this document [here](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-Chaise-ERMrestJS-from-you-local-machine#running-ermrestjs-and-chaise-tests).
+- [Writing End to End Test cases](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test-writing.md): This document will go over all the things that you should know while writing test cases. While we're not adding new test cases as part of the migration, we should ensure we're following the guidelines.
+- [Test FAQ](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/test-faq.md): Goes over the issue/questions that were recurring. 
 
 ## Recommended process
 In this section, we will go over how you can run individual specs and how you should go about fixing the tests.
@@ -15,8 +15,8 @@ In this section, we will go over how you can run individual specs and how you sh
 ### Setup
 Before running test cases, follow the installation guide on properly deploying the chaise and installing the test dependencies. The following is how I recommend going about this (assuming all the required env variables are properly defined):
 
-Install the test dependencies first by calling `make deps-test`. Other than installing the node modules, this command will also update the Chrome web driver we're using for testing. If the web driver installation fails, run `make update-webdriver`, which will only attempt updating the Chrome web driver.
-Install chaise by doing `make dist-wo-deps && make deploy`. It's essential that you don't install dependencies again. Running `make dist` will install dependencies for production mode and remove all the test-related dependencies. So avoid calling it.
+- Install the test dependencies first by calling `make deps-test`. Other than installing the node modules, this command will also update the Chrome web driver we're using for testing. If the web driver installation fails, run `make update-webdriver`, which will only attempt updating the Chrome web driver.
+- Install chaise by doing `make dist-wo-deps && make deploy`. It's essential that you don't install dependencies again. Running `make dist` will install dependencies for production mode and remove all the test-related dependencies. So avoid calling it.
 
 ### Running test cases
 While we have specific `make` targets to run test cases, you need more granular control over the running specs during migration. To do so, we recommend directly calling the protractor with the specific config file.
