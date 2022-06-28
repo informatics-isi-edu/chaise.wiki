@@ -36,6 +36,8 @@ While each spec will most probably require different changes, the fix might be a
   - The selector was based on custom AngularJS directive tags and should be rewritten, one example uses `by.repeater` which is only valid for angular
   - Update the text in the code or expect condition depending on if the functionality in the browser is within the requirements and consistent with master
     - For instance, one text case expected "Displaying\nall X records" but the UI was showing "Displaying all\nX\nrecords". In this case, the old test case was testing that the text was correct but not the "spacing". I decided to update the test expectation instead of changing the UI to remove the whitespace character between "Displaying" and "all".
+  - Testing tooltips used to be done by selecting the `uib-tooltip` attribute (`element.getAttribute('uib-tooltip')` and checking that value was expected. This attribute is no longer present so testing tooltips needs to be done a little differently.
+    - To fix these tooltip tests, we nee to perform a mouseMove to the element with the tooltip, wait for the tooltip to show, verify the contents of the tooltip element, then doing another mouseMove to hide the tooltip so continued testing won't be obstructed. Examples of this can be found in `test/specs/all-features-confirmation/recordset/presentation.spec.js`.
 
 
 
