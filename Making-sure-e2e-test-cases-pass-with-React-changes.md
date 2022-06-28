@@ -6,10 +6,11 @@ In practice, we should be able to use Protractor to test any website, regardless
 
 @josh please explain how we should uncomment/comment, run individual test specs, and debug. I think you should link to existing docs for running test and test idioms. You don't need to add too much info here. Just a bullet list of what you think the students should know (so we don't have to repeat ourselves and can point them here)
 
-This section is intended for migrating existing test cases to work with the React application that were initially written for the AngularJS application. For setting up the testing environment and writing new tests, please see the [e2e test setup](e2e-test.md) and the [e2e test writing](e2e-test-writing.md) guides.
+Before trying to run any of the tests, make sure you read about setting up the testing environment. Please see the [e2e test setup](e2e-test.md) for more information.
 
-To test an individual spec, go to makefile, comment etc
-...
+To test an individual spec, go to makefile, _...please fill in_ 
+
+Test cases that were evaluated already (mainly the recordset tests `test/specs/*/recordset/*.spec.js`) will have test cases commented out with a `TODO` proceeding them explaining what feature the test case relies on or what bug is present in the code causing the test case to fail. While working through test cases, part of evaluating why a test case is failing is to make sure that the feature the test is verifying is implemented. If the feature is not implemented, the test case should be commented out with a `TODO` written in a comment before explaining what feature/bug is preventing it from passing.
 
 When a test case is failing, the output in the terminal will tell you information about which test case and why it's failing. It could be failing for any number of reasons, most commonly either an expectation will fail or an error/timeout will be thrown during a `browser.wait` call. When an expectation fails, look at the failure message associated with the expectation and find the associated `it(...)` case with that message. Expectations might fail for a number of reasons:
  - Trying to count elements on the page and the count is different
@@ -26,12 +27,18 @@ This tells you the line number in the listed file where the error can be debugge
 
 
 ## Common changes
-While each spec will most probably require different changes, here we summarize all the common changes that need to be done:
+While each spec will most probably require different changes, the fix might be a change to the test case or the code being deployed. Here we summarize all the common changes that need to be done:
 - `browser.get` should be replaced by `ChaisePage.navigate`: The current test specs use `browser.get` to navigate new locations. Internally, this function waits for AngularJS before resolving the promise. That's why we introduced a `ChaisePage.navigate` function that can be used in place of `browser.get`.
-- Some of the specs currently rely on jQuery. Since jQuery is not included anymore, we need to rewrite them to use plain JavaScript.
+- Loading and initializing a react application is slightly different so some places might need to have a `browser.wait()` added to verify the content we are testing has loaded/rendered
+- Some of the specs currently rely on jQuery (`$`). Since jQuery is not included anymore, we need to rewrite them to use protractor/selenium selectors or plain JavaScript.
 - In some cases, the selectors used in the tests are not valid anymore. This could be because of any of the following,
-- We forgot to add a specific class or id to the element. So you should add the id/class to the element.
-- We intentionally changed the id/class attached to the element, so the selector should change.
-The selector was based on custom AngularJS directive tags and should be rewritten.
+  - We forgot to add a specific class or id to the element. So you should add the id/class to the element.
+  - We intentionally changed the id/class attached to the element, so the selector should change.
+  - The HTML structure is different now. Angular directives created their own HTML `tags` where react components use the HTML `tags` defined within the component
+  - The selector was based on custom AngularJS directive tags and should be rewritten, one example uses `by.repeater` which is only valid for angular
+  - Update the text in the code or expect condition depending on if the functionality in the browser is within the requirements and consistent with master
+    - For instance, one text case expected "Displaying\nall X records" but the UI was showing "Displaying all\nX\nrecords". In this case, the old test case was testing that the text was correct but not the "spacing". I decided to update the test expectation instead of changing the UI to remove the whitespace character between "Displaying" and "all".
+
+
 
 
