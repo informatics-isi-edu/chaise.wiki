@@ -4,8 +4,6 @@ In practice, we should be able to use Protractor to test any website, regardless
 
 ## Recommended process
 
-@josh please explain how we should uncomment/comment, run individual test specs, and debug. I think you should link to existing docs for running test and test idioms. You don't need to add too much info here. Just a bullet list of what you think the students should know (so we don't have to repeat ourselves and can point them here)
-
 Before trying to run any of the tests, make sure you read about setting up the testing environment. Please see the [e2e test setup](e2e-test.md) for more information.
 
 To test an individual spec, go to makefile, _...please fill in_ 
