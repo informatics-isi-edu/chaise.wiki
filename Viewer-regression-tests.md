@@ -316,37 +316,44 @@ For the following test cases (image with annotations), use the following links:
     - users should be able to draw a contour using free-form line, rectangle, and circle.
     - changing the color should change the color of all the drawings in this annotation.
     - users should be able to erase a drawing.
-55. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the newly created annotation in the form.
+55. Users should be able to click on "Back" button to undo all the changes.
+56. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the newly created annotation in the form.
 
 #### Edit annotation
 
-56. Going to a page with svg annotations in the URL should not offer "edit" button. Use the following link to test this:
+57. Going to a page with svg annotations in the URL should not offer "edit" button. Use the following link to test this:
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-57. Users should be able to click on "edit" on any of the annotations. The displayed edit form should be properly populated and users should be able to change annotation thickness in this mode too.
-58. Submitting the form without adding the required fields should show a proper error message.
-59. Users should not be able to choose anatomies that already have an annotation on the image.
-60. The form should be displayed in "draw mode" and users should be able to switch to the other mode.
-61. In "draw mode",
+58. Users should be able to click on "edit" on any of the annotations. The displayed edit form should be properly populated and users should be able to change annotation thickness in this mode too.
+59. Submitting the form without adding the required fields should show a proper error message.
+60. Users should not be able to choose anatomies that already have an annotation on the image.
+61. The form should be displayed in "draw mode" and users should be able to switch to the other mode.
+62. In "draw mode",
     - users should be able to draw a contour using free-form line, rectangle, and circle.
     - changing the color should change the color of all the drawings in this annotation.
     - users should be able to erase a drawing.
-62. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the updated annotation in the form.
+
+63. Users should be able to click on "Back" button to undo all the changes.
+  - Change the annotation color and ensure going "back" changes back to the original color.
+  - Add new drawings and make sure the shapes are removed after going back.
+  - Erase drawings and make sure the shapes are drawn again after going back.
+
+64. Submitting the form should show a "loading" message. After a successful action, the form should disappear and users should be able to see the updated annotation in the form.
 
 #### delete annotation
-63. Click on the "edit" button of any annotations.
-64. "delete" button should be present at the bottom of the form and clicking on it should remove the annotation from the form.
+65. Click on the "edit" button of any annotations.
+66. "delete" button should be present at the bottom of the form and clicking on it should remove the annotation from the form.
 
 
 #### SVG limitation handling
 
-65. The svg should be displayed properly even if the style tag contains white spaces: 
+67. The svg should be displayed properly even if the style tag contains white spaces: 
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/styleWithSpace.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-66. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: 
+68. The application should handle group level styling properly, i.e., style of parent should be cascaded to the child node: 
     - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/cascadingProperties.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-67. The application should properly assign an ID to each node while parsing the SVG. The cases include:
+69. The application should properly assign an ID to each node while parsing the SVG. The cases include:
     - The node has an ID
     - The node has a name
     - The nodes parent has an ID
@@ -356,7 +363,7 @@ For the following test cases (image with annotations), use the following links:
 
       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/getNodeIdVariations.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
 
-68. The application should work for the below mentioned variations of the viewBox of SVG:
+70. The application should work for the below mentioned variations of the viewBox of SVG:
     - The SVG has a viewBox with 4 values defining the position and dimension, in which case the SVG is displayed normally.
     - The viewBox has less than 4 values, in this case the SVG shouldn't be displayed:
       - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/openseadragon-viewer/test/svg/threeViewboxAttributes.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
@@ -369,13 +376,13 @@ For the following test cases (image with annotations), use the following links:
 
 ## Multi-z support
 
-69. Z-plane list should not be visible for images with single z-index:
+71. Z-plane list should not be visible for images with single z-index:
   - https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP
 
 For the following test cases (multi-z image), use the following link:
   - viewer app:  https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2GJM
 
-70. Opening a viewer app for a multi-z image,
+72. Opening a viewer app for a multi-z image,
   - the z-index of main image must be visible (81).
   - number of available z-plane images must be visible (164).
   - only annotations of the image with z-index=81 must be visible.
@@ -386,7 +393,7 @@ For the following test cases (multi-z image), use the following link:
 
 ### Changing main image
 
-71. After Clicking on any z-plane in the z-plane list,
+73. After Clicking on any z-plane in the z-plane list,
   - The selected z-plane thumbnail should be highlighted.
   - The displayed main image and z-index should change.
   - Annotations should be updated.
@@ -395,25 +402,25 @@ For the following test cases (multi-z image), use the following link:
 
 ### Z-plane list pagination
 
-72. Users should be able to click on next button to see the next page of images.
+74. Users should be able to click on next button to see the next page of images.
 
-73. Users should be able to click on previous button to see the previous page of images.
+75. Users should be able to click on previous button to see the previous page of images.
 
-74. When the number of z planes retrieved from the server are less than the page size, all the z planes, in this case, should be left aligned in the z-plane container (Next button in this case must be disabled.) In all other cases (i.e. the number of z planes retrieved from the server are equal to the page size) they should be center aligned.
+76. When the number of z planes retrieved from the server are less than the page size, all the z planes, in this case, should be left aligned in the z-plane container (Next button in this case must be disabled.) In all other cases (i.e. the number of z planes retrieved from the server are equal to the page size) they should be center aligned.
 
-75. If the window size is increased, viewer app must fetch more z-planes and display them (images should be displayed with proper space between each other and from the other controls.)
+77. If the window size is increased, viewer app must fetch more z-planes and display them (images should be displayed with proper space between each other and from the other controls.)
   - current z plane = 1-10, current page size = 10;
   - new page size = 15 (page size increased), new fetched z planes = 11-15, => z planes shown = 1-15
 
-76. If the window size decreases, the z-plane container should adjust without sending any request.
+78. If the window size decreases, the z-plane container should adjust without sending any request.
   - current z-plane = 1-10, current page size = 10;
   - new page size = 5 (page size decreased), => z planes shown = 1-5
 
 ### Jump to Z-index
 
-77. Users should not be able to write anything other than 0-9 values in the search box.
+79. Users should not be able to write anything other than 0-9 values in the search box.
 
-78. Users should be able to select a z-index value and the list should be updated based on that.
+80. Users should be able to select a z-index value and the list should be updated based on that.
   - Enter "12" in the input.
   - The input and button must become disabled. And the spinner should show up.
   - When the spinner disappears the list must be updated with the thumbnails before and after z-index 12 and z-index 12 should be selected.
@@ -421,9 +428,9 @@ For the following test cases (multi-z image), use the following link:
 
 > The search should start after clicking enter, pressing the button, or waiting few seconds. Make sure to test all these different ways.
 
-79. Searching for a z-index that doesn't have enough values before or after should still highlight the correct z-index.
+81. Searching for a z-index that doesn't have enough values before or after should still highlight the correct z-index.
 
-80. Upon searching for an out of range z-index, an error should show up.
+82. Upon searching for an out of range z-index, an error should show up.
   - Enter "400" (or any other values bigger than 164)
   - The input and button must become disabled. And the spinner should show up.
   - When the spinner disappears an error must show up.
@@ -432,23 +439,23 @@ For the following test cases (multi-z image), use the following link:
 
 ### Update Default Z
 
-81. The update button should only be visible after login.
+83. The update button should only be visible after login.
 
-82. Clicking on the button should update the default z index, and after update the button should become disabled.
+84. Clicking on the button should update the default z index, and after update the button should become disabled.
 
-83. When the current index is same as the default index, the update default button should be disabled.
+85. When the current index is same as the default index, the update default button should be disabled.
 
 
 ### Z plane Slider
 
-84. Sliding the thumb of the slider should show a tooltip above the thumb indicating the z index represented by that position.
+86. Sliding the thumb of the slider should show a tooltip above the thumb indicating the z index represented by that position.
 
-85. Sliding and dropping the thumb to a new position should update the z plane list to show a new set of z indexes, centered around the slider value, and update the main image.
+87. Sliding and dropping the thumb to a new position should update the z plane list to show a new set of z indexes, centered around the slider value, and update the main image.
 
-86. There numbers of the left and right side of the slider, representing the min and max range of the z indexes available, and hence the range of the slider.
+88. There numbers of the left and right side of the slider, representing the min and max range of the z indexes available, and hence the range of the slider.
 
-87. Clicking on the previous and next button on either side of the slider, should change the z index to a previous and next value respectively, change the focus in the z plane list and change the image shown in the OSD.
+89. Clicking on the previous and next button on either side of the slider, should change the z index to a previous and next value respectively, change the focus in the z plane list and change the image shown in the OSD.
 
-88. If we are at the first index of the z plane list, clicking the previous button should change the content of the z plane list centered around the previous z index. Similarly, if we are at the last element of the list and we click the next button, the content of the z plane list should change, to be centered around the next value.
+90. If we are at the first index of the z plane list, clicking the previous button should change the content of the z plane list centered around the previous z index. Similarly, if we are at the last element of the list and we click the next button, the content of the z plane list should change, to be centered around the next value.
 
-89. If we are the min (no values before it) or max (no values are it) z index, the previous and next button should be disabled.
+91. If we are the min (no values before it) or max (no values are it) z index, the previous and next button should be disabled.
