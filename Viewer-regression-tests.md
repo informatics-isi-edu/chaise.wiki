@@ -1,7 +1,19 @@
 # Viewer regression tests
 
+Given the complexity of the viewer app, we're relying on manual testing to ensure all features are working correctly. This document will list all the features of the viewer app and how we should test them.
+
+
+## Should be removed
+
+- for annotation test cases, we're relying on files. I should see if these are written based on specific images or can work on other images as well.
+- All the images in atlas are in iiif. so we cannot test dzi or jpg anymore. does it matter? we still have some dzi images in rbk-dev, do we want to keep them?
+    - https://dev.gudmap.org/~brastogi/openseadragon-viewer/mview.html?waterMark=gudmap.org&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF647/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF480/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/DAPI/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF555/ImageProperties.xml
+
+
+
 ## Table of contents
 
+* [Testing a branch](#testing-a-branch)
 * [Images of interest](#images-of-interest)
 * [Test cases](#test-cases)
     + [1. Navbar](#1-navbar)
@@ -29,17 +41,10 @@
         + [8.4. Z-plane pagination](#84-z-plane-pagination)
         + [8.5. Z-plane slider](#85-z-plane-slider)
 
+## Testing a branch
+The URLs in the document are written based on the default location of chaise (`/chaise/`) and openseadragon-viewer (`/openseadragon-viewer/`). If you're testing a branch of Chaise or openseadragon-viewer (osd-viewer) that is not already merged with master, you MUST modify the listed URLs to ensure testing the correct versions. 
 
-
-
-## Should be removed
-
-- for annotation test cases, we're 
-- All the images in atlas are in iiif. so we cannot test dzi or jpg anymore. does it matter? we still have some dzi images in rbk-dev, do we want to keep them?
-    - https://dev.gudmap.org/~brastogi/openseadragon-viewer/mview.html?waterMark=gudmap.org&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF647/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF480/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/DAPI/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF555/ImageProperties.xml
-- 
-
-
+Based on the current implementation of Chaise and rbk/gudmap annotations, the osd-viewer iframe links are always pointing to `/chaise/`. So if you want to test a customized Chaise/osd-viewer location, you have to use the direct link to viewer app which can be found by clicking on the "full screen" link (or looking at the browser's Network tab.) To make the process of testing easier, wherever possible we've provided both record and viewer links.
 
 ## Images of interest
 
@@ -56,10 +61,13 @@ The following are images that can be used for testing different features:
     - single-z, single channel
     - has annotation
 
+- [RID=17-H2AR](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=17-H2AR)
+    - multi-z, single channel
 
-- multi-z, single channel: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=17-H2AR
-- multi-z, multi channel:  https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GGW
-- with proper annotation: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+
+- [RID=16-2GGW](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GGW)
+    - multi-z, multi channel:  
+
 
 
 
@@ -93,6 +101,8 @@ Thumbnail is a miniature of the image and it appears usually in the upper right 
 
 ### 4. Scale bar
 
+If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom levels. If there is no scale information, the app should show no scale on the image.
+
 TODO
 
 - with query parameter
@@ -107,13 +117,13 @@ TODO
 
 ### 5. Screenshot
 
-TODO
+The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. 
+  - The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
+  - The image file should contain the scale information (if applicable)
+  - The image file should contain the visible annotations with correct positioning (if applicable)
+  - The image file should contain the channel names with correct colors (only in multi-channel images and if it's not hidden by user)
 
-- just image
-- with watermark
-- with scalebar
-- with annotation
-
+When testing for screenshots, if you are using a 2nd screen (i.e. an external monitor) you should test this feature on both your primary screen and the 2nd screen. This is to make sure that the screenshot works with screens of different `pixelRatio`.
 
 ## 6. Channels
 
