@@ -2,7 +2,6 @@
 
 Given the complexity of the viewer app, we're relying on manual testing to ensure all features are working correctly. This document will list all the features of the viewer app and how we should test them.
 
-
 ## Table of contents
 
 * [Testing a branch](#testing-a-branch)
@@ -15,23 +14,7 @@ Given the complexity of the viewer app, we're relying on manual testing to ensur
     + [5. Screenshot](#5-screenshot)
     * [6. Channels](#6-channels)
     * [7. Annotations](#7-annotations)
-        + [7.1. Annotations in image panel](#71-annotations-in-image-panel)
-        + [7.2. Side panel controls](#72-side-panel-controls)
-        + [7.3. Line thickness](#73-line-thickness)
-        + [7.4. Display all/none](#74-display-all-none)
-        + [7.5. Search box](#75-search-box)
-        + [7.6. Annotation list](#76-annotation-list)
-        + [7.7. Create annotation](#77-create-annotation)
-        + [7.8. Edit annotation](#78-edit-annotation)
-        + [7.4. Delete annotation](#74-delete-annotation)
-        + [7.5 SVG limtiation handling](#75-svg-limtiation-handling)
     * [8. Multi-z support](#8-multi-z-support)
-        + [8.1. Multi-z vs. Single-z](#81-multi-z-vs-single-z)
-        + [8.1. Changing displayed image](#81-changing-displayed-image)
-        + [8.2. Update default z-index](#82-update-default-z-index)
-        + [8.3. Jump to Z-index](#83-jump-to-z-index)
-        + [8.4. Z-plane pagination](#84-z-plane-pagination)
-        + [8.5. Z-plane slider](#85-z-plane-slider)
 
 ## Testing a branch
 The URLs in the document are written based on the default location of chaise (`/chaise/`) and openseadragon-viewer (`/openseadragon-viewer/`). If you're testing a branch of Chaise or openseadragon-viewer (osd-viewer) that is not already merged with master, you MUST modify the listed URLs to ensure testing the correct versions. 
@@ -151,37 +134,58 @@ When testing for screenshots, if you are using a 2nd screen (i.e. an external mo
 The following are different cases that you should test. Move the image around and make sure watermark and scale are in the proper position.
 
 1. [Single channel image](#RID16-ZHV8)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Change color configuration and try again.
+    
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Change color configuration and try again.
 
 2. [Single channel image without watermark](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?waterMark=)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Change color configuration and try again.
+    
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Change color configuration and try again.
 
 3. [Single channel image without scalebar](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?meterScaleInPixels=)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Change color configuration and try again.
+    
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Change color configuration and try again.
 
 4. [Multi channel image](#RID14-47YP)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Toggle some channels and try again.
-  d. Change color configuration and try again.
+
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Toggle some channels and try again.
+    
+    d. Change color configuration and try again.
 
 2. [Multi channel image without watermark](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=14-47YP?waterMark=)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Toggle some channels and try again.
-  d. Change color configuration and try again.
+
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Toggle some channels and try again.
+    
+    d. Change color configuration and try again.
 
 3. [Multi channel image without scalebar](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=14-47YP?meterScaleInPixels=)
-  a. Try with or without channel names.
-  b. Zoom to somewhere with and without annotation.
-  c. Toggle some channels and try again.
-  d. Change color configuration and try again.
+
+    a. Try with or without channel names.
+    
+    b. Zoom to somewhere with and without annotation.
+    
+    c. Toggle some channels and try again.
+    
+    d. Change color configuration and try again.
 
 
 ## 6. Channels
@@ -200,15 +204,21 @@ Use the [#RID=16-ZHV8](#RID16-ZHV8) image for these test cases.
 5. "Collapse all" and "Expand all" should work.
 6. "Display all" and "Hide all" should work.
 7. Clicking on the hamburger menu should display "Show channel Names".
-  a. Clicking this option should show the channel name on top of the image and change the label to "Hide channel names".
+    a. Clicking this option should show the channel name on top of the image and change the label to "Hide channel names".
 8. Intensity range,
-  a. Min and max sliders should work and change the displayed image.
-  b. The user should be able to set the min and man values directly.
+
+    a. Min and max sliders should work and change the displayed image.
+    
+    b. The user should be able to set the min and man values directly.
 9. Gamma,
-  a. The user should be able to use the slider to see the effects of different Gamma values.
+
+    a. The user should be able to use the slider to see the effects of different Gamma values.
+    
 10. Clicking on "reset settings" should reset the color configuration to the original state on load.
 11. Clicking on "save" should save the new configuration. 
-  a. Clicking on "reset settings" after saving should revert only to the saved state (not the load state). 
+
+    a. Clicking on "reset settings" after saving should revert only to the saved state (not the load state). 
+    
 12. Anonymous users (or users without proper ACLs) should not see the "save" buttons.
 ### 2. Multi-channel image
 
@@ -218,25 +228,30 @@ Use the [#RID=16-ZHV8](#RID14-47YP) image for these test cases.
 
 1. The channel panel and name overlay should be visible on load.
 2. Clicking on "Show/Hide channel list" should toggle the channel panel.
-3. In this particular image,
-  a. Four channels should be visible: 
-  b. DAPI with Hue=240
-  c. Alexa Fluor 488 with Hue=132 
-  d. Alexa Fluor 55 with Hue=0
-  e. Alexa Fluor 647 with Hue=60
-  f. Default gamma values should be 0.55 
+3. In this particular image four channels should be visible: 
+    a. DAPI with Hue=240
+    
+    b. Alexa Fluor 488 with Hue=132 
+    
+    c. Alexa Fluor 55 with Hue=0
+    
+    d. Alexa Fluor 647 with Hue=60
+    
+    e. Default gamma values should be 0.55 
 4. "Collapse all" and "Expand all" should work.
 5. "Display all" and "Hide all" should work.
-6. Clicking on the hamburger menu should display "Hide channel Names".
-  a. Clicking this option should hide the channel name on top of the image and change the label to "Show channel names".
+6. Clicking on the hamburger menu should display "Hide channel Names
+
+    a. Clicking this option should hide the channel name on top of the image and change the label to "Show channel names".
 7. Users should be able to toggle each channel.
 8. For each channel,
-  a. Make sure intensity range inputs and slider work properly.
-  b. Make sure the Gamma input and slider work properly.
-  c. Make sure the Saturation input and slider work properly.
-  d. Make sure the Hue input and slider work properly.
-  e. Clicking on "greyscale" should show the original greyscale image without applying any hue/color.
-  f. Make sure save and revert buttons work.
+
+    a. Make sure intensity range inputs and slider work properly.
+    b. Make sure the Gamma input and slider work properly.
+    c. Make sure the Saturation input and slider work properly.
+    d. Make sure the Hue input and slider work properly.
+    e. Clicking on "greyscale" should show the original greyscale image without applying any hue/color.
+    f. Make sure save and revert buttons work.
 9. Anonymous users (or users without proper ACLs) should not see the "save" buttons.
 
 
@@ -418,3 +433,10 @@ When users open a multi-z image, the viewer app's default display will change a 
 5. If we are at the first index of the z plane list, clicking the previous button should change the content of the z plane list centered around the previous z index. Similarly, if we are at the last element of the list and we click the next button, the content of the z plane list should change, to be centered around the next value.
 
 6. If we are the min (no values before it) or max (no values are it) z index, the previous and next button should be disabled.
+
+
+
+
+
+
+
