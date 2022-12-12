@@ -3,14 +3,6 @@
 Given the complexity of the viewer app, we're relying on manual testing to ensure all features are working correctly. This document will list all the features of the viewer app and how we should test them.
 
 
-## Should be removed
-
-- for annotation test cases, we're relying on files. I should see if these are written based on specific images or can work on other images as well.
-- All the images in atlas are in iiif. so we cannot test dzi or jpg anymore. does it matter? we still have some dzi images in rbk-dev, do we want to keep them?
-    - https://dev.gudmap.org/~brastogi/openseadragon-viewer/mview.html?waterMark=gudmap.org&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF647/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF480/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/DAPI/ImageProperties.xml&url=/data/Immunofluorescence/2018/474b444175caa8f2f6ae7d81fc80f35d/AF555/ImageProperties.xml
-
-
-
 ## Table of contents
 
 * [Testing a branch](#testing-a-branch)
@@ -50,23 +42,44 @@ Based on the current implementation of Chaise and rbk/gudmap annotations, the os
 
 The following are images that can be used for testing different features:
 
-- [RID=16-ZHV8](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHV8)
-    - single-z, single channel
+### RID=16-ZHV8
 
-- [RID=14-47YP](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP)
-    - single-z, multi channel
-    - has `Pixels_Per_Meter` value
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHV8
+- Viewer app: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?waterMark=gudmap.org&meterScaleInPixels=4554686
+- single-z, single channel
+- has `Pixels_Per_Meter` value
 
-- [RID=16-ZHTP](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP)
-    - single-z, single channel
-    - has annotation
+### RID=16-2GQ8
 
-- [RID=17-H2AR](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=17-H2AR)
-    - multi-z, single channel
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GQ8
+- single-z, single channel
+- doesn't have `Pixels_Per_Meter` value
+
+### RID=16-ZHTP
+
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-ZHTP
+- single-z, single channel
+- has user-generated annotation
+- has `Pixels_Per_Meter` value
+
+### RID=14-47YP
+
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=14-47YP
+- Viewer app: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=14-47YP?waterMark=gudmap.org&meterScaleInPixels=3082824
+- single-z, multi channel
+- has `Pixels_Per_Meter` value
+
+### RID=17-H2AR
+
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=17-H2AR
+- multi-z, single channel
+- doesn't have `Pixels_Per_Meter` value
 
 
-- [RID=16-2GGW](https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GGW)
-    - multi-z, multi channel:  
+### RID=16-2GGW
+- Record app: https://www.atlas-d2k.org/chaise/record/#2/Gene_Expression:Image/RID=16-2GGW
+- multi-z, multi channel
+- has `Pixels_Per_Meter` value
 
 
 
@@ -103,33 +116,128 @@ Thumbnail is a miniature of the image and it appears usually in the upper right 
 
 If the scale information is available, the app should display the scale at the lower right corner. The scale should auto-adjust to different zoom levels. If there is no scale information, the app should show no scale on the image.
 
-TODO
+The scale information is tied to the zoom level, and the displayed scale will change during zoom. The noted expected scale information below is based on the completely zoomed-out image.
 
-- with query parameter
+1. The viewer app should show the scalebar based on the value in the database.
+    - Viewer app: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8
+    - Expected value on load: 500 µm
+    - Expected value when zoomed all the way out: 500µm
+    - Expected value when zoomed all the way in: 20µm
 
+2. The viewer app should not show any scalebars if its value is not captured in database.
+    - Viewer app: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-2GQ8
 
-- without query paramter, with data
+3. We should be able to hide the scalebar by passing empty `meterScaleInPixels` query parameter.
+    - Viewer app: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?meterScaleInPixels=
 
-
-- without query parameter, without data
-
+4. We should be able to change scalebar value by passing `meterScaleInPixels` query parameter.
+    - Viewer app link 1 (override DB value): https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?meterScaleInPixels=2000
+        - Expected value on load / zoomed all the way out: 1m
+        - Expected value when zoomed all the way in: 50mm
+    - Vieewr app link 2: https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-2GQ8?meterScaleInPixels=2000
+        - Expected value: 50mm
 
 
 ### 5. Screenshot
 
 The app should allow taking a screenshot of the existing zoom and pan. Once engaged, users should be prompted to download an image file. What shown on the screen is what's seen on the image. 
-  - The image file should contain attribution (e.g. www.gudmap.org) if exists at the lower left corner and a scale bar at the lower right corner. The attribution should locate within the actual image boundary instead of a fixed position on the canvas. 
-  - The image file should contain the scale information (if applicable)
-  - The image file should contain the visible annotations with correct positioning (if applicable)
+  - The image file should contain watermark (e.g. www.gudmap.org) if exists at the lower left corner. The watermark should locate within the actual image boundary instead of a fixed position on the canvas. 
+  - The image file should contain the scale information at the lower right corner (if applicable).
+  - The image file should contain the visible annotations with correct positioning (if applicable).
   - The image file should contain the channel names with correct colors (only in multi-channel images and if it's not hidden by user)
 
 When testing for screenshots, if you are using a 2nd screen (i.e. an external monitor) you should test this feature on both your primary screen and the 2nd screen. This is to make sure that the screenshot works with screens of different `pixelRatio`.
 
+The following are different cases that you should test. Move the image around and make sure watermark and scale are in the proper position.
+
+1. [Single channel image](#RID16-ZHV8)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Change color configuration and try again.
+
+2. [Single channel image without watermark](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?waterMark=)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Change color configuration and try again.
+
+3. [Single channel image without scalebar](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=16-ZHV8?meterScaleInPixels=)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Change color configuration and try again.
+
+4. [Multi channel image](#RID14-47YP)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Toggle some channels and try again.
+  d. Change color configuration and try again.
+
+2. [Multi channel image without watermark](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=14-47YP?waterMark=)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Toggle some channels and try again.
+  d. Change color configuration and try again.
+
+3. [Multi channel image without scalebar](https://www.atlas-d2k.org/chaise/viewer/#2/Gene_Expression:Image/RID=14-47YP?meterScaleInPixels=)
+  a. Try with or without channel names.
+  b. Zoom to somewhere with and without annotation.
+  c. Toggle some channels and try again.
+  d. Change color configuration and try again.
+
+
 ## 6. Channels
 
-TODO
-- multi channel
-- single channel
+
+The images in the viewer app are typically displayed by showing layers on top of each other. Each layer is called a "channel". Each channel is labeled in the database by a name.
+
+### 1. Single-channel image
+
+Use the [#RID=16-ZHV8](#RID16-ZHV8) image for these test cases.
+
+1. The channel panel and name overlay should be hidden on load.
+2. Clicking on "Show channel list" should display the channel panel, with one channel named "TL Brightfield".
+3. "Intensity range" and "Gama" should be visible.
+4. Given that this channel is not "greyscale", Hue control should be hidden.
+5. "Collapse all" and "Expand all" should work.
+6. "Display all" and "Hide all" should work.
+7. Clicking on the hamburger menu should display "Show channel Names".
+  a. Clicking this option should show the channel name on top of the image and change the label to "Hide channel names".
+8. Intensity range,
+  a. Min and max sliders should work and change the displayed image.
+  b. The user should be able to set the min and man values directly.
+9. Gamma,
+  a. The user should be able to use the slider to see the effects of different Gamma values.
+10. Clicking on "reset settings" should reset the color configuration to the original state on load.
+11. Clicking on "save" should save the new configuration. 
+  a. Clicking on "reset settings" after saving should revert only to the saved state (not the load state). 
+12. Anonymous users (or users without proper ACLs) should not see the "save" buttons.
+### 2. Multi-channel image
+
+Use the [#RID=16-ZHV8](#RID14-47YP) image for these test cases. 
+
+> Make sure to revert the color configuration to its original values after doing the tests.
+
+1. The channel panel and name overlay should be visible on load.
+2. Clicking on "Show/Hide channel list" should toggle the channel panel.
+3. In this particular image,
+  a. Four channels should be visible: 
+  b. DAPI with Hue=240
+  c. Alexa Fluor 488 with Hue=132 
+  d. Alexa Fluor 55 with Hue=0
+  e. Alexa Fluor 647 with Hue=60
+  f. Default gamma values should be 0.55 
+4. "Collapse all" and "Expand all" should work.
+5. "Display all" and "Hide all" should work.
+6. Clicking on the hamburger menu should display "Hide channel Names".
+  a. Clicking this option should hide the channel name on top of the image and change the label to "Show channel names".
+7. Users should be able to toggle each channel.
+8. For each channel,
+  a. Make sure intensity range inputs and slider work properly.
+  b. Make sure the Gamma input and slider work properly.
+  c. Make sure the Saturation input and slider work properly.
+  d. Make sure the Hue input and slider work properly.
+  e. Clicking on "greyscale" should show the original greyscale image without applying any hue/color.
+  f. Make sure save and revert buttons work.
+9. Anonymous users (or users without proper ACLs) should not see the "save" buttons.
 
 
 
