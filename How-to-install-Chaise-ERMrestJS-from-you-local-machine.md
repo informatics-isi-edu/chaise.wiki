@@ -3,9 +3,9 @@ This document assumes that all the accounts listed in [Dev onboarding](https://g
 ## Table of contents
 - [Deployments](#deployments)
 - [Installing Chaise and ERMrestJS](#installing-chaise-and-ermrestjs)
-- [Installing Chaise `react` branch](#installing-chaise-react-branch)
-- [Installing openseadragon-viewer](#installing-openseadragon-viewer)
+- [Installing deriva-webapps `react` branch](#installing-deriva-webapps-react-branch)
 - [Installing deriva-webapps](#installing-deriva-webapps)
+- [Installing openseadragon-viewer](#installing-openseadragon-viewer)
 - [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
 
 ## Deployments
@@ -21,34 +21,39 @@ While working on different features, you might have to work with different deplo
 
 1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
 
-2. rbk-dev/gudmap-dev (https://dev.rebuildingakidney.org/ or https://dev.gudmap.org/): The dev server of rebuildingakidney (RBK.) You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment. gudmap.org and rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
+2. rbk-dev/gudmap-dev (https://dev.rebuildingakidney.org/ or https://dev.gudmap.org/): The dev server of rebuildingakidney (RBK). You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment. gudmap.org and rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
 
-3. facebase-dev (https://dev.facebase.org/): The dev server of facebase (fb.) You most probably won't directly use this deployment. We usually use this deployment to double-check features.
+3. facebase-dev (https://dev.facebase.org/): The dev server of facebase. The existing matrix webapp is only used in this deployment.
 
 
 ## Installing Chaise and ERMrestJS
 
-[Chaise](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/installation.md) and [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/installation.md) have installation instructions. But to just make it easier, we will explain how you can install them step by step:
+In this section, I will go through the installation process step by step. If you want more information, please refer to [Chaise](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/installation.md) and [ERMrestJS](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/installation.md) installation guides.
 
-0. Ensure [Node.js](https://nodejs.org/en/) is installed on your machine. I recommend installing it with [nvm](https://github.com/nvm-sh/nvm), allowing you to switch between different versions easily.
+<!-- Since we're gradually migrating, some applications are still using AngularJS. That's why the installation must take care of the two bundling methods.
+  - AngularJS apps are bundled manually based on the listed dependencies in the `Makefile`, and proper `index.html` files are created in the app folders. In the end, we're copying all the folders to the production.
+  - React bundles are handled using Webpack. Webpack will generate all the necessary files under `dist`, and we're only copying those folders to the production.
+ -->
 
-1. Make sure your VPN is connected. To talk to servers, you need to be in the ISI network.
+1. Ensure [Node.js](https://nodejs.org/en/) is installed on your machine. I recommend installing it with [nvm](https://github.com/nvm-sh/nvm), allowing you to switch between different versions easily.
 
-2. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
+2. Make sure your VPN is connected. To talk to servers, you need to be in the ISI network.
 
-3. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
+3. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
+
+4. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
     - If it's asking for a password, it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly set up your account.
     - If you're getting any errors, please let us know.
 
-4. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine. 
+5. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine.
 
-4. In your local machine, clone the repositories:
+6. In your local machine, clone the repositories:
     ```sh
     git clone git@github.com:informatics-isi-edu/ermrestjs.git
     git clone git@github.com:informatics-isi-edu/chaise.git
     ```
 
-5. Make sure the environment variables are properly set. The following is how I'm setting them up:
+7. Make sure the environment variables are properly set. The following is how I'm setting them up:
    ```sh
    ISI_SERVER=dev.isrd.isi.edu
    ISI_USERNAME=ashafaei
@@ -64,7 +69,7 @@ While working on different features, you might have to work with different deplo
    ```
    I'm not entirely sure how you can do this in windows, but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In Unix systems, you need to add those lines (using your own username) to the shell environment you’re using for your terminal. You can copy the lines to your terminal and press enter. But as soon as you close your current terminal, these values will be wiped out. To make sure this is applied to all of your terminal profiles, you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
 
-6. Use `echo` command to make sure these variables are correct, so
+8. Use `echo` command to make sure these variables are correct, so
 
    ```sh
    echo $WEB_URL_ROOT
@@ -75,70 +80,155 @@ While working on different features, you might have to work with different deplo
    ```
     This should print the defined values and not `/var/www/html` paths.
 
-7. Install Chaise and ERMrsetJS:
-
+9. Build and deploy ERMrestJS:
    ```sh
-   cd chaise
-   make install
-   cd ../ermrestjs
-   make install
+   cd ermrestjs
+   make dist
+   make deploy
    ```
-   If your `make install` was successful, you should not see any errors, and in the end, you should get a message like the following:
+   If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
 
    ```
-   sent 35468 bytes  received 9374 bytes  29894.67 bytes/sec
-   total size is 62815006  speedup is 1400.81.
+   sent 167 bytes  received 20 bytes  124.67 bytes/sec
+   total size is 2656896  speedup is 14208.00
    ```
    This means that the code was successfully transferred to the given address.
 
-8. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
-   - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
-
-9. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make install` to deploy them to the server and see the changes. Feel free to try this out.
-
-10. You might have noticed that some elements (faceting, for example) are hidden in your user directory, or the navbar looks different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
-     ```sh
-     ssh USERNAME@dev.isrd.isi.edu
-     cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
-     ```
-
-## Installing Chaise `react` branch
-
-Since we're gradually migrating, some applications are still using AngularJS. That's why the installation must take care of the two bundling methods. 
-  - AngularJS apps are bundled manually based on the listed dependencies in the `Makefile`, and proper `index.html` files are created in the app folders. In the end, we're copying all the folders to the production.
-  - React bundles are handled using Webpack. Webpack will generate all the necessary files under `dist`, and we're only copying those folders to the production.
-
-Other than how the build process is done, we treat the dependencies differently in the `react` branch. In `master`, the `devDependencies` are only needed while running test cases, but in `react`, some other `devDependencies` are added, which are helpful while working on Chaise. We explained this in-depth in [here](https://github.com/informatics-isi-edu/chaise/blob/react/docs/dev-docs/dev-guide.md#building-and-installation). 
-
-Given this, the following is how I recommend installing Chaise in this branch:
-
-0. The following are assuming you could properly install `master` branch of Chaise (you are connected to VPN, you have proper access, Chaise is cloned, etc.). 
-
-1. Switch to `react branch`:
+10. While you can build Chaise with the same `make dist` command as ERMrestJS, it will always reinstall npm packages. While developing features, I would like to skip this step. That's why I directly install the dependencies and then use an alternative command to skip the reinstallation of npm packages. So run the following to install all the Chaise dependencies:
     ```sh
-    git checkout react
-    ```
-2. Directly install all the dependencies:
-    ```sh
+    cd ../chaise
     make npm-install-all-modules
     ```
-3. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
+
+11. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
 
     ```sh
     export NODE_ENV="production"
     ```
     - Use "production" mode by default. Use "development" mode only when you want to debug.
     - If this environment variable is not defined, Chaise will use "production" mode by default.
-4. Install Chaise without changing the dependencies (the same env variables that are used in `master` are needed here as well):
+
+12. Build and deploy Chaise:
     ```
-    make install-wo-deps
+    make dist-wo-deps
+    make deploy
     ```
-    - You can choose a different Chaise folder if you want to install both `master` and `react` branches in your user directory. For instance, I use `chaise` folder for master, `chaise-prod` for production, and `chaise-dev` for development. This way I can test all three side by side whenever I need to.
+    If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
 
-5. Test Chaise the same way, and you can use `chaise- config` the same way as `master`.
+   ```
+   sent 167 bytes  received 20 bytes  124.67 bytes/sec
+   total size is 2656896  speedup is 14208.00
+   ```
+   This means that the code was successfully transferred to the given address.
 
-6. After making any change to the `react` branch, make sure to call `make lint` before merging your code.
+13. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
+   - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
 
+14. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make dist && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
+    - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
+
+15. You might have noticed that some elements in your user directory look different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
+     ```sh
+     ssh USERNAME@dev.isrd.isi.edu
+     cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
+     ```
+
+## Installing deriva-webapps `react` branch
+
+Just like Chaise, the `react` branch of deriva-webapps is going to install both React and non-React apps. I've updated the [installation guide](https://github.com/informatics-isi-edu/deriva-webapps/blob/react/docs/user-docs/installation.md) to include the new steps that are required for installing this branch.
+
+The following is how I recommend going about this:
+
+1. Make sure you can ssh to `dev.facebase.org`.
+
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.facebase.org`.
+
+3. Clone the repository and change to `react` branch:
+   ```sh
+   git clone git@github.com:informatics-isi-edu/deriva-webapps.git
+   cd deriva-webapps
+   git checkout react
+   ```
+
+4. Make sure the environment variables are properly set. We're using the same convention in ermrestjs/chaise here. The following is how I'm setting them up:
+
+    ```sh
+    WEBAPPS_FOLDER=deriva-webapps
+
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
+    export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
+    ```
+
+5. Same as Chaise, install the dependencies separately:
+    ```sh
+    cd deriva-webapps
+    make npm-install-all-modules
+    ```
+
+6. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
+
+    ```sh
+    export NODE_ENV="production"
+    ```
+    - Use "production" mode by default. Use "development" mode only when you want to debug.
+    - If this environment variable is not defined, it will use "production" mode by default.
+
+7. Build the apps:
+    ```sh
+    make dist-wo-deps
+    ```
+
+8. This repository is a collection of apps. Our first goal is to migrate `matrix` app. So here we will only deploy this app by running the following:
+   ```sh
+   make deploy-matrix
+   ```
+    If your `make deploy-matrix` was successful, you should not see any errors, and in the end, you should get a message like the following:
+
+   ```
+   sent 167 bytes  received 20 bytes  124.67 bytes/sec
+   total size is 2656896  speedup is 14208.00
+   ```
+   This means that the code was successfully transferred to the given address.
+
+9. Access the app by navigating to `https://dev.facebase.org/~USERNAME/deriva-webapps/matrix` where USERNAME is your username. You should see the navbar and "Matrix app!" in content.
+
+10. If you make any changes to your local deriva-webapps, you have to run `make dist-wo-deps && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
+    - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
+
+## Installing deriva-webapps
+
+[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.rebuildingakidney.org` server:
+
+1. Make sure you can ssh to `dev.rebuildingakidney.org`.
+
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.rebuildingakidney.org`.
+
+2. Clone the repository:
+   ```sh
+   git clone git@github.com:informatics-isi-edu/deriva-webapps.git
+   ```
+
+3. Make sure the environment variables are properly set. We're using the same convention in ermrestjs/chaise here. The following is how I'm setting them up:
+
+    ```sh
+    WEBAPPS_FOLDER=deriva-webapps
+
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
+    export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
+    ```
+
+4. Deploy by running `make deploy`
+
+5. deriva-webapps won't work out of the box, and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
+    ```sh
+    ssh dev.rebuildingakidney.org
+    cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
+    ```
+
+    Note:
+     - To simplify this process, you can also do `make install-w-config` in step 4. By doing so, the config files in your local directory will also be copied to the server.
+
+6. Access the app by navigating to `https://dev.rebuildingakidney.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
 
 ## Installing openseadragon-viewer
 
@@ -167,41 +257,6 @@ Given this, the following is how I recommend installing Chaise in this branch:
     cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/viewer/viewer-config.js
     ```
 6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
-
-## Installing deriva-webapps
-
-[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.rebuildingakidney.org` server:
-
-1. Make sure you can ssh to `dev.rebuildingakidney.org`.
-
-2. Follow the previous steps to install Chaise and ERMrestJS on `dev.rebuildingakidney.org`.
-
-2. Clone the repository:
-   ```sh
-   git clone git@github.com:informatics-isi-edu/deriva-webapps.git
-   ```
-
-3. Make sure the environment variables are properly set. We're using the same convention in ermrestjs/chaise here. The following is how I'm setting them up:
-
-    ```sh
-    WEBAPPS_FOLDER=openseadragon-viewer
-
-    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
-    export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
-    ```
-
-4. Run `make install`
-
-5. deriva-webapps won't work out of the box, and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
-    ```sh
-    ssh dev.rebuildingakidney.org
-    cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
-    ```
-
-    Note:
-     - To simplify this process, you can also do `make install-w-config` in step 4. By doing so, the config files in your local directory will also be copied to the server.
-
-6. Access the app by navigating to `https://dev.rebuildingakidney.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
 
 
 ## Running ERMrestJS and Chaise tests
