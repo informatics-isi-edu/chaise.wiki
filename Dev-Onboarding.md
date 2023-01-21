@@ -52,9 +52,9 @@ In [this doc](https://github.com/informatics-isi-edu/chaise/wiki/How-to-install-
 
 Each repository has its own self-contained developer guide:
 
-- [Chaise master developer guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md): Useful for developing features in the existing Chaise (using AngularJS). . It includes general principles that we follow during development.
+- [Chaise react developer guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/dev-guide.md): Updated version of the developer guide that focuses mainly on the new ReactJS related materials. It includes React-related guidelines for code styles, installation, app structure, and common functionality. This includes general principles that we follow during development.
 
-- [Chaise react developer guide](https://github.com/informatics-isi-edu/chaise/blob/react/docs/dev-docs/dev-guide.md): Updated version of the developer guide that focuses mainly on the new ReactJS related materials. It includes React-related guidelines for code styles, installation, app structure, and common functionality. This includes general principles that we follow during development.
+- [Chaise AngularJS developer guide](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/angularjs-dev-guide.md): Old developer guide that focuses on AngularJS related materials.
 
 - [Viewer app](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md) and [openseadargon-viewer developer guide](https://github.com/informatics-isi-edu/openseadragon-viewer/blob/master/docs/dev-docs/dev-guide.md): These documents are useful to developers that focus on viewer app. The first document explains how the viewer app works and uses openseadargon-viewer. The second document will explain the details for developers of the viewer app.
 
