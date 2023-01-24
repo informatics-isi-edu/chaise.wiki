@@ -42,6 +42,7 @@ You can find the complete list of our publications [on the ISRD website](http://
   - lineplot: Display a line plot for the given columns (specific to RBK deployment.)
   - plot: A general plot drawing app that can work on different tables and deployments ([example](https://www.rebuildingakidney.org/deriva-webapps/plot/?config=rbk-release-all)).
   - treeview: Display the parent-child relationship between vocabularies in a tree-like view ([example](https://www.rebuildingakidney.org/deriva-webapps/treeview/)).
+  - matrix: While not currently in the deriva-webapps repo, we would like to include it there. This chart visualizes the datasets available along three different dimensions. In [this example](https://facebase.org/mousematrix), the rows show the possible anatomy values, the columns show the possible stage values, and each color code in the cells corresponds to a possible experiment type.
 
 
 ## Installation
