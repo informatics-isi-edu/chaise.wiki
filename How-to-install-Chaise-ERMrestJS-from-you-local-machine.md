@@ -142,12 +142,12 @@ The following is how I recommend going about this:
 1. Make sure you can ssh to `dev.facebase.org`.
 
 2. If the `public_html` folder is missing under your home directory on this server, create it by running the following command:
-  ```sh
-  mkdir public_html
-  ```
+    ```sh
+    mkdir public_html
+    ```
 
 2. Follow the previous steps to install Chaise and ERMrestJS on `dev.facebase.org`.
-  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.facebase.org`.
+    - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.facebase.org`.
 
 3. Clone the repository and change to `react` branch:
    ```sh
