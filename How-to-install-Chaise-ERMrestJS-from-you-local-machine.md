@@ -142,6 +142,7 @@ The following is how I recommend going about this:
 1. Make sure you can ssh to `dev.facebase.org`.
 
 2. Follow the previous steps to install Chaise and ERMrestJS on `dev.facebase.org`.
+  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.facebase.org`.
 
 3. Clone the repository and change to `react` branch:
    ```sh
@@ -202,6 +203,7 @@ The following is how I recommend going about this:
 1. Make sure you can ssh to `dev.rebuildingakidney.org`.
 
 2. Follow the previous steps to install Chaise and ERMrestJS on `dev.rebuildingakidney.org`.
+  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.rebuildingakidney.org`.
 
 2. Clone the repository:
    ```sh
