@@ -167,7 +167,6 @@ The following is how I recommend going about this:
 
 5. Same as Chaise, install the dependencies separately:
     ```sh
-    cd deriva-webapps
     make npm-install-all-modules
     ```
 
