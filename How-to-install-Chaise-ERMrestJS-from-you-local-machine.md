@@ -161,7 +161,7 @@ The following is how I recommend going about this:
     ```sh
     WEBAPPS_FOLDER=deriva-webapps
 
-    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}
     export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
     ```
 
@@ -219,7 +219,7 @@ The following is how I recommend going about this:
     ```sh
     WEBAPPS_FOLDER=deriva-webapps
 
-    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}
     export WEBAPPS_REL_PATH=${WEBAPPS_FOLDER}/
     ```
 
@@ -252,7 +252,7 @@ The following is how I recommend going about this:
     ```sh
     OSD_VIEWER_FOLDER=openseadragon-viewer
 
-    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}
     export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
     ```
 
