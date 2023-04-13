@@ -5,6 +5,7 @@ Given the complexity of the viewer app, we're relying on manual testing to ensur
 ## Table of contents
 
 * [Testing a branch](#testing-a-branch)
+* [Testing all major browsers](#testing-all-major-browsers)
 * [Images of interest](#images-of-interest)
 * [Test cases](#test-cases)
     + [1. Navbar](#1-navbar)
@@ -20,6 +21,10 @@ Given the complexity of the viewer app, we're relying on manual testing to ensur
 The URLs in the document are written based on the default location of chaise (`/chaise/`) and openseadragon-viewer (`/openseadragon-viewer/`). If you're testing a branch of Chaise or openseadragon-viewer (osd-viewer) that is not already merged with master, you MUST modify the listed URLs to ensure testing the correct versions. 
 
 Based on the current implementation of Chaise and rbk/gudmap annotations, the osd-viewer iframe links are always pointing to `/chaise/`. So if you want to test a customized Chaise/osd-viewer location, you have to use the direct link to viewer app which can be found by clicking on the "full screen" link (or looking at the browser's Network tab.) To make the process of testing easier, wherever possible we've provided both record and viewer links.
+
+## Testing all major browsers
+
+We have to ensure we're going over all the regression tests for at least Chrome, Safari, and Firefox. Safari is the most important one, as we've seen a lot of issues, specifically with this browser. 
 
 ## Images of interest
 
