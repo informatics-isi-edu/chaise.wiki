@@ -25,7 +25,7 @@ You can find the complete list of our publications [on the ISRD website](http://
 
 # Sample Deployments
 - [FaceBase](https://dev.facebase.org/chaise/recordset/#1/isa:dataset@sort(release_date::desc::,RID))
-- [ReBuilding a Kidney (RBK)](https://dev.rebuildingakidney.org/chaise/recordset/#2/Protocol:Protocol)
+- [ATLAS-D2K](https://dev.atlas-d2k.org/chaise/recordset/#2/Protocol:Protocol@sort(RMT::desc::,RID))
 
 # Codebases
 - [Chaise](https://github.com/informatics-isi-edu/chaise) is the repository where the front-end code exists (and this wiki page).
