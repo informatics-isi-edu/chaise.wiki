@@ -12,6 +12,12 @@
   - You need to be in the ISI network to be able to ssh to our servers. So while working remotely, you have to be connected to ISI VPN. The instructions should've been provided to you by action. If that's not the case, please let us know.
 - [action.isi.edu](http://action.isi.edu) (requires ISI network or VPN) contains all information about HW/SW/Network infrastructure provided at ISI.
 
+# Meetings
+
+We will have the Chaise standup meeting at 2:30 pm on Thursdays and Tuesdays. If we need to skip a meeting or change its time, we will communicate it with you. You can find the zoom link for this meeting in the #isrd_chaise slack channel.
+
+In the standup meeting, you will summarize the tasks you've been working on and discuss any issues/concerns you might have. For tasks that have multiple questions, prepare a list of questions so you can quickly go over them. Also, be ready to take notes.
+
 # Readings
 
 Read the following papers to get a high-level understanding of the overall systems.
@@ -41,8 +47,7 @@ You can find the complete list of our publications [on the ISRD website](http://
   - boolean-search: Allows users to construct structured filter and navigate to the recordset app ([example](https://dev.atlas-d2k.org/deriva-webapps/boolean-search/)).
   - heatmap: Display a heatmap ([example](https://www.rebuildingakidney.org/chaise/record/#2/Common:Gene/RID=Q-3MA6))
   - plot: A general plot drawing app that can work on different tables and deployments ([example](https://www.rebuildingakidney.org/deriva-webapps/plot/?config=rbk-release-all)).
-  - treeview: Display the parent-child relationship between vocabularies in a tree-like view ([example](https://www.rebuildingakidney.org/deriva-webapps/treeview/)).
-  - matrix: While not currently in the deriva-webapps repo, we would like to include it there. This chart visualizes the datasets available along three different dimensions. In [this example](https://facebase.org/mousematrix), the rows show the possible anatomy values, the columns show the possible stage values, and each color code in the cells corresponds to a possible experiment type.
+  - treeview: Display the parent-child relationship between vocabularies in a tree-like view ([example](https://dev.atlas-d2k.org/deriva-webapps/treeview/?Specimen_RID=N-GXA4)).
 
 
 ## Installation
