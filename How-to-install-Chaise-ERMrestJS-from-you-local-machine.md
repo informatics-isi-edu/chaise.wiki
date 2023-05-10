@@ -314,6 +314,8 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     cd ../ermrestjs
     make npm-install-all-modules
     ```
+    Notes:
+     - `make deps-test` in Chaise will install the latest Chrome webdriver and this installation is fragile and might throw an error. If that's the case, run `make update-webdriver` and make sure it's not throwing any errors.
 
 5. Run test cases
     ```
