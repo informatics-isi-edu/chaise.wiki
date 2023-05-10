@@ -3,7 +3,7 @@ This document assumes that all the accounts listed in [Dev onboarding](https://g
 ## Table of contents
 - [Deployments](#deployments)
 - [Installing Chaise and ERMrestJS](#installing-chaise-and-ermrestjs)
-- [Installing deriva-webapps](#installing-deriva-webapps-react)
+- [Installing deriva-webapps](#installing-deriva-webapps)
 - [Installing deriva-webapps `angularJS` branch](#installing-deriva-webapps-angularjs-branch)
 - [Installing openseadragon-viewer](#installing-openseadragon-viewer)
 - [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
