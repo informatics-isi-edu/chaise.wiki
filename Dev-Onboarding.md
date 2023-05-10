@@ -16,7 +16,7 @@
 
 We will have the Chaise standup meeting at 2:30 pm on Thursdays and Tuesdays. If we need to skip a meeting or change its time, we will communicate it with you. You can find the zoom link for this meeting in the #isrd_chaise slack channel.
 
-In the standup meeting, you will summarize the tasks you've been working on and discuss any issues/concerns you might have. For tasks that have multiple questions, prepare a list of questions so you can quickly go over them. Also, be ready to take notes.
+In the standup meeting, you will summarize the tasks you've been working on and discuss any issues/concerns you might have. Before the meeting, you should prepare a list of questions so you can quickly review them. Also, be ready to take notes.
 
 # Readings
 
