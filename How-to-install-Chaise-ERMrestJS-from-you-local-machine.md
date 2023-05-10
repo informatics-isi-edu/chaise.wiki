@@ -3,8 +3,8 @@ This document assumes that all the accounts listed in [Dev onboarding](https://g
 ## Table of contents
 - [Deployments](#deployments)
 - [Installing Chaise and ERMrestJS](#installing-chaise-and-ermrestjs)
-- [Installing deriva-webapps `react` branch](#installing-deriva-webapps-react-branch)
-- [Installing deriva-webapps](#installing-deriva-webapps)
+- [Installing deriva-webapps](#installing-deriva-webapps-react)
+- [Installing deriva-webapps `angularJS` branch](#installing-deriva-webapps-angularjs-branch)
 - [Installing openseadragon-viewer](#installing-openseadragon-viewer)
 - [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
 
@@ -133,9 +133,9 @@ In this section, I will go through the installation process step by step. If you
      cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
      ```
 
-## Installing deriva-webapps `react` branch
+## Installing deriva-webapps
 
-Just like Chaise, the `react` branch of deriva-webapps is going to install both React and non-React apps. I've updated the [installation guide](https://github.com/informatics-isi-edu/deriva-webapps/blob/react/docs/user-docs/installation.md) to include the new steps that are required for installing this branch.
+Just like Chaise, the `react` code (now on master) in deriva-webapps is going to install both React and non-React apps. I've updated the [installation guide](https://github.com/informatics-isi-edu/deriva-webapps/blob/react/docs/user-docs/installation.md) to include the new steps that are required for installing this branch.
 
 The following is how I recommend going about this:
 
@@ -199,7 +199,7 @@ The following is how I recommend going about this:
 10. If you make any changes to your local deriva-webapps, you have to run `make dist-wo-deps && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
     - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
 
-## Installing deriva-webapps
+## Installing deriva-webapps `angularjs` branch
 
 [Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.rebuildingakidney.org` server:
 
