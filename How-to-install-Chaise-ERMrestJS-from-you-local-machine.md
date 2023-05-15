@@ -21,11 +21,11 @@ While working on different features, you might have to work with different deplo
 
 1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
 
-2. atlas-dev (https://dev.atlas-d2k.org/): The dev server of ATLAS-D2K. You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment.
+2. rbk-dev/gudmap-dev (https://dev.rebuildingakidney.org/ or https://dev.gudmap.org/): The dev server of rebuildingakidney (RBK). You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment. gudmap.org and rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
 
-3. rbk-staging/gudmap-staging (https://staging.gudmap.org/): The staging server of gudmap. atlas-dev is a temporary server that might not be up all the time. When that server is down, you should use the staging.gudmap.org instead. staging.gudmap.org and staging.rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
+3. atlas-dev (https://dev.atlas-d2k.org/):  ATLAS-D2K is the new version of GUDMAP project. You most probably won't need to use this server at all, but at some point we might ask you to specifically test some features here.
 
-1. facebase-dev (https://dev.facebase.org/): The dev server of facebase. The existing matrix webapp is only used in this deployment.
+4. facebase-dev (https://dev.facebase.org/): The dev server of facebase. The existing matrix webapp is only used in this deployment.
 
 
 ## Installing Chaise and ERMrestJS
@@ -139,15 +139,15 @@ In this section, I will go through the installation process step by step. If you
 
 Just like Chaise, the deriva-webapps is going to install both React and non-React apps. Please refer to [installation guide](https://github.com/informatics-isi-edu/deriva-webapps/blob/master/docs/user-docs/installation.md) for more information. The following is how I recommend going about this:
 
-1. Make sure you can ssh to `dev.atlas-d2k.org`.
+1. Make sure you can ssh to `dev.gudmap.org`.
 
 2. If the `public_html` folder is missing under your home directory on this server, create it by running the following command:
     ```sh
     mkdir public_html
     ```
 
-3. Follow the previous steps to install Chaise and ERMrestJS on `dev.atlas-d2k.org`.
-    - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.atlas-d2k.org`.
+3. Follow the previous steps to install Chaise and ERMrestJS on `dev.gudmap.org`.
+    - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.gudmap.org`.
 
 4. Clone the repository and go to the appropriate branch (in this example I'm assuming you're working on heatmap):
    ```sh
@@ -203,29 +203,29 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 10. deriva-webapps won't work out of the box, and you need to define a configuration file for them. You have two options for this:
     1.  ssh to the server and copy the existing config file in the deployment to your user directory:
       ```sh
-      ssh dev.atlas-d2k.org
+      ssh dev.gudmap.org
       cp /var/www/html/deriva-webapps/heatmap/heatmap-config.js ~/public_html/deriva-webapps/config/heatmap-config.js
       ```
        Pay attention to how the location of config files are different. In the old implementation, each config was in separate folder. But in the new implementation we want al the config files to be inside the `config` folder.
 
-    2. Instead of manually changing the config file, you can use the alternative `make deploy` commands. Therefore, in step 9, you could do the following command instead:
+    2. Instead of manually changing the config file, you can use a different deploy command that will also copy the local `heatmap-config.js` file. To do so, in step 9, you could do the following command instead:
       ```sh
       make deploy-heatmap-w-config
       ```
 
-11. 10. Access the app by navigating to `https://dev.atlas-d2k.org/~USERNAME/deriva-webapps/APPNAME` where USERNAME is your username and APPNAME is the app name.
+11. 10. Access the app by navigating to `https://dev.gudmap.org/~USERNAME/deriva-webapps/APPNAME` where USERNAME is your username and APPNAME is the app name.
 
 12. If you make any changes to your local deriva-webapps, you have to run both build and deploy commands. You can do this in one command like the following: `make dist-wo-deps && make deploy-heatmap`.
     - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
 
 ## Installing deriva-webapps `angularjs` branch
 
-[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.atlas-d2k.org` server:
+[Deriva-webapps](https://github.com/informatics-isi-edu/deriva-webapps/) are designed to work with a specific deployment or based on a specific configuration. So for installing these apps, we're going to use `dev.gudmap.org` server:
 
-1. Make sure you can ssh to `dev.atlas-d2k.org`.
+1. Make sure you can ssh to `dev.gudmap.org`.
 
-2. Follow the previous steps to install Chaise and ERMrestJS on `dev.atlas-d2k.org`.
-  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.atlas-d2k.org`.
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.gudmap.org`.
+  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.gudmap.org`.
 
 2. Clone the repository:
    ```sh
@@ -244,22 +244,22 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 
 5. deriva-webapps won't work out of the box, and you need to define a configuration file for them. To make this simpler, we're just going to copy the config files that are installed in the root directory, so
     ```sh
-    ssh dev.atlas-d2k.org
+    ssh dev.gudmap.org
     cp /var/www/html/deriva-webapps/plot/plot-config.js ~/public_html/deriva-webapps/plot/plot-config.js
     ```
 
     Note:
      - To simplify this process, you can also do `make deploy-w-config` in step 4. By doing so, the config files in your local directory will also be copied to the server.
 
-6. Access the app by navigating to `https://dev.atlas-d2k.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
+6. Access the app by navigating to `https://dev.gudmap.org/~USERNAME/deriva-webapps/plot/?config=rbk-todate-bar` where USERNAME is your username.
 
 ## Installing openseadragon-viewer
 
-[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently, only atlas-d2k and facebase have the required models to support the viewer app. For development purposes, let's just focus on `dev.atlas-d2k.org` server:
+[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently, only atlas-d2k and facebase have the required models to support the viewer app. For development purposes, let's just focus on `dev.gudmap.org` server:
 
-1. Make sure you can ssh to `dev.atlas-d2k.org`.
+1. Make sure you can ssh to `dev.gudmap.org`.
 
-2. Follow the previous steps to install Chaise and ERMrestJS on `dev.atlas-d2k.org`.
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.gudmap.org`.
 
 3. Clone the repository:
    ```sh
@@ -276,10 +276,10 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 5. viewer app won't work out of the box and requires configuration. The RBK-specific config file is already defined under `/var/www/` location, so let's copy it into your user directory. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md):
 
     ```sh
-    ssh dev.atlas-d2k.org
+    ssh dev.gudmap.org
     cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/viewer/viewer-config.js
     ```
-6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.atlas-d2k.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
+6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
 
 ## Running ERMrestJS and Chaise tests
