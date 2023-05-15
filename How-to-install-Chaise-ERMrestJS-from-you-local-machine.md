@@ -47,15 +47,22 @@ In this section, I will go through the installation process step by step. If you
     - If it's asking for a password, it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly set up your account.
     - If you're getting any errors, please let us know.
 
-5. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine.
+5. If this is the first time that you logged into this server, you should create your own `public_html` folder after `ssh`ing to the server:
+    ```sh
+    mkdir public_html
+    ```
+    - If this folder already exists, remove it (`rm -rf public_html`) and then create a new one. This way you'll ensure the permissions are properly set.
+    - After creating this folder, to make sure everything is working properly, navigate to `https://dev.isrd.isi.edu/~USERNAME/`. You should not see any "forbidden" or "not found" errors. If you do, please let us know.
 
-6. In your local machine, clone the repositories:
+6. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine.
+
+7. In your local machine, clone the repositories:
     ```sh
     git clone git@github.com:informatics-isi-edu/ermrestjs.git
     git clone git@github.com:informatics-isi-edu/chaise.git
     ```
 
-7. Make sure the environment variables are properly set. The following is how I'm setting them up:
+8. Make sure the environment variables are properly set. The following is how I'm setting them up:
    ```sh
    ISI_SERVER=dev.isrd.isi.edu
    ISI_USERNAME=ashafaei
@@ -71,7 +78,7 @@ In this section, I will go through the installation process step by step. If you
    ```
    I'm not entirely sure how you can do this in windows, but [this](https://www.architectryan.com/2018/08/31/how-to-change-environment-variables-on-windows-10/) looks like a good tutorial. In Unix systems, you need to add those lines (using your own username) to the shell environment you’re using for your terminal. You can copy the lines to your terminal and press enter. But as soon as you close your current terminal, these values will be wiped out. To make sure this is applied to all of your terminal profiles, you can use `.bashrc`. By adding those lines to your `~/.bashrc` file, any new instance of your bash shell will define those variables.
 
-8. Use `echo` command to make sure these variables are correct, so
+9. Use `echo` command to make sure these variables are correct, so
 
    ```sh
    echo $WEB_URL_ROOT
@@ -82,7 +89,7 @@ In this section, I will go through the installation process step by step. If you
    ```
     This should print the defined values and not `/var/www/html` paths.
 
-9. Build and deploy ERMrestJS:
+10. Build and deploy ERMrestJS:
    ```sh
    cd ermrestjs
    make dist
@@ -96,13 +103,13 @@ In this section, I will go through the installation process step by step. If you
    ```
    This means that the code was successfully transferred to the given address.
 
-10. While you can build Chaise with the same `make dist` command as ERMrestJS, it will always reinstall npm packages. While developing features, I would like to skip this step. That's why I directly install the dependencies and then use an alternative command to skip the reinstallation of npm packages. So run the following to install all the Chaise dependencies:
+11. While you can build Chaise with the same `make dist` command as ERMrestJS, it will always reinstall npm packages. While developing features, I would like to skip this step. That's why I directly install the dependencies and then use an alternative command to skip the reinstallation of npm packages. So run the following to install all the Chaise dependencies:
     ```sh
     cd ../chaise
     make npm-install-all-modules
     ```
 
-11. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
+12. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
 
     ```sh
     export NODE_ENV="production"
@@ -110,7 +117,7 @@ In this section, I will go through the installation process step by step. If you
     - Use "production" mode by default. Use "development" mode only when you want to debug.
     - If this environment variable is not defined, Chaise will use "production" mode by default.
 
-12. Build and deploy Chaise:
+13. Build and deploy Chaise:
     ```
     make dist-wo-deps
     make deploy
@@ -123,13 +130,13 @@ In this section, I will go through the installation process step by step. If you
    ```
    This means that the code was successfully transferred to the given address.
 
-13. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
+14. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
    - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
 
-14. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make dist && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
+15. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make dist && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
     - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
 
-15. You might have noticed that some elements in your user directory look different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
+16. You might have noticed that some elements in your user directory look different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
      ```sh
      ssh USERNAME@dev.isrd.isi.edu
      cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
