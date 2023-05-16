@@ -103,11 +103,14 @@ In this section, I will go through the installation process step by step. If you
    ```
    This means that the code was successfully transferred to the given address.
 
+   - On Windows, you might see an error that says `The system cannot find the file specified.`. This is most probably due to the fact that `rsync` is not recognized by your environment. [This tutorial](https://prasaz.medium.com/add-rsync-to-windows-git-bash-f42736bae1b3) might help you resolve this issue.
+
 11. While you can build Chaise with the same `make dist` command as ERMrestJS, it will always reinstall npm packages. While developing features, I would like to skip this step. That's why I directly install the dependencies and then use an alternative command to skip the reinstallation of npm packages. So run the following to install all the Chaise dependencies:
     ```sh
     cd ../chaise
     make npm-install-all-modules
     ```
+    - On Windows, you might get an error with `'node' is not recognized as an internal or external command,` message. This indicates that nodejs executable was not in PATH. [This tutorial](https://love2dev.com/blog/node-is-not-recognized-as-an-internal-or-external-command/) explains how you can add solve this.
 
 12. (optional) Properly define `NODE_ENV` depending on whether you want to install in "development" mode or "production":
 
