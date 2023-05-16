@@ -91,20 +91,20 @@ In this section, I will go through the installation process step by step. If you
 
 10. Build and deploy ERMrestJS:
 
-   ```sh
-   cd ermrestjs
-   make dist
-   make deploy
-   ```
-   If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
+     ```sh
+     cd ermrestjs
+     make dist
+     make deploy
+     ```
+     If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
 
-   ```
-   sent 167 bytes  received 20 bytes  124.67 bytes/sec
-   total size is 2656896  speedup is 14208.00
-   ```
-   This means that the code was successfully transferred to the given address.
+     ```
+     sent 167 bytes  received 20 bytes  124.67 bytes/sec
+     total size is 2656896  speedup is 14208.00
+     ```
+     This means that the code was successfully transferred to the given address.
 
-   - On Windows, you might see an error that says `The system cannot find the file specified.`. This is most probably due to the fact that `rsync` is not recognized by your environment. [This tutorial](https://prasaz.medium.com/add-rsync-to-windows-git-bash-f42736bae1b3) might help you resolve this issue.
+     - On Windows, you might see an error that says `The system cannot find the file specified.`. This is most probably due to the fact that `rsync` is not recognized by your environment. [This tutorial](https://prasaz.medium.com/add-rsync-to-windows-git-bash-f42736bae1b3) might help you resolve this issue.
 
 11. While you can build Chaise with the same `make dist` command as ERMrestJS, it will always reinstall npm packages. While developing features, I would like to skip this step. That's why I directly install the dependencies and then use an alternative command to skip the reinstallation of npm packages. So run the following to install all the Chaise dependencies:
     ```sh
@@ -122,20 +122,21 @@ In this section, I will go through the installation process step by step. If you
     - If this environment variable is not defined, Chaise will use "production" mode by default.
 
 13. Build and deploy Chaise:
-    ```
-    make dist-wo-deps
-    make deploy
-    ```
-    If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
 
-   ```
-   sent 167 bytes  received 20 bytes  124.67 bytes/sec
-   total size is 2656896  speedup is 14208.00
-   ```
-   This means that the code was successfully transferred to the given address.
+      ```
+      make dist-wo-deps
+      make deploy
+      ```
+      If your `make deploy` was successful, you should not see any errors, and in the end, you should get a message like the following:
+
+     ```
+     sent 167 bytes  received 20 bytes  124.67 bytes/sec
+     total size is 2656896  speedup is 14208.00
+     ```
+     This means that the code was successfully transferred to the given address.
 
 14. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
-   - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
+     - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
 
 15. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make dist && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
     - Make sure to run `make lint` before pushing any changes to ensure your code doesn't have any issues.
@@ -236,7 +237,7 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 1. Make sure you can ssh to `dev.gudmap.org`.
 
 2. Follow the previous steps to install Chaise and ERMrestJS on `dev.gudmap.org`.
-  - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.gudmap.org`.
+    - You need to change `ISI_SERVER` variable to point to this server, so `ISI_SERVER=dev.gudmap.org`.
 
 2. Clone the repository:
    ```sh
