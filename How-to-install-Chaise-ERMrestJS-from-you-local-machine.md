@@ -90,6 +90,7 @@ In this section, I will go through the installation process step by step. If you
     This should print the defined values and not `/var/www/html` paths.
 
 10. Build and deploy ERMrestJS:
+
    ```sh
    cd ermrestjs
    make dist
