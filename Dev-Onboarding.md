@@ -3,10 +3,9 @@
   - ISI email address. You should receive an email with your ISI account information (usually sent the same day your employment starts).
   - Slack: This is an ISI-wide service. Action will usually send an invitation to your _ISI_ email address.
   - GitHub: You can use USC/ISI/personal email to create a GitHub account. 
-  - [globusid](https://globus.org). You can use any email for account creation.
+  - Globus ID: We're using Globus for authenticating users. Use [this link](https://app.globus.org/groups/9d596ac6-22b9-11e6-b519-22000aef184d/about) to create an account and ask to be joined to the "isrd-testers" group. Members of this group have more control over the data on our dev servers. Feel free to use any email or mode of sign up that you want.
 - Once you have all the accounts, please share them with us.
   - We will invite you to our organization's GitHub, which will give proper access to our repositories.
-  - You will be invited to the "isrd-testers" Globus account, giving you more access to our dev websites' data. 
 - To access our servers, share your **public** SSH key with us. If you don't already have one, you can generate it by following [these instructions](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
   - Please make sure you're using `ed25519` for generating the SSH key. Some of our servers don't allow `rsa` keys.
   - You need to be in the ISI network to be able to ssh to our servers. So while working remotely, you have to be connected to ISI VPN. The instructions should've been provided to you by action. If that's not the case, please let us know.
