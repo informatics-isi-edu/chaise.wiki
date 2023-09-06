@@ -7,6 +7,7 @@ This document assumes that all the accounts listed in [Dev onboarding](https://g
 - [Installing deriva-webapps `angularjs` branch](#installing-deriva-webapps-angularjs-branch)
 - [Installing openseadragon-viewer](#installing-openseadragon-viewer)
 - [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
+- [Creating test catalogs](#creating-test-catalogs-and-data)
 
 ## Deployments
 
@@ -337,4 +338,47 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     make test
     ```
     (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you make sure it can run the tests. It's lengthy, and you just want to ensure that you can run it, not that every test case is passing.)
+
+
+## Creating test catalogs and data
+
+
+In our test frameworks, we're using [ermrestdatautils](https://github.com/informatics-isi-edu/ermrestdatautils) to create test data. This repository can also directly be used to create new catalogs or change the existing ones. Under this repository's `testScripts` folder, we've added some scripts that will create sample catalogs.
+
+1. You can only create new catalogs on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
+
+2. Clone the `ermrestdatautils` repository and install its dependencies:
+
+    ```sh
+    git clone git@github.com:informatics-isi-edu/ErmrestDataUtils.git
+    cd ErmrestDataUtils
+    npm clean-install
+    ```
+
+3. Most of the scripts rely on two environment variables, so first define them if you already haven't:
+
+    ```sh
+    ISI_SERVER=dev.isrd.isi.edu
+    ISI_USERNAME=ashafaei
+    CHAISE_FOLDER=chaise
+
+    export ERMREST_URL=https://${ISI_SERVER}/ermrest
+    export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
+    ```
+
+4. Go to the `testScripts` and run any of your preferred scripts. In this example, we're going to run `createFaceting`:
+
+    ```sh
+    cd testScripts
+    node createFaceting
+    ```
+
+5. While doing its job, it will print multiple messages. If everything was successful, you shouldn't see any message that looks like an error, and it should print the catalog ID for you. Each script will create a different schema and tables. You can find the schema and table names in the schema document. And with that, you can navigate to the following page to see the newly created table:
+    ```
+    https://dev.isrd.isi.edu/chaise/recordset/#CATALOG_ID/SCHEMA_NAME:TABLE_NAME
+    ```
+   - For instance, in `createFaceting.js`, you can see that the schema is in the `schema/faceting.json` location. This file shows that the schema name is `faceting` and one of the tables is called `main`. So the URL would be `https://dev.isrd.isi.edu/chaise/recordset/#CATALOG_ID/faceting:main` (replace the `CATALOG_ID` with the id of your catalog).
+
+
+6. The catalogs you create will be removed automatically after some time. You can manually remove your catalogs using the `demo/tearDemo.js` script. For example, to remove a catalog with id `79791`, you should run `node demo/tearDemo.js 79791`.
 
