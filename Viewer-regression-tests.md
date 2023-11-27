@@ -286,13 +286,14 @@ The viewer app allows users to draw annotations on the image. This allows them t
 
 ### 7.4. Display all/none
 
-1. Clicking display `All`, show all annotation overlays. The `eye` icon of each item on the list should all not to be crossed out.
-2. Clicking display `None`, shows no overlay. The `eye` icon of each item on the list should all change to be crossed out.
+1. Clicking "display All", shows all the annotation overlays. The `eye` icon of each item on the list should all not to be crossed out.
+2. Clicking "Hide all", hides all the annotations overlay. The `eye` icon of each item on the list should all change to be crossed out.
 
 ### 7.5. Search box
 
-1. The annotation list should filter as soon as uesr starts typing.
-2. THe "x" should clear the search term.
+1. The annotation list should filter as soon as the user starts typing.
+2. The "x" should clear the search term.
+3. The text summarizing the number of displayed annotation should update appropriately.
 
 ### 7.6. Annotation list
 
@@ -301,7 +302,7 @@ The viewer app allows users to draw annotations on the image. This allows them t
   - The annotated term `Name`.
   - Annotated term `ID` that links to `Image_Annotation` record (should open in new tab).
   - Appropriate controls.
-2. Clicking on the row should highlight hte annotation. Clicking again should reverse this action.
+2. Clicking on the row should highlight the annotation. Clicking again should reverse this action.
 3. User should be able to hide/show annotation by clicking on "eye" icon.
 4. Clicking on "share" button should open the share popup.
 5. Depending user's ACL edit and delete buttons should be visible for annotations.
@@ -309,7 +310,7 @@ The viewer app allows users to draw annotations on the image. This allows them t
 
 ### 7.7. Create annotation
 
-1. Anonymous users (or users without proper permisison), should not see the "create annotation" button.
+1. Anonymous users (or users without proper permission), should not see the "create annotation" button.
 2. Clicking on the new button in the annotation panel should open the create form. Users should be able to change annotation thickness in this mode too.
 3. Submitting the form without adding the required fields should show a proper error message.
 4. Users should not be able to choose anatomies that already have an annotation on the image.
@@ -323,8 +324,8 @@ The viewer app allows users to draw annotations on the image. This allows them t
 
 ### 7.8. Edit annotation
 
-1. Going to a page with svg annotations in the URL should not offer "edit" button. Use the following link to test this:
-    - viewer app: https://dev.gudmap.org/chaise/viewer/#2/Gene_Expression:Image/id=16-2EC6?url=/iiif/2/https%3A%2F%2Fderiva-imaging.isi.edu%2Fimages%2F20160707-hKDCS19_133-JAM-0-30-000-3.tif/info.json&url=/~vipul/chaise-demo/data/20160707-hKDCS19-133-JAM-0-30-00_scene3_fixed.svg&channelName=TL%20Brightfield&meterScaleInPixels=455504&waterMark=GUDMAP.org
+1. Going to a page with svg annotations in the URL should not offer "edit" button. 
+    - Given that the location of SVG annotations might be different on each server, test this by using any of the `Image_Annotation` records by following this link: https://www.atlas-d2k.org/chaise/recordset/#2/Gene_Expression:Image_Annotation@sort(RID)
 
 2. Users should be able to click on "edit" on any of the annotations. The displayed edit form should be properly populated and users should be able to change annotation thickness in this mode too.
 3. Submitting the form without adding the required fields should show a proper error message.
