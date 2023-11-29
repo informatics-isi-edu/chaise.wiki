@@ -20,7 +20,7 @@ To install Deriva, you can technically clone all the server and client component
 
 While working on different features, you might have to work with different deployments. In the following, we will explain some of the more common ones:
 
-1. isrd-dev (https://dev.isrd.isi.edu/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
+1. derivacloud-dev (https://dev.derivacloud.org/): This server has been created only for test purposes, so it only has the dev machine. You should have admin access to the database which means you can create any catalogs that you might want. This will allow us to run our automated tests on this server.
 
 2. rbk-dev/gudmap-dev (https://dev.rebuildingakidney.org/ or https://dev.gudmap.org/): The dev server of rebuildingakidney (RBK). You don't have all the admin access to this server, so you cannot run automated tests on it. But you should be able to deploy your code and access/manipulate data if you want to. Some deriva webapps are designed based on the data hosted in this deployment. gudmap.org and rebuildingakidney.org are alias of each other, so you can use either addresses. The only difference between the two is how apache is serving the static content which doesn't affect your user directory.
 
@@ -44,7 +44,7 @@ In this section, I will go through the installation process step by step. If you
 
 3. Make sure your public key is attached to your local ssh profile, and it's the same key you shared with us.
 
-4. Try connecting to the server with ssh. When you do `ssh dev.isrd.isi.edu`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.isrd.isi.edu`
+4. Try connecting to the server with ssh. When you do `ssh dev.derivacloud.org`, it will implicitly use your current username in your local machine. If your local username is not the same as the one on the server, you need to specify it explicitly by doing `ssh USERNAME@dev.derivacloud.org`
     - If it's asking for a password, it cannot authenticate you. So either you're not using the same ssh key that you shared with us, or we didn't properly set up your account.
     - If you're getting any errors, please let us know.
 
@@ -53,7 +53,7 @@ In this section, I will go through the installation process step by step. If you
     mkdir public_html
     ```
     - If this folder already exists, remove it (`rm -rf public_html`) and then create a new one. This way you'll ensure the permissions are properly set.
-    - After creating this folder, to make sure everything is working properly, navigate to `https://dev.isrd.isi.edu/~USERNAME/`. You should not see any "forbidden" or "not found" errors. If you do, please let us know.
+    - After creating this folder, to make sure everything is working properly, navigate to `https://dev.derivacloud.org/~USERNAME/`. You should not see any "forbidden" or "not found" errors. If you do, please let us know.
 
 6. After making sure you can `ssh`, log out of the server. As we mentioned before, you will install the modules from your local machine.
 
@@ -65,7 +65,7 @@ In this section, I will go through the installation process step by step. If you
 
 8. Make sure the environment variables are properly set. The following is how I'm setting them up:
    ```sh
-   ISI_SERVER=dev.isrd.isi.edu
+   ISI_SERVER=dev.derivacloud.org
    ISI_USERNAME=ashafaei
    CHAISE_FOLDER=chaise
    ERMRESTJS_FOLDER=ermrestjs
@@ -136,7 +136,7 @@ In this section, I will go through the installation process step by step. If you
      ```
      This means that the code was successfully transferred to the given address.
 
-14. Access Chaise using `https://dev.isrd.isi.edu/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
+14. Access Chaise using `https://dev.derivacloud.org/~USERNAME/chaise/recordset/#1/isa:dataset` where USERNAME is your username on that server.
      - If you see a forbidden error let us know, that means permission is not properly set for your user directory.
 
 15. If you can see Chaise properly, the installation was successful. If you make any changes to your local ERMrestJS or Chaise, you have to run `make dist && make deploy` to deploy them to the server and see the changes. Feel free to try this out.
@@ -144,7 +144,7 @@ In this section, I will go through the installation process step by step. If you
 
 16. You might have noticed that some elements in your user directory look different. This is because of `chaise-config.js`. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/user-docs/chaise-config.md). To make sure you're using the same chaise-config as the deployment, you can just `ssh` to the server and copy it into your user directory:
      ```sh
-     ssh USERNAME@dev.isrd.isi.edu
+     ssh USERNAME@dev.derivacloud.org
      cp /var/www/html/chaise/chaise-config.js ~/public_html/chaise/chaise-config.js
      ```
 
@@ -299,12 +299,12 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 
 You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md).
 
-1. You can only run test cases on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
+1. You can only run test cases on derivacloud-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
 
 2. You need to define a few other environment variables for test cases. This is how I'm defining them:
 
     ```sh
-    ISI_SERVER=dev.isrd.isi.edu
+    ISI_SERVER=dev.derivacloud.org
     ISI_USERNAME=ashafaei
     CHAISE_FOLDER=chaise
 
@@ -314,7 +314,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
     export RESTRICTED_AUTH_COOKIE='webauthn=YOUR_SECOND_COOKIE;'
     ```
-    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your primary user account in isrd-dev. Navigate to [a chaise page in isrd-dev](https://dev.isrd.isi.edu/chaise/recordset/#1/isa:dataset), make sure you're logged in, and grab your cookie value.
+    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your primary user account in derivacloud-dev. Navigate to [a chaise page in derivacloud-dev](https://dev.derivacloud.org/chaise/recordset/#1/isa:dataset), make sure you're logged in, and grab your cookie value.
     - `RESTRICTED_AUTH_COOKIE` is the cookie of a secondary user. Please navigate to a chaise page, log in with a secondary account (you can do this in an incognito window), and grab its cookie. Feel free to use any email for this account. You don't need to share this account with us.
 
 3. Make sure all the environment variables are correct.
@@ -345,7 +345,7 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
 
 In our test frameworks, we're using [ermrestdatautils](https://github.com/informatics-isi-edu/ermrestdatautils) to create test data. This repository can also directly be used to create new catalogs or change the existing ones. Under this repository's `testScripts` folder, we've added some scripts that will create sample catalogs.
 
-1. You can only create new catalogs on isrd-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
+1. You can only create new catalogs on derivacloud-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
 
 2. Clone the `ermrestdatautils` repository and install its dependencies:
 
@@ -358,7 +358,7 @@ In our test frameworks, we're using [ermrestdatautils](https://github.com/inform
 3. Most of the scripts rely on two environment variables, so first define them if you already haven't:
 
     ```sh
-    ISI_SERVER=dev.isrd.isi.edu
+    ISI_SERVER=dev.derivacloud.org
     ISI_USERNAME=ashafaei
     CHAISE_FOLDER=chaise
 
@@ -375,9 +375,9 @@ In our test frameworks, we're using [ermrestdatautils](https://github.com/inform
 
 5. While doing its job, it will print multiple messages. If everything was successful, you shouldn't see any message that looks like an error, and it should print the catalog ID for you. Each script will create a different schema and tables. You can find the schema and table names in the schema document. And with that, you can navigate to the following page to see the newly created table:
     ```
-    https://dev.isrd.isi.edu/chaise/recordset/#CATALOG_ID/SCHEMA_NAME:TABLE_NAME
+    https://dev.derivacloud.org/chaise/recordset/#CATALOG_ID/SCHEMA_NAME:TABLE_NAME
     ```
-   - For instance, in `createFaceting.js`, you can see that the schema is in the `schema/faceting.json` location. This file shows that the schema name is `faceting` and one of the tables is called `main`. So the URL would be `https://dev.isrd.isi.edu/chaise/recordset/#CATALOG_ID/faceting:main` (replace the `CATALOG_ID` with the id of your catalog).
+   - For instance, in `createFaceting.js`, you can see that the schema is in the `schema/faceting.json` location. This file shows that the schema name is `faceting` and one of the tables is called `main`. So the URL would be `https://dev.derivacloud.org/chaise/recordset/#CATALOG_ID/faceting:main` (replace the `CATALOG_ID` with the id of your catalog).
 
 
 6. The catalogs you create will be removed automatically after some time. You can manually remove your catalogs using the `demo/tearDemo.js` script. For example, to remove a catalog with id `79791`, you should run `node demo/tearDemo.js 79791`.
