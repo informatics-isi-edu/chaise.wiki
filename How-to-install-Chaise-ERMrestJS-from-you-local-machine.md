@@ -268,11 +268,11 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 
 ## Installing openseadragon-viewer
 
-[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently, only atlas-d2k and facebase have the required models to support the viewer app. For development purposes, let's just focus on `dev.gudmap.org` server:
+[openseadragon-viewer](https://github.com/informatics-isi-edu/openseadragon-viewer) is used by the chaise's viewer app. You can find more information about how viewer app works in [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-app.md). Currently, only ATLAS-D2K and facebase have the required models to support the viewer app. For development purposes, let's just focus on `dev.atlas-d2k.org` server:
 
-1. Make sure you can ssh to `dev.gudmap.org`.
+1. Make sure you can ssh to `dev.atlas-d2k.org`.
 
-2. Follow the previous steps to install Chaise and ERMrestJS on `dev.gudmap.org`.
+2. Follow the previous steps to install Chaise and ERMrestJS on `dev.atlas-d2k.org`.
 
 3. Clone the repository:
    ```sh
@@ -286,13 +286,13 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
     export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
     ```
 
-5. viewer app won't work out of the box and requires configuration. The RBK-specific config file is already defined under `/var/www/` location, so let's copy it into your user directory. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md):
+5. viewer app won't work out of the box and requires configuration. The ATLAS-D2K-specific config file is already defined under `/var/www/` location, so let's copy it into your user directory. You can find more information about this file [here](https://github.com/informatics-isi-edu/chaise/blob/master/docs/viewer/viewer-config.md):
 
     ```sh
-    ssh dev.gudmap.org
-    cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/viewer/viewer-config.js
+    ssh dev.atlas-d2k.org
+    cp /var/www/html/chaise/viewer/viewer-config.js ~/public_html/chaise/config/viewer-config.js
     ```
-6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.gudmap.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
+6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.atlas-d2k.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
 
 ## Running ERMrestJS and Chaise tests
