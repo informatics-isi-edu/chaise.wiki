@@ -282,7 +282,7 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
     ```sh
     OSD_VIEWER_FOLDER=openseadragon-viewer
 
-    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}
+    export WEB_INSTALL_ROOT=${ISI_USERNAME}@${ISI_SERVER}:public_html/
     export OSD_VIEWER_REL_PATH=${OSD_VIEWER_FOLDER}/
     ```
 
