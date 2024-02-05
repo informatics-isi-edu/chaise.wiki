@@ -1,7 +1,7 @@
 
 ## General
 
-## Log hover events for dynamic tooltips
+### Log hover events for dynamic tooltips
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1876)
 
@@ -12,7 +12,7 @@ Data modelers can define comments on tables and columns within those tables to b
 
 The cases detailed above are the dynamic tooltips that can be set by data modelers. Other static tooltips are less necessary to track (and would create double logging based on user click actions on the content with static tooltips).
 
-## Formal support for card views in visible-columns
+### Formal support for card views in visible-columns
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1489)
 
