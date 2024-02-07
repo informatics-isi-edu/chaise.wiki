@@ -6,7 +6,8 @@ This document assumes that all the accounts listed in [Dev onboarding](https://g
 - [Installing deriva-webapps](#installing-deriva-webapps)
 - [Installing deriva-webapps `angularjs` branch](#installing-deriva-webapps-angularjs-branch)
 - [Installing openseadragon-viewer](#installing-openseadragon-viewer)
-- [Running ERMrestJS and Chaise tests](#running-ermrestjs-and-chaise-tests)
+- [Running ERMrestJS tests](#running-ermrestjs-tests)
+- [Running Chaise tests](#running-chaise-tests)
 - [Creating test catalogs](#creating-test-catalogs-and-data)
 
 ## Deployments
@@ -295,9 +296,42 @@ Just like Chaise, the deriva-webapps is going to install both React and non-Reac
 6. Now that the installation is done, you need to find an image with which you can test it. For example: `https://dev.atlas-d2k.org/~USERNAME/chaise/viewer/#2/Gene_Expression:Image/id=16-ZHTP?waterMark=gudmap.org&meterScaleInPixels=4554686` where USERNAME is your username on that server.
 
 
-## Running ERMrestJS and Chaise tests
+## Running ERMRestJS tests
 
-You can find the same information that I'm about to add here in [ERMrestJS unit testing doc](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/dev-docs/unit-test.md) and [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md).
+You can find the same information that I'm about to add here in [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md).
+
+1. You can only run test cases on derivacloud-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
+
+2. You need to define a few other environment variables for test cases. This is how I'm defining them:
+
+    ```sh
+    ISI_SERVER=dev.derivacloud.org
+    ISI_USERNAME=ashafaei
+
+    export ERMREST_URL=https://${ISI_SERVER}/ermrest
+    export AUTH_COOKIE="webauthn=YOUR_COOKIE;"
+    export RESTRICTED_AUTH_COOKIE='webauthn=YOUR_SECOND_COOKIE;'
+    ```
+    - `AUTH_COOKIE` should be the value of `webauthn` cookie of your primary user account in derivacloud-dev. Navigate to [a chaise page in derivacloud-dev](https://dev.derivacloud.org/chaise/recordset/#1/isa:dataset), make sure you're logged in, and grab your cookie value.
+    - `RESTRICTED_AUTH_COOKIE` is the cookie of a secondary user. Please navigate to a chaise page, log in with a secondary account (you can do this in an incognito window), and grab its cookie. Feel free to use any email for this account. You don't need to share this account with us.
+
+3. Make sure all the environment variables are correct.
+
+4. Make sure all the node dependencies are installed. During installation, we're only installing "production" dependencies, so go to the folder that you've cloned ermrestjs and run the following command
+
+    ```sh
+    make deps-test
+    ```
+
+5. Run test cases
+    ```
+    make test
+    ```
+    (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you make sure it can run the tests. It's lengthy, and you just want to ensure that you can run it, not that every test case is passing.)
+
+## Running Chaise tests
+
+You can find the same information that I'm about to add here in [Chaise e2e doc](https://github.com/informatics-isi-edu/chaise/blob/master/docs/dev-docs/e2e-test.md).
 
 1. You can only run test cases on derivacloud-dev, so make sure Chaise and ERMrestJS are properly installed on that server.
 
@@ -324,20 +358,19 @@ You can find the same information that I'm about to add here in [ERMrestJS unit 
     ```sh
     cd chaise
     make deps-test
-    cd ../ermrestjs
-    make npm-install-all-modules
     ```
     Notes:
      - `make deps-test` in Chaise will install the latest Chrome webdriver and this installation is fragile and might throw an error. If that's the case, run `make update-webdriver` and make sure it's not throwing any errors.
 
 5. Run test cases
     ```
-    cd ermrestjs
-    make test
     cd chaise
     make test
     ```
     (Just make sure you can run test cases. I suggest killing the `make test` process for Chaise after you make sure it can run the tests. It's lengthy, and you just want to ensure that you can run it, not that every test case is passing.)
+    - Instead of `make test` you could also,
+      - Run individual configs: `node_modules/.bin/protractor test/e2e/specs/search/data-independent/protractor.conf.js`
+      - Run alternative make targets to run specific tests: `make testrecordadd`
 
 
 ## Creating test catalogs and data
