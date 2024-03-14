@@ -11,6 +11,7 @@
 * [Export Annotation Guide](https://github.com/informatics-isi-edu/ermrestjs/blob/master/docs/user-docs/export.md)
 * [Pseudo-Column Logic & Heuristics](https://github.com/informatics-isi-edu/ermrestjs/wiki/Pseudo-Column-Logic-&-Heuristics)
 * [Table Alternatives](https://github.com/informatics-isi-edu/ermrestjs/wiki/Table-Alternatives)
+* [Intro to Docker](https://github.com/informatics-isi-edu/chaise/wiki/Intro-to-Docker)
 
 # Dev Guides
 * [Chaise Dev Guide](https://github.com/informatics-isi-edu/chaise/wiki/Chaise-Dev-Guide)
