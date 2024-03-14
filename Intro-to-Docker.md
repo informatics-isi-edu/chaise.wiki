@@ -1,4 +1,3 @@
-# Intro to Docker
 
 In this document we will give an overview of what Docker is and how it could be used. If you want to watch a video instead, we recommend [this short youtube video](https://www.youtube.com/watch?v=rIrNIzy6U_g).
 
