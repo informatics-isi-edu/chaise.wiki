@@ -5,7 +5,7 @@
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1876)
 
-Data modelers can define comments on tables and columns within those tables to be displayed as tooltips in chaise. Given this, we want to be able to track how often we have users that hover over: 
+Data modelers can define comments on tables and columns within those tables to be displayed as tooltips in chaise. Given this, we want to be able to track how often we have users that hover over:
  - columns with comments (recordset, record, and recordedit)
  - Facets with comments
  - table name with comments (record and recordedit)
@@ -42,6 +42,10 @@ We discussed adding a polling function that will check the users session to see 
 
 We discussed about adding a developer guide to ermrestjs that talks about how you can use the APIs to get the model information and data.
 
+### Megamenu navbar
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1907)
+
 ## recordset app
 
 
@@ -64,7 +68,7 @@ To avoid many clicks and interstitial changes that disorient the user, it would 
 
 The threshold for when to truncate row content should be configurable since there is no sensible default for arbitrary content models which may include images and other content.
 
-## Better handling of mixture of facet filters
+### Better handling of mixture of facet filters
 
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/642 https://github.com/informatics-isi-edu/ermrestjs/issues/681)
 
@@ -75,7 +79,7 @@ The threshold for when to truncate row content should be configurable since ther
 ### update display annotation to include `show_empty`
 Similar to `show_null` support but for `''` (empty string). Will remove the heuristics discussion for show_null from handling empty string too. Allows data modelers to customize both separately
 
-### Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33) 
+### Provide statistical feedback on facet [#33](https://github.com/informatics-isi-edu/chaise/issues/33)
 
 There are several kinds of statistic that could be rendered graphically in facet widgets to help users understand the data.
 
@@ -94,6 +98,12 @@ Allow for more complicated facet queries to be made by allowing users to search 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1290)
 
 When a facet is opened with 2 options, the height is fixed. When faceting criteria is removed, more options may be available but they won't show unless the facet is closed then opened again.
+
+### Track saved query use and reuse
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2076)
+
+We might want to store a count with every saved query to track how much it is used.
 
 ### have a distinct style for pre-selected filters
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1504)
@@ -117,7 +127,7 @@ modify an existing annotation or create a new one to hide the add link above rel
 
 ## recordedit app
 
-### Add cancel button 
+### Add cancel button
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/670 or https://github.com/informatics-isi-edu/chaise/issues/1109)
 
@@ -149,6 +159,3 @@ Add a preview of the submission data when the user clicks submit. Alternatively 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1212)
 
 Disable the submit button when no changes have been made.
-
-## General refactoring
-
