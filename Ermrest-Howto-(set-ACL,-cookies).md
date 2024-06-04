@@ -1,4 +1,100 @@
-## Giving read and write access at the catalog level
+# Common ERMrest or database operations
+
+## Table of contents
+
+- [Catalog operations](#catalog-operations)
+  - [Check the status of catalogs](#check-the-status-of-catalogs)
+  - [Create a new catalog w/ new domain types](#create-a-new-catalog-w-new-domain-types)
+  - [Lookup catalog mapping](#lookup-catalog-mapping)
+  - [add column to existing table](#add-column-to-existing-table)
+  - [Make catalog persistent](#make-catalog-persistent)
+  - [Add alias for a catalog](#add-alias-for-a-catalog)
+- [hatrac operations](#hatrac-operations)
+  - [drop hatrac and redeploy it](#drop-hatrac-and-redeploy-it)
+  - [update hatrac ACLs](#update-hatrac-acls)
+- [ACL or webauthn operations](#acl-or-webauthn-operations)
+  - [Giving read and write access at the catalog level](#giving-read-and-write-access-at-the-catalog-level)
+  - [Give isrd-tester group write access](#give-isrd-tester-group-write-access)
+  - [Extending webauthn cookie duration](#extending-webauthn-cookie-duration)
+- [Server operations](#server-operations)
+  - [Adding a new user and creating their directory](#adding-a-new-user-and-creating-their-directory)
+
+
+## Catalog operations
+
+### Check the status of catalogs
+This guide is specifically for test catalogs but can be used on any server to verify which catalogs are present.
+To get an output of the existing catalogs with their `deleted_on` and `created_on` value:
+
+We had an issue where dev.isrd had to be wiped and rebuilt, deleting `list_catalogs.sh`.
+
+To get the list of databases through psql:
+```
+ssh dev.isrd.isi.edu
+sudo su - ermrest
+psql
+\list
+```
+
+### Create a new catalog w/ new domain types
+
+1. Create the catalog either in psql or using remrestDataUtils
+2. Follow [this](https://github.com/informatics-isi-edu/division/wiki/Adding-new-domain-types-(e.g.-markdown)) for creating domain types.
+    - make sure to `psql <catalog_name>`
+    - domain types for public should be used for other schemas created as well
+3. Create schema, tables, and data
+
+### Lookup catalog mapping
+
+```
+psql ermrest;
+select * from ermrest.simple_registry;
+```
+
+
+### add column to existing table
+
+```
+curl -H 'cookie: webauthn=<insert-cookie-here>' -X POST -H "Content-Type: application/json" -d '{"name": "text", "type": {"typename": "text"}, "default": "default", "nullok": true, "annotations": {}}' -i "<host>/ermrest/catalog/<cid>/schema/<schema_name>/table/<table_name>/column/"
+```
+
+### Make catalog persistent
+
+By default catalogs created on dev.derivacloud.org will be automatically deleted after a few days. To prevent that,
+
+1. Navigate to the registry page (https://dev.derivacloud.org/chaise/recordset/#0/ermrest:registry@sort(RID))
+2. Find the catalog and click on "edit" icon.
+3. Make sure "Is Persistent?" is set to `true`.
+
+### Add alias for a catalog
+
+https://github.com/informatics-isi-edu/ermrest/blob/master/docs/api-doc/rest-catalog.md#catalog-alias-creation
+
+```
+curl -H 'cookie: webauthn=<insert-cookie-here>' -X POST -H "Content-Type: application/json" -d '{"id": "desired alias", "alias_target": "catalog id"}' -i "<host>/ermrest/alias"
+```
+
+
+## hatrac operations
+
+### drop hatrac and redeploy it
+```
+sudo service httpd stop
+sudo -u postgres dropdb hatrac
+sudo -u postgres createdb -O hatrac hatrac
+sudo -u hatrac hatrac-deploy  "long ugly globus group uri"
+sudo service httpd start
+```
+
+### update hatrac ACLs
+
+```
+curl -H 'cookie: webauthn=<insert-cookie-here>' -X PUT -H "Content-Type: application/json" -d '["https://auth.globus.org/<insert-globus-id-here>"]' -i "https://dev.isrd.isi.edu/hatrac/;acl/subtree-create"
+```
+
+## ACL or webauthn operations
+
+### Giving read and write access at the catalog level
 
 For background, see the [ERMrest catalog protocol document](https://github.com/informatics-isi-edu/ermrest/blob/master/api-doc/rest-catalog.md).
 
@@ -31,7 +127,9 @@ DETAIL:  Key (key, value)=(content_write_user, https://auth.globus.org/9d596ac6-
 
 Anyone can do this for any catalog they create.
 
+
 ### Give isrd-tester group write access
+
 This achieves the same as the above, but is done a different way.
 
 * login to the server and run the following command to access the db directly
@@ -40,9 +138,9 @@ ssh dev.isrd.isi.edu
 sudo su -
 su - ermrest
 # get a list of catalog
-psql -l 
+psql -l
 # (or if you only have a catalog number, log in as ermrest user and check the `simple_registry` table)
-psql ermrest 
+psql ermrest
 SELECT * FROM simple_registry;
 # access a specific catalog
 psql <catalog name>
@@ -50,7 +148,7 @@ psql <catalog name>
 * give isrd-tester group write access to a specific catalog
 Table is now `_acl_admin.group_lists`
 <pre><del>
-INSERT INTO _ermrest.meta (key, value) VALUES 
+INSERT INTO _ermrest.meta (key, value) VALUES
 ('content-write-user', 'https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
 ('write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d'),
 ('schema_write_user','https://auth.globus.org/9d596ac6-22b9-11e6-b519-22000aef184d')
@@ -60,7 +158,7 @@ ON CONFLICT DO NOTHING;
 select value, array_agg(key) from _acl_admin.group_lists group by value;
 </del></pre>
 
-### **Extending webauthn cookie duration**
+### Extending webauthn cookie duration
 
   By default, webauthn cookies expire after 30 minutes. To change your cookie's expiration, here's how:
 
@@ -91,59 +189,10 @@ select value, array_agg(key) from _acl_admin.group_lists group by value;
   update webauthn2_globus_auth.session set expires='2018-12-31' where key='EwUuy327498dDfuidY32djh3';
 ```
 
-## Catalog and Domain Types
 
-### Check the status of catalogs
-This guide is specifically for test catalogs but can be used on any server to verify which catalogs are present.
-To get an output of the existing catalogs with their `deleted_on` and `created_on` value:
-
-We had an issue where dev.isrd had to be wiped and rebuilt, deleting `list_catalogs.sh`.
-
-To get the list of databases through psql:
-```
-ssh dev.isrd.isi.edu
-sudo su - ermrest
-psql
-\list
-```
-
-### Create a new catalog w/ new domain types
-
-1. Create the catalog either in psql or using remrestDataUtils
-2. Follow [this](https://github.com/informatics-isi-edu/division/wiki/Adding-new-domain-types-(e.g.-markdown)) for creating domain types.
-    - make sure to `psql <catalog_name>`
-    - domain types for public should be used for other schemas created as well
-3. Create schema, tables, and data
-
-### Lookup catalog mapping
-
-```
-psql ermrest;
-select * from ermrest.simple_registry;
-```
-
-### drop hatrac and redeploy it
-```
-sudo service httpd stop
-sudo -u postgres dropdb hatrac
-sudo -u postgres createdb -O hatrac hatrac
-sudo -u hatrac hatrac-deploy  "long ugly globus group uri"
-sudo service httpd start
-```
-
-### update hatrac ACLs
-
-```
-curl -H 'cookie: webauthn=<insert-cookie-here>' -X PUT -H "Content-Type: application/json" -d '["https://auth.globus.org/<insert-globus-id-here>"]' -i "https://dev.isrd.isi.edu/hatrac/;acl/subtree-create"
-```
-
-### add column to existing table
-
-```
-curl -H 'cookie: webauthn=<insert-cookie-here>' -X POST -H "Content-Type: application/json" -d '{"name": "text", "type": {"typename": "text"}, "default": "default", "nullok": true, "annotations": {}}' -i "<host>/ermrest/catalog/<cid>/schema/<schema_name>/table/<table_name>/column/"
-```
 
 ## Server operations
+
 ### Adding a new user and creating their directory
 
 The following should be done as the root user:
