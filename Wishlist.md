@@ -1,3 +1,7 @@
+# Wishlist
+
+This document summarizes features that came up but were never priotized.
+
 
 ## General
 
@@ -45,6 +49,21 @@ We discussed about adding a developer guide to ermrestjs that talks about how yo
 ### Megamenu navbar
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1907)
+
+### Issues in table alternative support
+
+- Faceting bug (https://github.com/informatics-isi-edu/ermrestjs/issues/529)
+- Unable to use a facet projecting a base table that has alternatives (https://github.com/informatics-isi-edu/ermrestjs/issues/531)
+
+
+### Override heuristics for head title
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2035)
+
+We were thinking about allowing data modelers to change the title that browsers show for the tab/window. But we didn't finalize how this could work on recordset and recordedit apps.
+
+
+
 
 ## recordset app
 
@@ -109,9 +128,12 @@ We might want to store a count with every saved query to track how much it is us
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1504)
 
 
+### Improvements to saved query feature
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2103)
+
 
 ## record app
-
 
 ### Copy versioned data
 
@@ -124,6 +146,13 @@ The copy button should be available for a user to copy versioned data to the rec
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1229)
 
 modify an existing annotation or create a new one to hide the add link above related tables
+
+### Related entities with non-RID source definitions
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/874)
+
+For the "explore" link in chaise, ermrestjs is creating a reverse path of the related entity where the main table's shortest key would be the selected facet. To make sure that the proper facet is selected when users click on "explore" button, data-modelers have to define their facet using the shortest key to align with this automatic process. So technically data-modelers cannot have any entity non-RID facets.
+
 
 ## recordedit app
 
@@ -159,3 +188,13 @@ Add a preview of the submission data when the user clicks submit. Alternatively 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1212)
 
 Disable the submit button when no changes have been made.
+
+
+## Other apps
+
+### Logging for help app
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2147)
+
+The help app doesn't do any logging currently outside of the catalog request made for the navbar. This doesn't communicate what "page" the help app has loaded. This app sets a query parameter (page) to decide what help page to load.
+
