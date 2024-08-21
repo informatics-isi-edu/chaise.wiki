@@ -1,6 +1,60 @@
 # Wishlist
-
 This document summarizes features that came up but were never priotized.
+
+## Table of content
+- [General](#general)
+  - [Log hover events for dynamic tooltips](#log-hover-events-for-dynamic-tooltips)
+  - [Formal support for card views in visible-columns](#formal-support-for-card-views-in-visible-columns)
+  - [Collect usage events to support user analytics](#collect-usage-events-to-support-user-analytics)
+  - [Interval check to verify session is still alive](#interval-check-to-verify-session-is-still-alive)
+  - [Add ermrestjs developer guide](#add-ermrestjs-developer-guide)
+  - [Megamenu navbar](#megamenu-navbar)
+  - [Issues in table alternative support](#issues-in-table-alternative-support)
+  - [Override heuristics for head title](#override-heuristics-for-head-title)
+  - [Create Documentation for Relationships](#create-documentation-for-relationships)
+  - [Better 404 error message](#better-404-error-message)
+  - [Change title-casing feature slightly](#change-title-casing-feature-slightly)
+  - [Investigate compression algorithm used in faceting](#investigate-compression-algorithm-used-in-faceting)
+  - [Access table displayname in templating](#access-table-displayname-in-templating)
+  - [Allow pseudo-columns in templating of annotations other than visible-columns and visible-foreignkeys](#allow-pseudo-columns-in-templating-of-annotations-other-than-visible-columns-and-visible-foreignkeys)
+  - [Export feature improvements](#export-feature-improvements)
+- [recordset app](#recordset-app)
+  - [Show number of null values in facets](#show-number-of-null-values-in-facets)
+  - [Copy button on table row actions](#copy-button-on-table-row-actions)
+  - [More/less ellipses needs configurable threshold](#moreless-ellipses-needs-configurable-threshold)
+  - [Better handling of mixture of facet filters](#better-handling-of-mixture-of-facet-filters)
+  - [Hide facets in annotation](#hide-facets-in-annotation)
+  - [update display annotation to include `show_empty`](#update-display-annotation-to-include-show_empty)
+  - [Provide statistical feedback on facet #33](#provide-statistical-feedback-on-facet-33)
+  - [negation in faceting](#negation-in-faceting)
+  - [Facets should expand with more content](#facets-should-expand-with-more-content)
+  - [Track saved query use and reuse](#track-saved-query-use-and-reuse)
+  - [have a distinct style for pre-selected filters](#have-a-distinct-style-for-pre-selected-filters)
+  - [Improvements to saved query feature](#improvements-to-saved-query-feature)
+- [record app](#record-app)
+  - [Copy versioned data](#copy-versioned-data)
+  - [annotation to hide "add link"](#annotation-to-hide-add-link)
+  - [Related entities with non-RID source definitions](#related-entities-with-non-rid-source-definitions)
+  - [Use prefix\_markdown suffix\_markdown in tabular format](#use-prefix_markdown-suffix_markdown-in-tabular-format)
+- [recordedit app](#recordedit-app)
+  - [Add cancel button](#add-cancel-button)
+  - [Copy group of records](#copy-group-of-records)
+  - [multi-entry create: move the add-n button to all records](#multi-entry-create-move-the-add-n-button-to-all-records)
+  - [Show column comments in the form](#show-column-comments-in-the-form)
+  - [preview or diff before submission](#preview-or-diff-before-submission)
+  - [disable submit button](#disable-submit-button)
+  - [Provide more info for hatrac errors](#provide-more-info-for-hatrac-errors)
+- [Viewer app](#viewer-app)
+  - [Better loader and investigate performance issues](#better-loader-and-investigate-performance-issues)
+  - [Improve the code related to loading images](#improve-the-code-related-to-loading-images)
+- [Other apps](#other-apps)
+  - [Logging for help app](#logging-for-help-app)
+  - [Image gallery app](#image-gallery-app)
+- [Issues and limitations](#issues-and-limitations)
+  - [ACL support limitations](#acl-support-limitations)
+  - [Inconsistent Behavior of visible-columns and visible-foreign-keys](#inconsistent-behavior-of-visible-columns-and-visible-foreign-keys)
+
+
 
 ## General
 
@@ -78,6 +132,27 @@ I think the title-case function, when enabled, should only mangle the case of st
 
 ###  Access table displayname in templating
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/894)
+
+### Allow pseudo-columns in templating of annotations other than visible-columns and visible-foreignkeys
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/617)
+
+Other places that we might want to allow this:
+- `filter` context of `visible-columns`
+- `table-display`
+- `column-display`
+- `key-display`
+
+### Export feature improvements
+
+1. Default export: Use the defined annotation for related tables as part of (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/788): In the logic of generating default export template, we are adding all the related entities and their assets using some heuristics. Instead of relying on heuristics, we might want to get the template from the defined template on that table.
+
+2. ACL matching and pattern support (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/917#issuecomment-949003779)
+
+
+3. Improvements to CSV export (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/904):
+  - Allow quota/limit settings. Disable recordset export if current result set is larger than a specified limit.
+  - Allow default CSV export to be disabled globally
+  - Simpler way to project all the columns of table (or force `entity` API for it).
 
 ## recordset app
 
@@ -167,13 +242,6 @@ modify an existing annotation or create a new one to hide the add link above rel
 For the "explore" link in chaise, ermrestjs is creating a reverse path of the related entity where the main table's shortest key would be the selected facet. To make sure that the proper facet is selected when users click on "explore" button, data-modelers have to define their facet using the shortest key to align with this automatic process. So technically data-modelers cannot have any entity non-RID facets.
 
 
-### Default export: Use the defined annotation for related tables as part of
-
-(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/788)
-
-In the logic of generating default export template, we are adding all the related entities and their assets using some heuristics. Instead of relying on heuristics, we might want to get the template from the defined template on that table.
-
-
 ### Use prefix_markdown suffix_markdown in tabular format
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/833)
 
@@ -245,8 +313,24 @@ An app that can show images in a slider.
 
 ## Issues and limitations
 
+
+### ACL support limitations
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/515)
+
+1. ERMrestjs is not handling the combination of `enumerate:true`, and `select:false` for columns completely. If you want a column to be invisible to users, you should use `enumerate:false`. Currently it's implied if the column can be visible in the schema document, we can access its data.
+
+2. ERMrestjs is partially handling `select:false` for other data models (any data model apart from column). `Reference` api has a `canRead` API which is using this attribute, but other read-only APIs should use this attribute as well. This limitation is the same as the previous one since it's related to `select:false` ACL, but we should handle it differently in ermrsetjs and chaise.
+
+
 ### Inconsistent Behavior of visible-columns and visible-foreign-keys
 
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/698)
 
 The source syntax is supported in both `visible-columns` and `visible-foreign-key` annotations, but because of different interpretation of the syntax in different places that can be confusing.
+
+
+
+
+
+
