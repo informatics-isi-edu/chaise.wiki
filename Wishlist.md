@@ -2,7 +2,6 @@
 
 This document summarizes features that came up but were never priotized.
 
-
 ## General
 
 ### Log hover events for dynamic tooltips
@@ -62,11 +61,25 @@ We discussed about adding a developer guide to ermrestjs that talks about how yo
 
 We were thinking about allowing data modelers to change the title that browsers show for the tab/window. But we didn't finalize how this could work on recordset and recordedit apps.
 
+### Create Documentation for Relationships
 
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/713)
 
+### Better 404 error message
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/881)
+
+### Change title-casing feature slightly
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/669)
+
+I think the title-case function, when enabled, should only mangle the case of strings that are all lower-case, but preserve case when the model name is already using capitalization. This would cover cases like RID and other acronyms as well as any funkier values. It won't handle a situation where a modeler has retained capitalization that they didn't want to show to users.
+
+### Investigate compression algorithm used in faceting
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/892)
+
+###  Access table displayname in templating
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/894)
 
 ## recordset app
-
 
 ### Show number of null values in facets
 
@@ -154,6 +167,18 @@ modify an existing annotation or create a new one to hide the add link above rel
 For the "explore" link in chaise, ermrestjs is creating a reverse path of the related entity where the main table's shortest key would be the selected facet. To make sure that the proper facet is selected when users click on "explore" button, data-modelers have to define their facet using the shortest key to align with this automatic process. So technically data-modelers cannot have any entity non-RID facets.
 
 
+### Default export: Use the defined annotation for related tables as part of
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/788)
+
+In the logic of generating default export template, we are adding all the related entities and their assets using some heuristics. Instead of relying on heuristics, we might want to get the template from the defined template on that table.
+
+
+### Use prefix_markdown suffix_markdown in tabular format
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/833)
+
+Currently, prefix_markdown and suffix_markdown are solely used in conjunction with row_markdown_pattern annotation. But we could broaden their scope and these values can be displayed in the non-tabular mode as well.
+
 ## recordedit app
 
 ### Add cancel button
@@ -189,6 +214,20 @@ Add a preview of the submission data when the user clicks submit. Alternatively 
 
 Disable the submit button when no changes have been made.
 
+### Provide more info for hatrac errors
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1992)
+
+While uploading the files, hatrac might throw an error and we're just showing this error to the users without providing any more information. We should at least add some explanation so users can know that it's hatrac (and not ermest.)
+
+## Viewer app
+
+### Better loader and investigate performance issues
+(formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/81)
+
+If you try to open/close the channel panel while image tiles are loading, it will not respond right away and depending on how long the tiles take to load it will be laggy.
+
+### Improve the code related to loading images
+(formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/94)
 
 ## Other apps
 
@@ -198,3 +237,16 @@ Disable the submit button when no changes have been made.
 
 The help app doesn't do any logging currently outside of the catalog request made for the navbar. This doesn't communicate what "page" the help app has loaded. This app sets a query parameter (page) to decide what help page to load.
 
+### Image gallery app
+
+(formerly https://github.com/informatics-isi-edu/deriva-webapps/issues/15)
+
+An app that can show images in a slider.
+
+## Issues and limitations
+
+### Inconsistent Behavior of visible-columns and visible-foreign-keys
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/698)
+
+The source syntax is supported in both `visible-columns` and `visible-foreign-key` annotations, but because of different interpretation of the syntax in different places that can be confusing.
