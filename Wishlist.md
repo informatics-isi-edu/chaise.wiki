@@ -44,6 +44,7 @@ This document summarizes features that came up but were never priotized.
   - [preview or diff before submission](#preview-or-diff-before-submission)
   - [disable submit button](#disable-submit-button)
   - [Provide more info for hatrac errors](#provide-more-info-for-hatrac-errors)
+  - [File Uploader Improvements](#file-uploader-improvements)
 - [Viewer app](#viewer-app)
   - [Better loader and investigate performance issues](#better-loader-and-investigate-performance-issues)
   - [Improve the code related to loading images](#improve-the-code-related-to-loading-images)
@@ -286,6 +287,15 @@ Disable the submit button when no changes have been made.
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1992)
 
 While uploading the files, hatrac might throw an error and we're just showing this error to the users without providing any more information. We should at least add some explanation so users can know that it's hatrac (and not ermest.)
+
+### File Uploader Improvements
+(formerly https://github.com/informatics-isi-edu/chaise/issues/1753)
+
+General improvements to the file upload process that include 
+ - adding flow-control
+ - faster progress check/update
+ - flatten upload file objects array
+ - calculate individual chunk checksums
 
 ## Viewer app
 
