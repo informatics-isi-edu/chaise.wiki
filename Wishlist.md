@@ -2,6 +2,7 @@
 This document summarizes features that came up but were never priotized.
 
 ## Table of content
+
 - [General](#general)
   - [Log hover events for dynamic tooltips](#log-hover-events-for-dynamic-tooltips)
   - [Formal support for card views in visible-columns](#formal-support-for-card-views-in-visible-columns)
@@ -9,7 +10,6 @@ This document summarizes features that came up but were never priotized.
   - [Interval check to verify session is still alive](#interval-check-to-verify-session-is-still-alive)
   - [Add ermrestjs developer guide](#add-ermrestjs-developer-guide)
   - [Megamenu navbar](#megamenu-navbar)
-  - [Issues in table alternative support](#issues-in-table-alternative-support)
   - [Override heuristics for head title](#override-heuristics-for-head-title)
   - [Create Documentation for Relationships](#create-documentation-for-relationships)
   - [Better 404 error message](#better-404-error-message)
@@ -18,7 +18,9 @@ This document summarizes features that came up but were never priotized.
   - [Access table displayname in templating](#access-table-displayname-in-templating)
   - [Allow pseudo-columns in templating of annotations other than visible-columns and visible-foreignkeys](#allow-pseudo-columns-in-templating-of-annotations-other-than-visible-columns-and-visible-foreignkeys)
   - [Export feature improvements](#export-feature-improvements)
-- [recordset app](#recordset-app)
+  - [Allow more complicated formatting with pre\_format (useful for byte count)](#allow-more-complicated-formatting-with-pre_format-useful-for-byte-count)
+  - [Adding an annotation to force read (GET) to use entity API](#adding-an-annotation-to-force-read-get-to-use-entity-api)
+- [Recordset app](#recordset-app)
   - [Show number of null values in facets](#show-number-of-null-values-in-facets)
   - [Copy button on table row actions](#copy-button-on-table-row-actions)
   - [More/less ellipses needs configurable threshold](#moreless-ellipses-needs-configurable-threshold)
@@ -31,12 +33,13 @@ This document summarizes features that came up but were never priotized.
   - [Track saved query use and reuse](#track-saved-query-use-and-reuse)
   - [have a distinct style for pre-selected filters](#have-a-distinct-style-for-pre-selected-filters)
   - [Improvements to saved query feature](#improvements-to-saved-query-feature)
-- [record app](#record-app)
+- [Record app](#record-app)
   - [Copy versioned data](#copy-versioned-data)
   - [annotation to hide "add link"](#annotation-to-hide-add-link)
   - [Related entities with non-RID source definitions](#related-entities-with-non-rid-source-definitions)
   - [Use prefix\_markdown suffix\_markdown in tabular format](#use-prefix_markdown-suffix_markdown-in-tabular-format)
-- [recordedit app](#recordedit-app)
+  - [Change related (or inline) table default display mode](#change-related-or-inline-table-default-display-mode)
+- [Recordedit app](#recordedit-app)
   - [Add cancel button](#add-cancel-button)
   - [Copy group of records](#copy-group-of-records)
   - [multi-entry create: move the add-n button to all records](#multi-entry-create-move-the-add-n-button-to-all-records)
@@ -48,13 +51,15 @@ This document summarizes features that came up but were never priotized.
 - [Viewer app](#viewer-app)
   - [Better loader and investigate performance issues](#better-loader-and-investigate-performance-issues)
   - [Improve the code related to loading images](#improve-the-code-related-to-loading-images)
+  - [Responsive channel panel](#responsive-channel-panel)
+  - [Properly handle namespace](#properly-handle-namespace)
 - [Other apps](#other-apps)
   - [Logging for help app](#logging-for-help-app)
   - [Image gallery app](#image-gallery-app)
 - [Issues and limitations](#issues-and-limitations)
   - [ACL support limitations](#acl-support-limitations)
   - [Inconsistent Behavior of visible-columns and visible-foreign-keys](#inconsistent-behavior-of-visible-columns-and-visible-foreign-keys)
-
+  - [Issues in table alternative support](#issues-in-table-alternative-support)
 
 
 ## General
@@ -104,12 +109,6 @@ We discussed about adding a developer guide to ermrestjs that talks about how yo
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/1907)
 
-### Issues in table alternative support
-
-- Faceting bug (https://github.com/informatics-isi-edu/ermrestjs/issues/529)
-- Unable to use a facet projecting a base table that has alternatives (https://github.com/informatics-isi-edu/ermrestjs/issues/531)
-
-
 ### Override heuristics for head title
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/2035)
@@ -155,7 +154,19 @@ Other places that we might want to allow this:
   - Allow default CSV export to be disabled globally
   - Simpler way to project all the columns of table (or force `entity` API for it).
 
-## recordset app
+
+### Allow more complicated formatting with pre_format (useful for byte count)
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/903)
+
+
+### Adding an annotation to force read (GET) to use entity API
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/935)
+
+
+
+## Recordset app
 
 ### Show number of null values in facets
 
@@ -222,7 +233,7 @@ We might want to store a count with every saved query to track how much it is us
 (formerly https://github.com/informatics-isi-edu/chaise/issues/2103)
 
 
-## record app
+## Record app
 
 ### Copy versioned data
 
@@ -248,7 +259,12 @@ For the "explore" link in chaise, ermrestjs is creating a reverse path of the re
 
 Currently, prefix_markdown and suffix_markdown are solely used in conjunction with row_markdown_pattern annotation. But we could broaden their scope and these values can be displayed in the non-tabular mode as well.
 
-## recordedit app
+### Change related (or inline) table default display mode
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/843)
+
+
+## Recordedit app
 
 ### Add cancel button
 
@@ -307,6 +323,14 @@ If you try to open/close the channel panel while image tiles are loading, it wil
 ### Improve the code related to loading images
 (formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/94)
 
+### Responsive channel panel
+
+(formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/90)
+
+### Properly handle namespace
+
+(formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/30)
+
 ## Other apps
 
 ### Logging for help app
@@ -321,8 +345,8 @@ The help app doesn't do any logging currently outside of the catalog request mad
 
 An app that can show images in a slider.
 
-## Issues and limitations
 
+## Issues and limitations
 
 ### ACL support limitations
 
@@ -339,8 +363,8 @@ An app that can show images in a slider.
 
 The source syntax is supported in both `visible-columns` and `visible-foreign-key` annotations, but because of different interpretation of the syntax in different places that can be confusing.
 
+### Issues in table alternative support
 
-
-
-
+- Faceting bug (https://github.com/informatics-isi-edu/ermrestjs/issues/529)
+- Unable to use a facet projecting a base table that has alternatives (https://github.com/informatics-isi-edu/ermrestjs/issues/531)
 
