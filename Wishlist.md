@@ -19,6 +19,7 @@ This document summarizes features that came up but were never priotized.
   - [Allow pseudo-columns in templating of annotations other than visible-columns and visible-foreignkeys](#allow-pseudo-columns-in-templating-of-annotations-other-than-visible-columns-and-visible-foreignkeys)
   - [Export feature improvements](#export-feature-improvements)
   - [Allow more complicated formatting with pre\_format (useful for byte count)](#allow-more-complicated-formatting-with-pre_format-useful-for-byte-count)
+  - [Support more custom data types in chaise (age, url)](#support-more-custom-data-types-in-chaise-age-url)
   - [Adding an annotation to force read (GET) to use entity API](#adding-an-annotation-to-force-read-get-to-use-entity-api)
 - [Recordset app](#recordset-app)
   - [Show number of null values in facets](#show-number-of-null-values-in-facets)
@@ -33,6 +34,7 @@ This document summarizes features that came up but were never priotized.
   - [Track saved query use and reuse](#track-saved-query-use-and-reuse)
   - [have a distinct style for pre-selected filters](#have-a-distinct-style-for-pre-selected-filters)
   - [Improvements to saved query feature](#improvements-to-saved-query-feature)
+  - [First and Last page paging actions](#first-and-last-page-paging-actions)
 - [Record app](#record-app)
   - [Copy versioned data](#copy-versioned-data)
   - [annotation to hide "add link"](#annotation-to-hide-add-link)
@@ -159,11 +161,14 @@ Other places that we might want to allow this:
 
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/903)
 
+### Support more custom data types in chaise (age, url)
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2175)
+
 
 ### Adding an annotation to force read (GET) to use entity API
 
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/935)
-
 
 
 ## Recordset app
@@ -232,6 +237,10 @@ We might want to store a count with every saved query to track how much it is us
 
 (formerly https://github.com/informatics-isi-edu/chaise/issues/2103)
 
+
+### First and Last page paging actions
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2346)
 
 ## Record app
 
