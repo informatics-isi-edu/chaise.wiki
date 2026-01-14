@@ -1,7 +1,9 @@
+<!-- omit in toc -->
 # Wishlist
 This document summarizes features that came up but were never priotized.
 
-## Table of content
+<!-- omit in toc -->
+## Table of contents
 
 - [General](#general)
   - [Log hover events for dynamic tooltips](#log-hover-events-for-dynamic-tooltips)
@@ -21,6 +23,7 @@ This document summarizes features that came up but were never priotized.
   - [Allow more complicated formatting with pre\_format (useful for byte count)](#allow-more-complicated-formatting-with-pre_format-useful-for-byte-count)
   - [Support more custom data types in chaise (age, url)](#support-more-custom-data-types-in-chaise-age-url)
   - [Adding an annotation to force read (GET) to use entity API](#adding-an-annotation-to-force-read-get-to-use-entity-api)
+  - [Proper keyboard support in dropdowns](#proper-keyboard-support-in-dropdowns)
 - [Recordset app](#recordset-app)
   - [Show number of null values in facets](#show-number-of-null-values-in-facets)
   - [Copy button on table row actions](#copy-button-on-table-row-actions)
@@ -50,11 +53,15 @@ This document summarizes features that came up but were never priotized.
   - [disable submit button](#disable-submit-button)
   - [Provide more info for hatrac errors](#provide-more-info-for-hatrac-errors)
   - [File Uploader Improvements](#file-uploader-improvements)
+  - [Support more complicated default input values in create mode](#support-more-complicated-default-input-values-in-create-mode)
+  - [Access RID value before submission in recordedit create mode](#access-rid-value-before-submission-in-recordedit-create-mode)
 - [Viewer app](#viewer-app)
   - [Better loader and investigate performance issues](#better-loader-and-investigate-performance-issues)
   - [Improve the code related to loading images](#improve-the-code-related-to-loading-images)
   - [Responsive channel panel](#responsive-channel-panel)
   - [Properly handle namespace](#properly-handle-namespace)
+  - [Properly handle miss-configured viewer app](#properly-handle-miss-configured-viewer-app)
+  - [Review the annotated term requirement in viewer app](#review-the-annotated-term-requirement-in-viewer-app)
 - [Other apps](#other-apps)
   - [Logging for help app](#logging-for-help-app)
   - [Image gallery app](#image-gallery-app)
@@ -169,6 +176,10 @@ Other places that we might want to allow this:
 ### Adding an annotation to force read (GET) to use entity API
 
 (formerly https://github.com/informatics-isi-edu/ermrestjs/issues/935)
+
+### Proper keyboard support in dropdowns
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2352)
 
 
 ## Recordset app
@@ -322,6 +333,14 @@ General improvements to the file upload process that include
  - flatten upload file objects array
  - calculate individual chunk checksums
 
+### Support more complicated default input values in create mode
+
+(formerly https://github.com/informatics-isi-edu/ermrestjs/issues/976)
+
+### Access RID value before submission in recordedit create mode
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2316)
+
 ## Viewer app
 
 ### Better loader and investigate performance issues
@@ -339,6 +358,14 @@ If you try to open/close the channel panel while image tiles are loading, it wil
 ### Properly handle namespace
 
 (formerly https://github.com/informatics-isi-edu/openseadragon-viewer/issues/30)
+
+### Properly handle miss-configured viewer app
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2083)
+
+### Review the annotated term requirement in viewer app
+
+(formerly https://github.com/informatics-isi-edu/chaise/issues/2260)
 
 ## Other apps
 
